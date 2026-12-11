@@ -2,6 +2,22 @@
 
 This checklist tracks the work needed to turn the current Studio prototype into a complete Christmas co-op survival journey. Read [AGENTS.md](./AGENTS.md) for the working rules and [CONTEXT.md](./CONTEXT.md) for current implementation, Studio versions, and test evidence. The order below is the working development sequence.
 
+## Visual refinement — current priority
+
+The user has redirected current work toward visual appeal. Gameplay roadmap statuses below retain their prior meaning.
+
+| Area | Status | Current result and remaining review |
+| --- | --- | --- |
+| Lighting and materials | 🟡 | Realistic lighting, winter palette and restrained glow are in v50. Review the other regions and nighttime readability. |
+| Chalet architecture | 🟡 | Gable and roof details cover 59 buildings, and 118 windows have frames and winter boxes. Inspect the key stops in a running client. |
+| Sleigh presentation | 🟡 | Curved shell and brass fittings passed boarding, co-op travel and exit checks. Final footprint remains open under S02. |
+| Road and ground | 🟡 | Native packed-snow appearance on 256 road parts, plus low snow and shrub detail on 198 chunks. Preserve physical behavior and check regional views. |
+| Foliage | 🟡 | Added 159 varied spruce meshes. Review forest density and mobile rendering. |
+| Trailhead props | 🟡 | Refined gateway, supply stands, lanterns and waiting bench. Preserve spawn and boarding access. |
+| Phone framing | 🟡 | Landscape and portrait iPhone views were checked. v50 uses compact vehicle prompts to expose more of the sleigh. |
+| Performance | 🟡 | Early foreground desktop sample was 60 FPS. Recheck after the final regional art and on mobile hardware. |
+
+
 ## Status and review
 
 | Status | Meaning |

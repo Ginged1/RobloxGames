@@ -21,7 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest visual checkpoint is Team Create v49. See Winter visual refinement for scope and verification.
+- Latest visual checkpoint is Team Create v50. See Winter visual refinement for scope and verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -49,7 +49,7 @@
 
 ## Environment implementation
 
-## Winter visual refinement (Team Create version 49)
+## Winter visual refinement (Team Create version 50)
 
 - A carved timber waiting bench fills the clear side of the departure pavilion. Twelve shop chimneys have gentle smoke plumes using a built-in particle texture. Both are decorative and non-colliding.
 - Current art direction is a warm Christmas village against cool snow, with Realistic lighting, restrained bloom, authored time 17.15, readable travel surfaces and original chalet details.
@@ -60,7 +60,7 @@
 - GatewayCedarCarving adds cedar gable boarding, braces, stone feet and garlands to the departure arch. LanternCraft refines 21 environment lanterns. SupplyStandCraft covers four existing test pickup cubes with timber, iron and brass details and a slender wand display. The pickup prompts retain their existing behavior.
 - 9,312 visible tree/string bulbs were reduced to 55% of their previous dimensions and changed to warm ivory with restrained red and ice-green accents. Original size and color are retained in BeforeFairyLight attributes. Boarding paving now uses Pavement.
 - A generated custom road material failed texture loading, so no road uses it. The sleigh re-texture also failed; the active mesh retains its working texture with a subdued tint. Rejected material/mesh studies remain outside Workspace. Region positions shifted during the shared session, so placements used current MainRoad transforms.
-- Verified in a local client before the final foliage/stand additions that the driver boarded, drove 113 route studs, exited cleanly and boarded the right passenger seat. The shell stayed attached. Rendering sample was 93 draw calls and 176,453 triangles. A foreground desktop sample ran at 60 FPS, median 16.65 ms and p95 18.10 ms; background samples were throttled to 15 FPS. Edit views checked the trailhead, Evergreen shop fronts and spruce. Final client, mobile and two-client checks remain pending.
+- Verified in a local client before the final foliage/stand additions that the driver boarded, drove 113 route studs, exited cleanly and boarded the right passenger seat. The shell stayed attached. Rendering sample was 93 draw calls and 176,453 triangles. A foreground desktop sample ran at 60 FPS, median 16.65 ms and p95 18.10 ms; background samples were throttled to 15 FPS. Edit views checked the trailhead, Evergreen shop fronts and spruce. The v49 two-client check verified natural driver/passenger boarding, 113 route studs through the gateway with both seated, the shell attached, and clean exits for both players. iPhone 17 Pro simulation found the landscape card crowded the vehicle. v50 uses a compact left card in narrow landscape and smaller centered text in portrait. Driver views were inspected in both orientations. The phone boarding copy was shortened after its first screenshot showed truncation. Device Simulator was stopped and Studio returned to its default viewport. Regional/night art views and hardware mobile performance remain pending.
 - Preserve the live art before regenerating the map. The native Studio module recipes cover only the described owned art groups.
 
 
@@ -219,6 +219,8 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+
+- 2026-12-10 — Saved v50 with compact phone sleigh prompts after the v49 co-op visual review.
 
 - 2026-12-10 — Saved v46 with ground detail, snow-laden spruce and trailhead gateway refinement.
 
