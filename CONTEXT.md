@@ -21,7 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest saved visual checkpoint is Team Create v63. It includes the freight-coach finishes, driver-only roof fade, planted-stride prototype and refined portrait framing. See Winter visual refinement for scope and verification.
+- Latest saved visual checkpoint is Team Create v65. It includes the freight-coach finishes, driver-only roof fade, planted-stride prototype and refined portrait framing. See Winter visual refinement for scope and verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -49,7 +49,10 @@
 
 ## Environment implementation
 
-## Winter visual refinement (Team Create version 63)
+## Winter visual refinement (Team Create version 65)
+- Version 65 refines the existing Chunk108 Reindeer Stables without replacing its building, courtyard, recruitment logic or parking. Native ProceduralModel StableBarnEntry (86 descendants, no generation error) adds open planked doors, strap hinges, rivets, horseshoe handles and a glazed transom. ServerStorage.StableBarnEntryGenerator retains the generator. StableFrontageCraft (172 descendants) adds tack, blankets, hay, a pail, care chart, timber flooring, beams, a woven mat and two planted snowy spruces. ServerStorage.StableFrontageFinish rebuilds only its owned child. Existing lantern diffusers retain their lights and have backed-up finish attributes.
+- The previously non-colliding ArchitecturalDetail stone foundation and entrance stair are now collidable/queryable, with original settings stored in BeforeStableCraftCollision/Query attributes. A lower granite tread connects the approach to the raised floor. A staged solo avatar walked from the approach into the stable and back out without jumping or damage; the root height followed the raised interior floor.
+- Waiting Reindeer02 has a separate anchored StandingFootDrop of about 0.410 studs on its four hips. Client sole proxies measured approximately 0.084–0.088 studs above the parking surface using the sampled mesh reference. The normal held-E prompt recruited it into TowTeam, unanchored its body and changed all four resting hip translations back to -0.15 studs. ReindeerGait and SculptedReindeerVisual retain prior sources in ServerStorage backups ending BeforeStableGround64. This is a scoped stance and doorway check, not another full route or multiplayer acceptance.
 
 - Version 58 adds FreightCoachCraft under the existing NorthPoleFreightCoach. Its 260 massless non-colliding parts refine swept steel runner tips, brass beading, freight sills and straps, canopy seams and fabric lining, boarding grips/treads, seat cushions, glass lanterns, parcel bows, sack ties and routing tags. ServerStorage.FreightCoachCraft is the finish recipe. It replaces only its own owned finish when reapplied. The v56 coach remains, and ServerStorage.NorthPoleFreightCoachBeforeCraft57 preserves its previous appearance. Previous runner transparency and lantern appearance are retained in BeforeCoachCraft attributes.
 - The saved v62 candidate passed a two-client coach review. Both players walked/contact-boarded, traveled at 36 studs/s and stopped with both seated; their sampled stop positions agreed to 0.00001 studs. After clean exits they swapped driver/passenger roles. Roof fade stayed driver-local (0.82 for the driver, 0 for the passenger) and zoom changed only for the driver. Both clients animated the planted stride; diagonal hoof reach matched within 0.000001 studs after accounting for different limb lengths.
@@ -207,7 +210,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
-- Current user priority is sustained visual refinement across the trailhead, sleigh, buildings, stops and winter scenery, with small build/playtest/refine passes and saved checkpoints. The visual queue in ROADMAP.md records the agreed order. Current pass is stable frontage and surrounding winter composition after the v63 co-op and phone review. Fuller knee articulation, grade/route review, actual mobile performance and human visual acceptance remain open.
+- Current user priority is sustained visual refinement across the trailhead, sleigh, buildings, stops and winter scenery, with small build/playtest/refine passes and saved checkpoints. The visual queue in ROADMAP.md records the agreed order. Stable frontage has a saved v65 refinement and solo doorway/recruitment check. Current pass is surrounding winter composition and exposed terrain edges; regional joins and final visual acceptance remain open. Fuller knee articulation, grade/route review, actual mobile performance and human visual acceptance remain open.
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
 - Studio MCP verified for the user; collaborator MCP and GitHub access not yet verified.
 - Contributors: user and Cartnite (reported). Community membership and roles assigned per user; exact experience ownership and permissions not independently verified.
@@ -234,6 +237,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+- 2026-12-11 — Saved Team Create v65 with stable doors, purposeful interior props, walkable raised floor and waiting-reindeer stance correction. Solo entry/exit and held-E recruitment passed.
 - 2026-12-11 — Saved Team Create v63 with portrait coach framing after two-client departure, camera role-swap, recruited-pair motion and phone simulation checks.
 - 2026-12-11 — Saved Team Create v62 with the planted-stride reindeer prototype, foreground motion review and prior-gait sole-proxy comparison.
 - 2026-12-11 — Saved Team Create v60 with coach-aware driver framing, conditional local roof fade, normal passenger boarding and exit restoration checks.
