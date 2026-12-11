@@ -14,7 +14,7 @@
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
-- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The current trailhead, road pass, and stable recruitment were saved as Team Create version 8.
+- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
 - GitHub script synchronization and repository source layout remain unconfigured/unverified.
 
@@ -47,10 +47,15 @@
 - Version 8 widened the 240 main-road segments from 40 to 56 studs and the snowfields from 540 to 860 studs. Added low wooden fences with openings at access roads, distant evergreens and ridges, and snowfields beyond the route endpoints. Matched the Passkeepers Lodge access road to the main-road grade to remove a raised edge.
 - The village had moved in the shared session. The plaza was aligned to the current Chunk001 gateway, and a roughly 451-stud graded road connection was added between the village and forest without moving the existing regions.
 
+- Version 9 adds `Workspace.ChristmasWonderland.WinterArtPass` alongside the existing `WinterArt` ridge and vegetation pass. The new pass includes region-specific road and snow colors, warm trailhead and landmark lighting, a timber entry gateway, and themed details at Evergreen Lodge, Sugar House, Polar Field Station, Passkeepers Lodge, and North Pole Toy Factory. The route ends at a paved arrival court and Santa's Workshop exterior beneath an aurora.
+- Global lighting uses a cool twilight palette with warmer windows and lanterns. Distant scenery and roadside details have reduced shadow casting. The version 9 edits live in Studio and have no generator recipe. Preserve them before full regeneration. Santa's Workshop is a visual landmark.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
 - `Chassis.FrontTowSocket`, the reindeer's `RearHitch` and `FrontHitch`, and two chassis upgrade sockets provide mounting points. At Candy Cane Valley's Reindeer Stables (`Chunk108.Reindeer Stables.RecruitmentStop`), park the sleigh in the turnout and hold E near `Reindeer02`. The server checks player proximity and whether the sleigh is parked and nearly stationary, attaches the reindeer once using the hitch, retains server physics ownership, and raises the forward speed cap by 6 studs/s (36 to 42 with the current defaults). Recruitment resets with the play session. Reindeer animation, further progression, and other upgrade behavior remain open.
+
+- Version 9 adds massless decorative sleigh coachwork and reindeer tack, including curved side panels, brass trim, upholstery, and corner lanterns. `StarterGui.SleighControls` provides a contextual boarding hint and shows speed, team size, and controls while driving.
 
 ## Active work
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
@@ -63,16 +68,19 @@
 - Each passenger seat accepted the test avatar in separate runs. Input sent by the right-seat passenger left the server movement target at zero. The play session was stopped and the editor hierarchy was checked afterward.
 - Version 8 single-client playtest verified spawning near the sleigh, boarding the driver seat, and driving about 104 studs through the village gateway. Stable interaction was tested separately by positioning the avatar and sleigh. It left the reindeer waiting when the sleigh was absent, then attached it when parked, updated both sign faces, and kept the chassis and both reindeer in one server-owned assembly. Repeating the input did not grant another speed increase.
 - Studio inspection found ground support at all 7,349 centerline samples across the main route and connector at roughly three-stud intervals. Full end-to-end driving, simultaneous riders, mobile and gamepad input, and current performance remain unverified.
+- Version 9 single-client Studio tests verified the boarding hint and driver HUD, roughly 103 studs of driving through the gateway, and recruitment at the stables after positioning the test player and sleigh. The recruited reindeer's new tack joined the server-owned assembly, and the speed cap remained 42 studs/s. A 101-point centerline inspection found continuous support from the final road segment into the workshop terrace.
+- One short post-pass desktop Studio sample at the trailhead measured about 60 FPS. Full-route, multiplayer, console, and mobile checks remain open.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Run a multiplayer ride from the trailhead to the stables and continue toward the North Pole. Check streaming, steering and parking clearance, and current performance. Preserve the version 8 changes before regenerating the map.
+1. Run a multiplayer ride from the trailhead to the stables and continue toward the North Pole. Check streaming, steering and parking clearance, and current performance. Preserve the version 8 and 9 changes before regenerating the map.
 2. Verify Cartnite GitHub/MCP access, community experience ownership and individual work boundaries.
 3. Select Roblox Studio/source synchronization workflow and repository layout.
 4. Establish a playable development baseline and verification process.
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Saved Team Create version 9 with twilight lighting, regional art and materials, sleigh and reindeer detail, a driving HUD, and the North Pole workshop arrival. Verified driving and stable recruitment in Studio.
 - 2026-12-10 — Applied and inspected the winter ridge and festive vegetation pass in Studio.
 - 2026-12-10 — Saved Team Create version 8 with a festive trailhead, wider road and snowfields, fences and extended scenery, a village-to-forest connector, and a recruitable second reindeer. Verified trailhead driving and stable recruitment in Studio.
 - 2026-12-10 — Fixed exposed checkerboard at spawn. The existing Baseplate now uses Snow and its template texture is transparent. Generator reapplies the finish. A downward Studio ray beside spawn returned Snow; existing collision and sleigh were preserved.
