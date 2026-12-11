@@ -5,7 +5,11 @@
 ## Project overview
 - Repository: Ginged1/RobloxGames (private).
 - Goal: collaboratively develop a Roblox game using AI-assisted development.
-- Game name, genre, gameplay loop, audience and scope: not decided.
+- Selected first project: Road to the North Pole (working title).
+- Genre: Christmas-themed journey-based survival inspired by Road to Area 51, Dead Rails and similar experiences.
+- Confirmed concept: travel toward the North Pole using a sleigh; acquire and upgrade reindeer throughout the journey.
+- Proposed (not finalized): cooperative runs, snowy scavenging stops, winter enemies, resource management and sleigh upgrades.
+- The anime-inspired journey survival concept is a separate explored alternative, not the active first project.
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
@@ -35,7 +39,8 @@
 None.
 
 ## Active work
-- Initial repository and documentation setup.
+- Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
+- Official Studio MCP and Script Sync are recommended for initial exploration; tooling choice and connection are not yet verified.
 - Contributors and ownership: not yet recorded.
 
 ## Known issues and verification
@@ -43,13 +48,14 @@ None.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Decide game concept and minimum viable gameplay.
+1. Define the minimum viable gameplay for Road to the North Pole (sleigh, reindeer progression and destination).
 2. Invite collaborators and establish ownership.
 3. Select Roblox Studio/source synchronization workflow and repository layout.
 4. Establish a playable development baseline and verification process.
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — User selected Road to the North Pole as the first project. Documented confirmed sleigh/reindeer/destination concept and initial tooling recommendations; no gameplay code or local connection verified.
 - 2026-12-10 — Initial shared-context system established; no gameplay implementation.
 
 ## Handoff
