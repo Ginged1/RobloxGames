@@ -34,6 +34,8 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | S09 | ⬜ | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
 | S10 | ⬜ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
 
+**S03 progress:** Team Create v28 updates the existing timber boarding sign to identify the front driver seat and rear passenger seats. A fresh Studio client walked a 12-waypoint path from spawn to the left passenger seat and boarded. The avatar partially covers the sign in the default spawn view, and the route still needs an uncoached first-player check.
+
 **Next implementation:** S03 trailhead wayfinding and S05 bend, grade, and stop verification.
 
 ### S01 baseline log — December 10, 2026

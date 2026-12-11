@@ -111,6 +111,10 @@
 - Sleigh prompts sit above the Roblox hotbar. Team Create v27. Two local clients naturally boarded, exited with one Space press, reboarded with roles swapped, drove about 89 studs, and exited again after stopping. All three seat positions were exercised, and each exit remained clear after three seconds. Desktop client views showed about 22 pixels between the starter hotbar and the boarding, driver, and passenger cards at a roughly 1100×665 viewport.
 - Remaining validation includes mobile layouts and the full departure review with bends and grades.
 
+## Trailhead boarding sign (Team Create version 28)
+
+Team Create v28 updates the existing timber boarding sign to identify the front driver seat and rear passenger seats. A fresh Studio client walked a 12-waypoint path from spawn to the left passenger seat and boarded. The avatar partially covers the sign in the default spawn view, and the route still needs an uncoached first-player check.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
