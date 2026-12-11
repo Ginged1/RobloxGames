@@ -52,7 +52,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **V04 verified:** Team Create v34 applies the shared gait to both reindeer with staggered phases. The normal E prompt recruited the second reindeer, raised the configured forward speed from 36 to 42 studs/s, and attached two visible leather traces. In a local geometry run the pair reversed out of the stables, turned onto the main road, pulled forward, and stayed aligned with about one stud between hitch sockets. The final integration pass retested the prompt, both traces, and lead reindeer idle motion.
 
-**Next implementation:** V05 route progress and V03 visual gait tuning. The final sleigh footprint and remote respawn behavior still need design decisions.
+**V05 verified:** Team Create v35 adds the same North Pole progress readout for players near the shared sleigh. The server measures position along the departure road and 240 ordered main-road chunks. A keyboard drive moved the reading from 0 to 111 studs, then reversing reduced it to 92. Staged positions on the stables pad kept the last road reading of 10,146 studs, rejoining updated it to 10,158, and the last road reached 22,070 of 22,070.
+
+**Next implementation:** Check the existing inventory for the carrot-sack prototype. Continue V03 visual gait tuning when motion and hoof contact can be reviewed at multiple speeds.
 
 ### S01 baseline log — December 10, 2026
 
@@ -71,7 +73,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | V02 | ✅ | Check the first reindeer's hitch | Reins, harness, and runners look connected at rest and through an ordinary turn. The visual parts stay clear of the driver and passenger. |
 | V03 | 🟡 | Add and tune a pulling gait | The gait transitions smoothly from the existing idle motion when the sleigh starts and stops. Hoof timing looks plausible at the speeds used in the short ride. |
 | V04 | ✅ | Verify the two-reindeer formation | After recruitment, both reindeer remain visible and align correctly at rest, on a turn, and while pulling. The added geometry leaves the sleigh handling and collision usable. |
-| V05 | ⬜ | Show route progress | Display progress toward the North Pole from the shared sleigh's route position. Test starting, driving forward, reversing, and visiting a side road. Side trips and reversing cannot award false forward progress. |
+| V05 | ✅ | Show route progress | Display progress toward the North Pole from the shared sleigh's route position. Test starting, driving forward, reversing, and visiting a side road. Side trips and reversing cannot award false forward progress. |
 
 ## 2. Make one scavenging stop and carrot refill playable
 

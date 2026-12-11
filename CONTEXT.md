@@ -142,6 +142,10 @@ Team Create v33 rigs the first reindeer's head, tail, and four legs in place. At
 
 Team Create v34 applies the shared gait to both reindeer with staggered phases. The normal E prompt recruited the second reindeer, raised the configured forward speed from 36 to 42 studs/s, and attached two visible leather traces. In a local geometry run the pair reversed out of the stables, turned onto the main road, pulled forward, and stayed aligned with about one stud between hitch sockets. The final integration pass retested the prompt, both traces, and lead reindeer idle motion.
 
+## Journey progress (Team Create version 35)
+
+Team Create v35 adds the same North Pole progress readout for players near the shared sleigh. The server measures position along the departure road and 240 ordered main-road chunks. A keyboard drive moved the reading from 0 to 111 studs, then reversing reduced it to 92. Staged positions on the stables pad kept the last road reading of 10,146 studs, rejoining updated it to 10,158, and the last road reached 22,070 of 22,070.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
