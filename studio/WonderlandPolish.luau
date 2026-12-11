@@ -130,5 +130,6 @@ return function(map, options)
  end
  art:SetAttribute("Trees",#trees) art:SetAttribute("RidgeStations",#rings)
  if old then old:Destroy() end art.Parent=map
+ require(game.ServerStorage.WonderlandExpansion)(map)
  return art
 end
