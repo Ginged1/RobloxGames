@@ -37,6 +37,12 @@
 - Coordinate via feature branches and pull requests; reconcile context against main.
 - Never commit credentials or sensitive player information.
 
+## Environment implementation
+- Christmas Wonderland is built in Studio under `Workspace.ChristmasWonderland`. The existing spawn and SantaSleighPrototype remain. In the Studio Edit Command Bar run `require(game.ServerStorage.WonderlandGenerator)()` to regenerate. The source is `studio/WonderlandGenerator.luau`. Regeneration replaces the owned map and reapplies winter lighting.
+- Six regions follow the reference order from Christmas Village through forest, candy valley, frozen wilderness and mountain pass to North Pole. Nine pullouts have ZoneBounds, Parking and FutureInteraction markers. Six signed side roads have Parking and NPCPickupSpawn markers. All markers are passive.
+- Optional generator argument is a table. Defaults are Seed 1225, Length 21600 studs, Width 40 studs, Step 90 studs, TerrainWidth 540 studs, Curve 0.42 radians, Density 1, Effects 1. SafeFractions and SideFractions are normalized route positions. Minutes weights are 3/8/7/8/10/4. Provisional pacing assumes 18 studs/s × 20 moving minutes plus 20 minutes for future stops and encounters. Actual duration is unverified.
+- Verified generation and regeneration in Studio, six regions, 240 collidable road segments, maximum centerline join error below 0.004 studs, 9,127 anchored parts, 15 parking markers and existing sleigh presence. A one-second Studio client sample at spawn showed 765 streamed descendants and 14 FPS. Profile longer runs and mobile before extending scenery. Full sleigh traversal, multiplayer streaming, parking clearance and end-to-end timing remain to test.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` sits beside the template spawn and contains one rigidly mounted reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
@@ -62,6 +68,7 @@
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Generated and checked the six-region Christmas Wonderland route in the shared Studio place.
 - 2026-12-10 — Built and playtested the first sleigh prototype in the shared Studio place. Saved Team Create version 4.
 - 2026-12-10 — User reports shared Studio editing with Cartnite; user's Codex MCP inspection succeeded. No gameplay implementation verified.
 - 2026-12-10 — User selected Road to the North Pole as the first project. Documented confirmed sleigh/reindeer/destination concept and initial tooling recommendations; no gameplay code or local connection verified.
