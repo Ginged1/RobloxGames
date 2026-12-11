@@ -14,7 +14,7 @@
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
-- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass.
+- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
 - GitHub script synchronization and repository source layout remain unconfigured/unverified.
 
@@ -53,6 +53,9 @@
 - Global lighting uses a cool twilight palette with warmer windows and lanterns. Distant scenery and roadside details have reduced shadow casting. The version 9 edits live in Studio and have no generator recipe. Preserve them before full regeneration. Santa's Workshop is a visual landmark.
 
 - Version 11 added `ArchitecturalDetail` to all 47 generated building groups across the six regions. The pass used regional trim palettes, timber-framed gables, roof fascia, stone foundations, chimneys, glazed windows, shutters, and snow ledges. All 15 roadside stops received covered entrances, trim, and signs. Fourteen got stop-specific props; Candy Cane Valley's Reindeer Stables got `StableCourtyard` with tack rooms, a cupola, covered entry, wreaths, lanterns, and an open paddock with a feed trough. The departure pavilion and Santa's Workshop also received facade details. The new building detail and stop props use non-colliding geometry.
+
+- Version 21 restyled 72 active signboards. Twenty-three freestanding signs use two cedar posts, snowy crossbeams, carved braces and bold two-sided lettering. Forty-nine mounted signs use matching timber trim. Twenty-one roadside boards were shifted off the through lane, the duplicate trailhead plaque was hidden, and the six regional signs retain their North Pole arrows on both faces. Added trim is non-colliding.
+- `ServerStorage.WonderlandWayfinding` applies the repeatable style to unstyled boards. Source: `studio/WonderlandWayfinding.luau` on `environment/christmas-wonderland`. The recruitment board retains its existing faces, and its controller updates text only on its `SurfaceGui` instances.
 
 ## Wonderland expansion
 - Live Edit-mode implementation lives under `Workspace.ChristmasWonderland.Expansion`. Reapply in Edit mode with `require(game.ServerStorage.WonderlandExpansion)(workspace.ChristmasWonderland)`. This only rebuilds the expansion and hides identified legacy foliage. The existing polish module calls the expansion at completion. Full baseline regeneration still lacks the collaborator-authored edits through version 11.
@@ -101,6 +104,7 @@
 - Version 13 single-client Studio tests verified the starting and waiting reindeer animate at rest, with about 19 degrees of observed head rotation and measurable ear and tail movement at the stables. The near-camera visuals cleaned up when the player moved away. Boarding and driving through the gateway still worked, and the recruited reindeer continued animating on the server-owned sleigh with its 42-stud/s speed cap. Mobile rendering and multi-client presentation remain unverified.
 - Version 16 Studio inspection hit both outer boundaries at all 240 main-road segments (480 lateral rays at 52 studs above the road). The intercepts ranged from about 488 to 579 studs. All 10,080 sampled side-ground rays found a surface, and the new mountain and valley geometry had zero hits above the pavement at main-road and connector centers. A single client verified light baseline snow, heavier snow and mild mist in existing zones, reduced outdoor snow in a village, and zero snow beneath a stable roof.
 - Version 19 Studio checks found Terrain at all 22,080 sampled snowfield points and at both sides of all 240 main-road segments at ridge height. The 8,300 pavement and turnout probes found no terrain intrusion. An additional 8,849 route and access-road centerline probes found no floor gaps after retiring the snow shells. Visual checks covered the trailhead and stables. A single-client playtest verified walking on the new terrain, driving through the village gateway, and recruitment at the stables. Full traversal and mobile performance remain unverified.
+- Version 21 visual inspection checked the stables sign from the approach and the departure signs. The legacy freestanding signs' new posts were outside the sampled through lane. A single-client stable playtest verified both recruitment sign faces switched to `REINDEER RECRUITED` and the tow team increased to two with the 42-stud/s speed cap.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
@@ -111,6 +115,7 @@
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Saved Team Create version 21 with snowy timber wayfinding, clearer lettering and arrows, and signs shifted off the main travel lane.
 - 2026-12-10 — Team Create version 20 saved with fortified compounds, road supports, hostile elves, Aurora Popper and recoverable test car. See driving/combat verification above.
 - 2026-12-10 — Saved Team Create version 19 with continuous native snow terrain, rounded hills, and smoother mountain slopes. Verified ground coverage, pavement clearance, off-road footing, and the sleigh and recruitment flow.
 - 2026-12-10 — Saved Team Create version 16 with more space along the sides of the route, extended foothills and valley snow, and light outdoor snowfall and haze. Synced the boundary and weather sources to `environment/christmas-wonderland`.
