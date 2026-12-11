@@ -60,7 +60,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **F02, F03, F05, and F06 verified for the opt-in trial:** Two local clients on v37 saw the same low warning at 1.8 carrots, the empty warning at zero, and 35/100 after the only carried sack was spent. The players swapped seats and drove away. After parking, the passenger respawned while the surviving driver kept the same shared 33.14 carrots. The trial was enabled in the local session only.
 
-**Next implementation:** P01–P02. Place one accessible carrot resupply within starting range, then exercise the first refill with the trial enabled.
+**P01–P02 verified; P03 refill leg verified:** Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one-sack rack beside General Supplies. It also lowers the overlapping access-road lips at Village Market and Gift Delivery Cabin by 0.42 studs. A normal-keyboard drive from spawn reached the compound with 22.3 carrots, picked up the rack sack, refilled to 57.3, and drove out with 54.4. The run used local-only patrol protection and confirmed the road-height fixes in the test server before they were saved.
+
+**Next implementation:** Repeat the departure while skipping Evergreen Crossing. Measure where starting feed runs out and whether the crew can recover on foot.
 
 ### S01 baseline log — December 10, 2026
 
@@ -100,9 +102,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 | ID | Status | Small task | Done when |
 | --- | --- | --- | --- |
-| P01 | ⬜ | Pick one stop and a roadside signal | Mark a stop reachable on starting feed. Identify an original winter landmark, then place one readable cue the driver can spot before the turnout. |
-| P02 | ⬜ | Build a small, walkable loot area | The crew can park, walk to the loot, find at least one useful item or carrot sack, and get back to the sleigh. The stop reads as a place worth investigating. |
-| P03 | ⬜ | Complete the first real refill | Starting at the trailhead, stop, pick up a sack, feed the reindeer, and drive away using the normal controls. Repeat while ignoring the stop to check the agreed recovery behavior. |
+| P01 | ✅ | Pick one stop and a roadside signal | Mark a stop reachable on starting feed. Identify an original winter landmark, then place one readable cue the driver can spot before the turnout. |
+| P02 | ✅ | Build a small, walkable loot area | The crew can park, walk to the loot, find at least one useful item or carrot sack, and get back to the sleigh. The stop reads as a place worth investigating. |
+| P03 | 🟡 | Complete the first real refill | Starting at the trailhead, stop, pick up a sack, feed the reindeer, and drive away using the normal controls. Repeat while ignoring the stop to check the agreed recovery behavior. |
 | P04 | ⬜ | Tune the first stretch | A crew following the cues can reach the first reasonable resupply. A crew cannot travel all the way to the North Pole on its starting feed. Record travel and consumption observations before changing values. |
 
 ## 3. Make the rescue detour and safe compound work together

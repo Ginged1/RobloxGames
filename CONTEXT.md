@@ -158,6 +158,10 @@ Team Create v37 includes an opt-in feed trial. Temporary values are 75 of 100 ca
 
 Two local clients on v37 saw the same low warning at 1.8 carrots, the empty warning at zero, and 35/100 after the only carried sack was spent. The players swapped seats and drove away. After parking, the passenger respawned while the surviving driver kept the same shared 33.14 carrots. The trial was enabled in the local session only.
 
+## First carrot resupply (Team Create version 39)
+
+Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one-sack rack beside General Supplies. It also lowers the overlapping access-road lips at Village Market and Gift Delivery Cabin by 0.42 studs. A normal-keyboard drive from spawn reached the compound with 22.3 carrots, picked up the rack sack, refilled to 57.3, and drove out with 54.4. The run used local-only patrol protection and confirmed the road-height fixes in the test server before they were saved.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
