@@ -165,5 +165,5 @@ return function(map)
  end
  for _,model in templates do model:Destroy() end
  for _,p in retire do p.Transparency=1 p.CanCollide=false p.CanQuery=false end
- if old then old:Destroy() end root.Parent=map return root
+ if old then old:Destroy() end root.Parent=map require(game.ServerStorage.WonderlandCompounds)(map) return root
 end
