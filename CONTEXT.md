@@ -21,8 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest visual checkpoint is Team Create v43, including the new sleigh shell and packed-snow roads.
-- Latest visual checkpoint is Team Create v41. See Visual refinement for scope and remaining verification.
+- Latest visual checkpoint is Team Create v46, including the new sleigh shell, chalet details, packed-snow roads and roadside foliage.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -49,6 +48,15 @@
 - Never commit credentials or sensitive player information.
 
 ## Environment implementation
+
+## Snow and foliage refinement (Team Create version 46)
+
+- Added SnowShoulderDetail to 198 road chunks where ground checks found Terrain. The 1,965 cosmetic parts form low wind-shaped drifts and sparse juniper/berry sprays. ServerStorage.WonderlandSnowShoulderDetail holds the recipe and skips already-finished chunks.
+- SnowSpruceDetail contains 159 instances of a generated snow-laden spruce, varied in size and rotation with denser placement in the forest. Ground placement avoids parts and uses Terrain. The template remains in ServerStorage.SnowSpruceTemplate, asset 105761187736045.
+- GatewayCedarCarving adds stone footings, braces, cedar gable boarding, evergreen garland and warm white festoons to the trailhead arch. Lighting's authored time is now 17.15 after daylight and evening visual comparisons.
+- The sleigh re-texture job failed, so the active shell retains its working texture with a subdued tint. The material study is stored outside Workspace. Route-region positions shifted during this shared Studio session; all new ground placement used the current MainRoad transforms.
+- Edit screenshots checked the gate, village road and generated spruce. Final client checks after these additions remain pending.
+
 
 ## Sleigh shell and road finish (Team Create version 43)
 
@@ -219,6 +227,8 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+
+- 2026-12-10 — Saved v46 with ground detail, snow-laden spruce and trailhead gateway refinement.
 
 - 2026-12-10 — Saved v43 with sculpted sleigh shell, packed-snow roads and lantern detail; verified boarding and desktop rendering.
 
