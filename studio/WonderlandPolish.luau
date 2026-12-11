@@ -2,7 +2,7 @@
 return function(map, options)
  options=options or {}
  local spacing=options.RidgeSpacing or 155
- local radius=options.RidgeDistance or 365
+ local radius=options.RidgeDistance or 530
  local count=options.BulbsPerTree or 6
  assert(spacing>=60 and spacing<=250 and radius>=315 and count>=5 and count<=12)
  local V=Vector3.new
@@ -14,6 +14,9 @@ return function(map, options)
  local old=map:FindFirstChild("WinterArt")
  assert(not old or old:GetAttribute("Owner")=="WonderlandPolish")
  local art=Instance.new("Folder") art.Name="WinterArt" art:SetAttribute("Owner","WonderlandPolish")
+ local boundary=Instance.new("Folder") boundary.Name="MountainBoundary"
+ boundary:SetAttribute("RidgeDistance",radius)
+ boundary:SetAttribute("Owner","WonderlandPolish")
  local function part(parent,name,size,cf,color,mat,solid,kind)
   local p=Instance.new(kind or "Part") p.Name=name p.Size=size p.CFrame=cf p.Color=color p.Material=mat p.Anchored=true p.CanCollide=solid==true p.CanQuery=p.CanCollide p.CanTouch=false p.CastShadow=solid==true p.Parent=parent return p
  end
@@ -38,7 +41,7 @@ return function(map, options)
   local p=roads[#roads].Position return V(p.X,p.Y,z)
  end
  -- Triangulate each continuous ring strip. The steep middle belt is the collision boundary.
- local function tri(a,b,c,color,mat)
+ local function tri(a,b,c,color,mat,name)
   local ab,ac,bc=b-a,c-a,c-b
   if ab.Magnitude>ac.Magnitude and ab.Magnitude>bc.Magnitude then c,a=a,c
   elseif ac.Magnitude>ab.Magnitude and ac.Magnitude>bc.Magnitude then a,b=b,a end
@@ -48,17 +51,20 @@ return function(map, options)
   if height<.02 then return end
   local function half(u,v,w,r,k)
    local depth=math.abs((u-v):Dot(back))
-   if depth>.02 then part(art,"Ridge face",V(.65,height,depth),CFrame.fromMatrix((u+v)/2,r,up,k),color,mat,true,"WedgePart") end
+   if depth>.02 then
+    local face=part(boundary,name or "Ridge face",V(.65,height,depth),CFrame.fromMatrix((u+v)/2,r,up,k),color,mat,true,"WedgePart")
+    face.CastShadow=false
+   end
   end
   half(a,b,c,right,back) half(a,c,b,-right,-back)
  end
  local rings={}
  local function station(origin,normal)
   local z=origin.Z local d=radius+26*math.sin(z/920)+16*math.sin(z/450+normal.X)
-  local raised=29+17*math.sin(z/260)+rng:NextNumber(-12,18)
-  local peak=107+52*math.sin(z/403+normal.X)+32*rng:NextNumber()
+  local raised=24+14*math.sin(z/260)+rng:NextNumber(-10,14)
+  local peak=103+45*math.sin(z/403+normal.X)+27*rng:NextNumber()
   local row={}
-  for i,v in ipairs({{d-56,-18},{d,raised},{d+5,raised+53},{d+58,peak+38},{d+135,peak*.54},{d+195,-42}}) do row[i]=origin+normal*v[1]+V(0,v[2],0) end
+  for i,v in ipairs({{d-260,-1.8},{d-83,-2.25+4*math.sin(z/280+normal.X)},{d,raised},{d+7,raised+52},{d+72,peak+27},{d+176,-35}}) do row[i]=origin+normal*v[1]+V(0,v[2],0) end
   table.insert(rings,row)
  end
  local north=roads[1].Position.Z+210 local south=roads[#roads].Position.Z-140
@@ -70,13 +76,48 @@ return function(map, options)
  for i,row in rings do
   local nextRow=rings[i%#rings+1]
   for j=1,5 do
-   local col=({snow,stone,ice,snow,stone})[j]
-   if j==2 and (math.noise(i*.24,8)>.12 or i%13==2) then col=ice end
-   local material=j==2 and Enum.Material.Slate or Enum.Material.Snow
+   local col=({snow,snow,stone,ice,snow})[j]
+   if j==3 and (math.noise(i*.24,8)>.12 or i%13==2) then col=ice end
+   local material=j==3 and Enum.Material.Slate or Enum.Material.Snow
    tri(row[j],nextRow[j],row[j+1],col,material)
    tri(nextRow[j],nextRow[j+1],row[j+1],col,material)
   end
+  if i%25==0 then task.wait() end
  end
+ -- A lowered valley floor ties the relocated village connector into the
+ -- wider mountain apron while keeping its existing pavement above the snow.
+ local valley={}
+ for _,road in roads do
+  if road.Name=="Forest connector deck" then table.insert(valley,road.Position) end
+ end
+ if #valley>1 then
+  local zStart,zEnd=valley[1].Z+62,valley[#valley].Z-62
+  local steps=math.ceil((zStart-zEnd)/25)
+  local function edge(i,side)
+   local point=center(zStart+(zEnd-zStart)*i/steps)
+   return point+V(side*397,-8.65+.85*math.sin(point.Z*.021+side),0)
+  end
+  for i=0,steps-1 do
+   local a,b=edge(i,-1),edge(i+1,-1)
+   local c,d=edge(i,1),edge(i+1,1)
+   tri(a,b,c,snow,Enum.Material.Snow,"Valley snow face")
+   tri(b,d,c,snow,Enum.Material.Snow,"Valley snow face")
+  end
+ end
+ boundary:SetAttribute("RidgeStations",#rings)
+ if options.BoundaryOnly then
+  assert(old,"BoundaryOnly requires the existing WinterArt folder")
+  local previous=old:FindFirstChild("MountainBoundary")
+  assert(not previous or previous:GetAttribute("Owner")=="WonderlandPolish","Unexpected boundary owner")
+  if previous then previous:Destroy() end
+  for _,item in old:GetChildren() do
+   if item:IsA("WedgePart") and item.Name=="Ridge face" then item:Destroy() end
+  end
+  boundary.Parent=old
+  old:SetAttribute("RidgeStations",#rings)
+  return boundary
+ end
+ boundary.Parent=art
  table.sort(trees,function(a,b) if a.Position.Z==b.Position.Z then return a.Position.X<b.Position.X end return a.Position.Z<b.Position.Z end)
  for index,trunk in trees do
   local h=trunk.Size.Y local base=trunk.Position-V(0,h/2,0)
@@ -131,5 +172,11 @@ return function(map, options)
  art:SetAttribute("Trees",#trees) art:SetAttribute("RidgeStations",#rings)
  if old then old:Destroy() end art.Parent=map
  require(game.ServerStorage.WonderlandExpansion)(map)
+ local atmosphere=game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere")
+ if atmosphere then
+  atmosphere.Density=.266
+  atmosphere.Haze=1.72
+  atmosphere.Offset=.16
+ end
  return art
 end
