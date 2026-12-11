@@ -7,7 +7,7 @@ local function crosses(a,b)
   local z=village.Protection local p=z.CFrame:PointToObjectSpace(a) local q=z.CFrame:PointToObjectSpace(b)
   local lo,hi=0,1
   for _,axis in {"X","Y","Z"} do
-   local delta=q[axis]-p[axis] local half=z.Size[axis]/2+3
+   local delta=q[axis]-p[axis] local half=z.Size[axis]/2+1
    if math.abs(delta)<.0001 then if math.abs(p[axis])>half then lo=2 break end
    else local t1,t2=(-half-p[axis])/delta,(half-p[axis])/delta
     lo=math.max(lo,math.min(t1,t2)) hi=math.min(hi,math.max(t1,t2))
@@ -33,7 +33,7 @@ end
 local function give(player,stand)
  local root=living(player) local pack=player:FindFirstChildOfClass("Backpack") local name="Aurora Wand [Test]"
  if not root or not pack or (root.Position-stand.Position).Magnitude>12 or pack:FindFirstChild(name) or player.Character:FindFirstChild(name) then return end
- local tool=Instance.new("Tool") tool.Name=name tool.CanBeDropped=false tool.ToolTip="Pulse nearby frost wisps"
+ local tool=Instance.new("Tool") tool.Name=name tool.CanBeDropped=false tool.ToolTip="Pulse nearby test elves"
  local handle=Instance.new("Part") handle.Name="Handle" handle.Size=Vector3.new(.5,3,.5) handle.Material=Enum.Material.Neon handle.Color=Color3.fromRGB(127,235,245) handle.CanCollide=false handle.Massless=true handle.Parent=tool
  local ready=0
  tool.Activated:Connect(function()
@@ -42,45 +42,113 @@ local function give(player,stand)
   ready=os.clock()+.55
   local target local range=16
   for _,m in mobs:GetChildren() do
-   local d=(m.Position-source.Position).Magnitude
-   if d<=range and not crosses(source.Position,m.Position) and sight(source.Position,m.Position,{player.Character,mobs}) then target=m range=d end
+   local d=(m:GetPivot().Position-source.Position).Magnitude
+   if d<=range and not crosses(source.Position,m:GetPivot().Position) and sight(source.Position,m:GetPivot().Position,{player.Character,mobs}) then target=m range=d end
   end
-  if target then local hp=target:GetAttribute("Health")-20 target:SetAttribute("Health",hp) if hp<=0 then target:Destroy() end end
+  if target then target.Humanoid:TakeDamage(20) end
  end)
  tool.Parent=pack
 end
 for _,p in map.TestWeaponPickups:GetDescendants() do if p:IsA("ProximityPrompt") then p.Triggered:Connect(function(player) give(player,p.Parent) end) end end
+local Pathfinding=game:GetService("PathfindingService")
+local settings={WalkSpeed=10,ContactDamage=7,AttackCooldown=1.5,BlasterDamage=20,ShotCooldown=.32,ClipSize=8,ReloadTime=1.7,ShotRange=150,AllowProtectedFire=false}
+for k,v in settings do if script:GetAttribute(k)==nil then script:SetAttribute(k,v) end end
+local template=game:GetService("StarterPack"):WaitForChild("Aurora Popper [Test]")
+local states=setmetatable({},{__mode="k"})
+local remote=game.ReplicatedStorage:WaitForChild("WinterTestShot")
+remote.OnServerEvent:Connect(function(player,action,aim)
+ local root=living(player) local char=player.Character local tool=char and char:FindFirstChild(template.Name)
+ if not root or not tool or not tool:IsA("Tool") then return end
+ local now=os.clock() local state=states[tool]
+ if not state then state={ammo=script:GetAttribute("ClipSize"),ready=0} states[tool]=state end
+ if now<state.ready then return end
+ if action=="Reload" or state.ammo<=0 then
+  if state.ammo==script:GetAttribute("ClipSize") then return end
+  state.ready=now+script:GetAttribute("ReloadTime") tool:SetAttribute("Reloading",true)
+  task.delay(script:GetAttribute("ReloadTime"),function() if tool.Parent then state.ammo=script:GetAttribute("ClipSize") tool:SetAttribute("Ammo",state.ammo) tool:SetAttribute("Reloading",false) end end) return
+ end
+ if action~="Fire" or typeof(aim)~="Vector3" or not (aim.Magnitude>.1 and aim.Magnitude<1e7) then return end
+ local origin=char.Head.Position
+ if not script:GetAttribute("AllowProtectedFire") and crosses(origin,origin) then return end
+ state.ready=now+script:GetAttribute("ShotCooldown") state.ammo-=1 tool:SetAttribute("Ammo",state.ammo)
+ local rp=RaycastParams.new() rp.FilterType=Enum.RaycastFilterType.Exclude rp.FilterDescendantsInstances={char}
+ local ray=workspace:Raycast(origin,aim.Unit*script:GetAttribute("ShotRange"),rp)
+ local endpoint=ray and ray.Position or origin+aim.Unit*script:GetAttribute("ShotRange")
+ local tracer=Instance.new("Part") tracer.Name="Aurora pulse" tracer.Anchored=true tracer.CanCollide=false tracer.CanTouch=false tracer.CanQuery=false tracer.Material=Enum.Material.Neon tracer.Color=Color3.fromRGB(93,240,243) tracer.Size=Vector3.new(.12,.12,math.max(.1,(endpoint-origin).Magnitude)) tracer.CFrame=CFrame.lookAt((origin+endpoint)/2,endpoint) tracer.Parent=workspace game.Debris:AddItem(tracer,.08)
+ local elf=ray and ray.Instance:FindFirstAncestorOfClass("Model")
+ if elf and elf.Parent==mobs and not crosses(origin,endpoint) then elf.Humanoid:TakeDamage(script:GetAttribute("BlasterDamage")) end
+end)
+local function spawnElf(pos)
+ local elf=Instance.new("Model") elf.Name="Bramble Elf" local cf=CFrame.new(pos+Vector3.new(0,.6,0))
+ local root=Instance.new("Part") root.Name="HumanoidRootPart" root.Size=Vector3.new(1.8,2,1) root.Transparency=1 root.CanCollide=false root.CFrame=cf root.Parent=elf elf.PrimaryPart=root
+ local function piece(name,size,offset,color,solid,kind)
+  local p=Instance.new(kind or "Part") p.Name=name p.Size=size p.CFrame=cf*offset p.Color=color p.CanCollide=solid==true p.Massless=true p.Parent=elf
+  local joint=Instance.new("Motor6D") joint.Name=name.."Joint" joint.Part0=root joint.Part1=p joint.C0=offset joint.Parent=root return p
+ end
+ local red=Color3.fromRGB(164,42,52) local green=Color3.fromRGB(34,97,64) local skin=Color3.fromRGB(224,174,131)
+ piece("Torso",Vector3.new(2,2,1.3),CFrame.new(),green,true)
+ piece("Head",Vector3.new(1.6,1.5,1.4),CFrame.new(0,1.62,0),skin,false)
+ piece("Hat brim",Vector3.new(2,.32,1.7),CFrame.new(0,2.43,0),red)
+ piece("Pointed cap",Vector3.new(1.6,1.6,1.5),CFrame.new(.12,3.13,0)*CFrame.Angles(0,0,-.24),red,false,"CornerWedgePart")
+ piece("Belt",Vector3.new(2.05,.3,1.34),CFrame.new(0,-.52,0),Color3.fromRGB(75,48,39))
+ for _,s in {-1,1} do
+  piece("Leg"..s,Vector3.new(.72,1.25,.9),CFrame.new(.55*s,-1.55,0),red,true)
+  piece("Arm"..s,Vector3.new(.62,1.55,.8),CFrame.new(1.28*s,.05,0)*CFrame.Angles(0,0,s*.15),green)
+  piece("Ear",Vector3.new(.65,.8,.55),CFrame.new(.95*s,1.74,0)*CFrame.Angles(0,0,s*.55),skin,false,"WedgePart")
+  piece("Brow",Vector3.new(.48,.14,.15),CFrame.new(.38*s,1.83,-.72)*CFrame.Angles(0,0,s*.3),Color3.fromRGB(52,34,34))
+  piece("Eye",Vector3.new(.17,.22,.15),CFrame.new(.39*s,1.6,-.72),Color3.fromRGB(42,36,28))
+ end
+ local h=Instance.new("Humanoid") h.RequiresNeck=false h.BreakJointsOnDeath=false h.MaxHealth=40 h.Health=40 h.HipHeight=1.15 h.WalkSpeed=script:GetAttribute("WalkSpeed") h.Parent=elf
+ elf.Parent=mobs root:SetNetworkOwner(nil) return elf
+end
 local slots={}
-for _,camp in camps:GetChildren() do for i=1,camp:GetAttribute("Count") do table.insert(slots,{camp=camp,offset=Vector3.new((i-1)*5,0,0),ready=0,hit=0}) end end
-while true do
- local dt=math.min(task.wait(.2),.4) local now=os.clock()
+for _,c in camps:GetChildren() do for i=1,c:GetAttribute("Count") do table.insert(slots,{camp=c,ready=0,hit=0,plan=0,offset=Vector3.new(i*4,0,0)}) end end
+local function forbidden(slot,pos)
+ if crosses(pos,pos) then return true end
+ for _,a in map.BossEncounterAreas:GetChildren() do if a.Name:match("^BossArena") then
+  local d=a.CFrame:PointToObjectSpace(pos) if math.abs(d.X)<a.Size.X/2+5 and math.abs(d.Z)<a.Size.Z/2+5 then return true end
+ end end
+ return false
+end
+while task.wait(.2) do
+ local now=os.clock()
  for _,slot in slots do
-  local camp=slot.camp local home=camp.Position+slot.offset local mob=slot.mob
-  if mob and not mob.Parent then slot.mob=nil mob=nil slot.ready=now+camp:GetAttribute("RespawnDelay") end
-  local nearest,human local nearestD=camp:GetAttribute("ActivationRange") local active=false
+  local home=slot.camp.Position+slot.offset local elf=slot.elf local active=false local target,human
+  if elf and (not elf.Parent or elf.Humanoid.Health<=0 or forbidden(slot,elf:GetPivot().Position)) then elf:Destroy() slot.elf=nil elf=nil slot.ready=now+slot.camp:GetAttribute("RespawnDelay") end
+  local pos=elf and elf:GetPivot().Position or home local best=slot.camp:GetAttribute("ActivationRange") local nearSpawn=false
   for _,player in Players:GetPlayers() do
-   local root,h=living(player)
-   if root and (root.Position-home).Magnitude<=camp:GetAttribute("ActivationRange") then
-    active=true local pos=mob and mob.Position or home local d=(pos-root.Position).Magnitude
-    if d<nearestD and not crosses(pos,root.Position) then nearestD=d nearest=root human=h end
+   local r,h=living(player)
+   if r then
+    local homeDistance=(r.Position-home).Magnitude if homeDistance<8 then nearSpawn=true end
+    if homeDistance<=slot.camp:GetAttribute("ActivationRange") then active=true local d=(r.Position-pos).Magnitude
+     if d<best and not crosses(pos,r.Position) then target=r human=h best=d end
+    end
    end
   end
-  if mob and not active then mob:Destroy() slot.mob=nil slot.ready=now+2
-  elseif not mob and nearest and now>=slot.ready and #mobs:GetChildren()<camps:GetAttribute("PopulationCap") then
-   local pos=ground(home)
-   if pos and not crosses(pos,pos) then
-    mob=Instance.new("Part") mob.Name="Frost Wisp [Test]" mob.Shape=Enum.PartType.Ball mob.Size=Vector3.new(3,4,3) mob.Color=Color3.fromRGB(107,173,237) mob.Material=Enum.Material.Neon mob.Anchored=true mob.CanCollide=false mob.CanTouch=false mob.Position=pos mob:SetAttribute("Health",40) mob.Parent=mobs slot.mob=mob
+  if not elf then
+   if target and not nearSpawn and now>=slot.ready and #mobs:GetChildren()<camps:GetAttribute("PopulationCap") then
+    local p=ground(home) if p and not forbidden(slot,p) then slot.elf=spawnElf(p) slot.plan=0 slot.waypoints=nil end
    end
-  elseif mob then
-   local goal=nearest and nearest.Position or home
-   local flat=Vector3.new(goal.X-mob.Position.X,0,goal.Z-mob.Position.Z)
-   if nearest and nearestD<=5 and now>=slot.hit and not crosses(mob.Position,goal) and sight(mob.Position,goal,{mobs,nearest.Parent}) then human:TakeDamage(6) slot.hit=now+1.4
-   elseif flat.Magnitude>1 then
-    local step=mob.Position+flat.Unit*math.min(8*dt,flat.Magnitude)
-    local pos=ground(step)
-    if pos and math.abs(pos.Y-mob.Position.Y)<3 and not crosses(mob.Position,pos) then mob.Position=pos
-    elseif not nearest then local safe=ground(home) if safe and not crosses(safe,safe) then mob.Position=safe end end
+  elseif not active then elf:Destroy() slot.elf=nil slot.ready=now+2
+  else
+   local dest=target and target.Position or home+Vector3.new(6*math.sin(now*.24),0,5*math.cos(now*.24))
+   local h=elf.Humanoid
+   if target and best<5 and now>=slot.hit and sight(pos,dest,{mobs,target.Parent}) and not crosses(pos,dest) then human:TakeDamage(script:GetAttribute("ContactDamage")) slot.hit=now+script:GetAttribute("AttackCooldown") end
+   if slot.target~=target then slot.target=target slot.plan=0 slot.waypoints=nil h:MoveTo(pos) end
+   local goal=dest
+   if not sight(pos,dest,{mobs,target and target.Parent or mobs}) then
+    if now>=slot.plan then
+     slot.plan=now+2 local path=Pathfinding:CreatePath({AgentRadius=2,AgentHeight=5,AgentCanJump=false})
+     local ok=pcall(function() path:ComputeAsync(pos,dest) end)
+     slot.waypoints=ok and path.Status==Enum.PathStatus.Success and path:GetWaypoints() or {} slot.index=2
+    end
+    local point=slot.waypoints and slot.waypoints[slot.index or 2]
+    if point and (pos-point.Position).Magnitude<4 then slot.index+=1 point=slot.waypoints[slot.index] end
+    goal=point and point.Position or pos
    end
+   if not crosses(pos,goal) and not (target and crosses(target.Position,target.Position)) then h:MoveTo(goal) else h:MoveTo(pos) end
+   local speed=elf.PrimaryPart.AssemblyLinearVelocity.Magnitude
+   for _,s in {-1,1} do local j=elf.PrimaryPart:FindFirstChild("Leg"..s.."Joint") if j then j.C0=CFrame.new(.55*s,-1.55,0)*CFrame.Angles(speed>1 and math.sin(now*9)*s*.28 or 0,0,0) end end
   end
  end
 end
