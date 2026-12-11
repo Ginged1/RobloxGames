@@ -21,6 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
+- Latest visual checkpoint is Team Create v43, including the new sleigh shell and packed-snow roads.
 - Latest visual checkpoint is Team Create v41. See Visual refinement for scope and remaining verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
@@ -48,6 +49,14 @@
 - Never commit credentials or sensitive player information.
 
 ## Environment implementation
+
+## Sleigh shell and road finish (Team Create version 43)
+
+- The sleigh now wears a generated curved red shell with green lining, curled runners, and fitted brass rein crossbar and lanterns. The original chassis, runners, side panels and legacy coachwork remain for physics and rollback with visual transparency stored in BeforeShellTransparency. The fitted mesh and fittings are massless and non-colliding. Seats and tow-team controls retain their existing positions.
+- All 256 main, departure and access road parts now use native Snow with a darker packed-snow tint. Their previous physical properties are explicitly retained. The generated PackedWinterTrail material failed texture loading, so no road uses it. The rejected covered-cab mesh is stored outside Workspace in ServerStorage.SleighCabVisualStudy.
+- Added detailed cages, hoods and glass to 21 environment lanterns. The sleigh shell uses asset 78395211335998 and the geometry is mounted under SantaSleighPrototype.SculptedSleighShell.
+- Verified in a local client that the driver boarded naturally, drove 113 route studs, exited clear of the seat, and boarded the right passenger seat. The new shell remained visible. Trailhead rendering sample was 93 draw calls / 176,453 triangles. A foreground desktop sample ran at about 60 FPS, median 16.65 ms and p95 18.10 ms. Background samples were throttled to 15 FPS. Mobile and two-client shell checks remain pending.
+
 
 ## Visual refinement (Team Create version 41)
 
@@ -210,6 +219,8 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+
+- 2026-12-10 — Saved v43 with sculpted sleigh shell, packed-snow roads and lantern detail; verified boarding and desktop rendering.
 
 - 2026-12-10 — Saved v41 with refined lighting and chalet roof/window details.
 
