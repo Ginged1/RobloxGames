@@ -14,7 +14,7 @@
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
-- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture, stable courtyard, and rebuilt reindeer visuals.
+- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
 - GitHub script synchronization and repository source layout remain unconfigured/unverified.
 
@@ -55,11 +55,12 @@
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
-- `Chassis.FrontTowSocket`, the reindeer's `RearHitch` and `FrontHitch`, and two chassis upgrade sockets provide mounting points. At Candy Cane Valley's Reindeer Stables (`Chunk108.Reindeer Stables.RecruitmentStop`), park the sleigh in the turnout and hold E near `Reindeer02`. The server checks player proximity and whether the sleigh is parked and nearly stationary, attaches the reindeer once using the hitch, retains server physics ownership, and raises the forward speed cap by 6 studs/s (36 to 42 with the current defaults). Recruitment resets with the play session. Reindeer animation, further progression, and other upgrade behavior remain open.
+- `Chassis.FrontTowSocket`, the reindeer's `RearHitch` and `FrontHitch`, and two chassis upgrade sockets provide mounting points. At Candy Cane Valley's Reindeer Stables (`Chunk108.Reindeer Stables.RecruitmentStop`), park the sleigh in the turnout and hold E near `Reindeer02`. The server checks player proximity and whether the sleigh is parked and nearly stationary, attaches the reindeer once using the hitch, retains server physics ownership, and raises the forward speed cap by 6 studs/s (36 to 42 with the current defaults). Recruitment resets with the play session. A traveling gait, further reindeer progression, and other upgrade behavior remain open.
 
 - Version 9 adds massless decorative sleigh coachwork and reindeer tack, including curved side panels, brass trim, upholstery, and corner lanterns. `StarterGui.SleighControls` provides a contextual boarding hint and shows speed, team size, and controls while driving.
 
-- Version 11 adds `SculptedReindeer` to both reindeer. The massless visual geometry uses shaped body volumes, connected legs with cloven hooves, branched antlers, individual coat markings and facial details, and fitted harnesses with bells. The preserved body roots, hitch attachments, and recruitment interaction still control the tow team. Both reindeer are static models.
+- Version 11 adds `SculptedReindeer` to both reindeer. The massless visual geometry uses shaped body volumes, connected legs with cloven hooves, branched antlers, individual coat markings and facial details, and fitted harnesses with bells. Version 13 refines both silhouettes with narrower shoulders and muzzles, smoother coat transitions, slimmer legs, and better-joined antlers. The preserved body roots, hitch attachments, and recruitment interaction still control the tow team.
+- `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
@@ -75,16 +76,18 @@
 - Version 9 single-client Studio tests verified the boarding hint and driver HUD, roughly 103 studs of driving through the gateway, and recruitment at the stables after positioning the test player and sleigh. The recruited reindeer's new tack joined the server-owned assembly, and the speed cap remained 42 studs/s. A 101-point centerline inspection found continuous support from the final road segment into the workshop terrace.
 - One short post-pass desktop Studio sample at the trailhead measured about 60 FPS. Full-route, multiplayer, console, and mobile checks remain open.
 - Version 11 single-client Studio test verified about 104 studs of driving through the gateway, the appearance model moving with the starting sleigh, and the stable prompt requiring the parked sleigh. After recruitment the second appearance model shared the server-owned chassis, and repeating the input left the cap at 42 studs/s. Edit mode retained one starting reindeer and one waiting at the stables. Inspected the stable frontage and both the proportions and silhouette of the replacement reindeer in Studio. Full-route multiplayer and mobile performance remain open.
+- Version 13 single-client Studio tests verified the starting and waiting reindeer animate at rest, with about 19 degrees of observed head rotation and measurable ear and tail movement at the stables. The near-camera visuals cleaned up when the player moved away. Boarding and driving through the gateway still worked, and the recruited reindeer continued animating on the server-owned sleigh with its 42-stud/s speed cap. Mobile rendering and multi-client presentation remain unverified.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Run a multiplayer ride from the trailhead to the stables and continue toward the North Pole. Check streaming, steering and parking clearance, and current performance. Preserve the hand-authored Studio changes through version 11 before regenerating the map.
+1. Run a multiplayer ride from the trailhead to the stables and continue toward the North Pole. Check streaming, steering and parking clearance, and current performance. Preserve the hand-authored Studio changes through version 13 before regenerating the map.
 2. Verify Cartnite GitHub/MCP access, community experience ownership and individual work boundaries.
 3. Select Roblox Studio/source synchronization workflow and repository layout.
 4. Establish a playable development baseline and verification process.
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Saved Team Create version 13 with slimmer reindeer silhouettes and procedural idle motion. Verified both reindeer in Studio, including after recruitment.
 - 2026-12-10 — Saved Team Create version 11 with detailed buildings and stops, the expanded stable courtyard, and rebuilt reindeer visuals. Verified sleigh driving and one-time recruitment in Studio.
 - 2026-12-10 — Saved Team Create version 9 with twilight lighting, regional art and materials, sleigh and reindeer detail, a driving HUD, and the North Pole workshop arrival. Verified driving and stable recruitment in Studio.
 - 2026-12-10 — Applied and inspected the winter ridge and festive vegetation pass in Studio.
