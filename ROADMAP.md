@@ -58,7 +58,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **F01–F03 and F05–F06 progress:** Team Create v37 includes an opt-in feed trial. Temporary values are 75 of 100 carrots at departure, 1 carrot per 28 driven studs, a warning at 20, and up to 35 carrots per sack. The team stops at zero. A full team leaves the sack in the backpack. Solo testing verified consumption, parked stability, empty lockout, refill and capacity clamping. The trial remains disabled by default while resupply placement and balance are open.
 
-**Next implementation:** Verify the same feed and warning on two clients, including a seat swap, refill, and respawn. Keep the feed trial off by default until the first resupply location is tested.
+**F02, F03, F05, and F06 verified for the opt-in trial:** Two local clients on v37 saw the same low warning at 1.8 carrots, the empty warning at zero, and 35/100 after the only carried sack was spent. The players swapped seats and drove away. After parking, the passenger respawned while the surviving driver kept the same shared 33.14 carrots. The trial was enabled in the local session only.
+
+**Next implementation:** P01–P02. Place one accessible carrot resupply within starting range, then exercise the first refill with the trial enabled.
 
 ### S01 baseline log — December 10, 2026
 
@@ -86,11 +88,11 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | ID | Status | Small task | Done when |
 | --- | --- | --- | --- |
 | F01 | 🟡 | Define the first carrot rules | Agree on starting feed, what consumes it, how a sack refills it, how the sleigh behaves at zero, and how players recover. Exact values can be tuned after the short-route test. |
-| F02 | 🟡 | Track feed on the shared sleigh | The server assigns the same feed value to the whole crew. Verify consumption while driving, what happens while parked, and a bounded value through respawn or seat changes. |
-| F03 | 🟡 | Apply low and empty feed behavior | The low-feed state gives the agreed warning. At zero, the sleigh follows the agreed movement rule and can recover when fed, including midway through a trip. |
+| F02 | ✅ | Track feed on the shared sleigh | The server assigns the same feed value to the whole crew. Verify consumption while driving, what happens while parked, and a bounded value through respawn or seat changes. |
+| F03 | ✅ | Apply low and empty feed behavior | The low-feed state gives the agreed warning. At zero, the sleigh follows the agreed movement rule and can recover when fed, including midway through a trip. |
 | F04 | ✅ | Make one world carrot sack collectible | One player can pick up a readable carrot sack and see it in their inventory. A simultaneous pickup gives it to only one player. |
-| F05 | 🟡 | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
-| F06 | 🟡 | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
+| F05 | ✅ | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
+| F06 | ✅ | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
 | I01 | 🟡 | Choose a small starting loadout | Agree on starter tools and which items occupy the backpack. Distinguish temporary test equipment from the intended starting loadout. |
 | I02 | 🟡 | Make slots and counts readable | A player can identify, equip, and use a tool or supply and see how many they carry. Verify pickup, use, a full backpack, and the agreed behavior on respawn. |
 

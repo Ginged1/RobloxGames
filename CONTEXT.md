@@ -154,6 +154,10 @@ Team Create v36 adds a labeled carrot sack at the reindeer stables. Two local cl
 
 Team Create v37 includes an opt-in feed trial. Temporary values are 75 of 100 carrots at departure, 1 carrot per 28 driven studs, a warning at 20, and up to 35 carrots per sack. The team stops at zero. A full team leaves the sack in the backpack. Solo testing verified consumption, parked stability, empty lockout, refill and capacity clamping. The trial remains disabled by default while resupply placement and balance are open.
 
+## Shared feed test
+
+Two local clients on v37 saw the same low warning at 1.8 carrots, the empty warning at zero, and 35/100 after the only carried sack was spent. The players swapped seats and drove away. After parking, the passenger respawned while the surviving driver kept the same shared 33.14 carrots. The trial was enabled in the local session only.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
