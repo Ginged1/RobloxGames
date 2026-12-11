@@ -7,19 +7,19 @@
 4. Respect the current task scope, project decisions and contributor ownership. Ask before changing major architecture, publishing, or performing destructive actions.
 
 ## Development and collaboration
-- Use focused feature branches and pull requests targeting main; avoid force pushes and unrelated edits.
+- Commit shared context directly to root CONTEXT.md on main. Do not open pull requests. Avoid force pushes and unrelated edits.
 - Keep changes reviewable; preserve existing behavior unless a change is requested.
-- Coordinate overlapping work using issues or PRs and the active work section of CONTEXT.md. Never invent ownership or status.
+- Coordinate overlapping work using issues and the active work section of CONTEXT.md. Never invent ownership or status.
 - For Roblox, treat client input as untrusted. Validate remote requests, permissions, game economy and persistent data on the server. Never commit credentials or private player data.
 - Do not assume a Studio/Rojo workflow or source layout until the team selects one.
 - Run relevant tests and Studio playtests where possible. Report exactly what was tested, what passed, and what could not be verified.
 
 ## Rolling context — mandatory completion protocol
-- After every meaningful change to code, assets, design, architecture, configuration, decisions, task status or known issues, update root CONTEXT.md in the same branch and preferably the same commit as the change.
+- After every meaningful change to code, assets, design, architecture, configuration, decisions, task status or known issues, update root CONTEXT.md directly on main, including when the implementation lives in Studio or on another branch.
 - Update the relevant current-state sections in place. Remove or correct superseded facts; keep a short dated change summary and handoff notes. Git history is the long-term archive.
 - Record affected files/systems, decisions and rationale, interfaces or dependencies, verification results, open issues and next steps as applicable. Use actual facts, not speculation. Distinguish planned, implemented and verified.
-- Before opening or updating a PR, read the latest main context, reconcile concurrent edits without losing valid contributions, and ensure the branch context matches its actual code. Never resolve a context conflict by blindly choosing one side.
-- A task is not complete until context reflects the resulting state. If no project state changed, no context edit is required; explain that in the PR where applicable.
+- Read the latest CONTEXT.md on main before writing. If another contributor updates it concurrently, reread and reconcile their edits before retrying.
+- A task is not complete until context reflects the resulting state. If no project state changed, no context edit is required.
 - If repository write access is unavailable, provide the exact proposed context changes and say they have not been committed.
 
 ## Authority and scope
