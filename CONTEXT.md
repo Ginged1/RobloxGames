@@ -21,6 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
+- Latest visual checkpoint is Team Create v41. See Visual refinement for scope and remaining verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -47,6 +48,14 @@
 - Never commit credentials or sensitive player information.
 
 ## Environment implementation
+
+## Visual refinement (Team Create version 41)
+
+- User requested a visual-first pass. Lighting now uses Realistic style, cooler outdoor fill, warmer highlights, restrained bloom, and smaller sun/moon discs. Large window panes use warm SmoothPlastic instead of clipped Neon. The current authored time is 16.25.
+- Added ChaletFinish to 59 existing buildings, with cedar gable infill, attic windows, carved bargeboards, roof ribs, rounded eave snow, and stone foundation courses. Added WindowCraft to 118 existing windows with glazing bars, frames, snowy sills and planted winter boxes. All added geometry is anchored and non-colliding with queries and touch disabled.
+- ServerStorage.WonderlandChaletFinish contains the gable recipe and skips groups already finished. Window additions and lighting are currently live Studio edits. Preserve them during regeneration.
+- Edit-time visual checks covered the trailhead and Evergreen Crossing shop fronts. Mobile performance, client lighting and full route views remain to check.
+
 - Live Studio environment polish is in `Workspace.ChristmasWonderland.WinterArt`. To reapply just the art, run `require(game.ServerStorage.WonderlandPolish)(workspace.ChristmasWonderland)` in Edit mode. The optional second argument defaults to Seed 12250, RidgeSpacing 155 studs, RidgeDistance 530 studs and BulbsPerTree 6. Source: `studio/WonderlandPolish.luau` and the post-generation hook in `studio/WonderlandGenerator.luau` on `environment/christmas-wonderland`. Use the art-only command on the live place to preserve the hand edits. For just the mountain geometry, call `require(game.ServerStorage.WonderlandPolish)(workspace.ChristmasWonderland, {BoundaryOnly = true})` in Edit mode. This replaces only the owned ridge faces and preserves the rest of the existing art and expansion.
 - A closed ring of 300 ridge cross-sections replaces the visible legacy ridges. Version 16 moved the nominal cliff line 165 studs farther from the centerline and added long snowy aprons and a lower valley floor beside the village-to-forest connector. The original wedge cliffs provided the collision boundary through version 19. In version 19, the continuous Roblox Terrain slopes became the visible and collidable landscape. Across 1,551 mapped trees the pass adds 9,306 Neon bulbs, occasional peppermint trees, wreath lanterns and presents. Reapplying produced the same 15,703 art parts. All 540 lateral boundary rays hit; vertical samples detected zero new collidable obstacles at road, connector, access and parking centers. The trailhead was visually inspected after adjusting bulb placement. An initial three-second desktop client sample measured 60 FPS at spawn; mobile, full traversal, and player escape testing are pending.
 - Christmas Wonderland is built in Studio under `Workspace.ChristmasWonderland`. The existing spawn and SantaSleighPrototype remain. In the Studio Edit Command Bar run `require(game.ServerStorage.WonderlandGenerator)()` to regenerate. The generator source is `studio/WonderlandGenerator.luau` on the `environment/christmas-wonderland` branch. Regeneration replaces the owned map and reapplies winter lighting. The version 8 trailhead, route changes, and stable recruitment are authored in the live Studio place and have yet to be integrated into that generator. Back up the Studio place and port these changes before regenerating.
@@ -201,6 +210,8 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+
+- 2026-12-10 — Saved v41 with refined lighting and chalet roof/window details.
 
 - 2026-12-10 — Saved v27 with stopped sleigh exits and desktop hotbar spacing after a two-client playtest.
 - 2026-12-10 — Completed the S01 two-client baseline on Team Create v26 and logged seat-exit and HUD issues. Documentation only.
