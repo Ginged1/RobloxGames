@@ -21,7 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest visual checkpoint is Team Create v52. See Winter visual refinement for scope and verification.
+- Latest visual checkpoint is Team Create v53. See Winter visual refinement for scope and verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -49,11 +49,12 @@
 
 ## Environment implementation
 
-## Winter visual refinement (Team Create version 52)
+## Winter visual refinement (Team Create version 53)
 
 - A carved timber waiting bench fills the clear side of the departure pavilion. Twelve shop chimneys have gentle smoke plumes using a built-in particle texture. Both are decorative and non-colliding.
 - Candy Cane Valley had moved east and upward while its smooth Terrain stayed at the former location. Version 52 adds snow around the current 42 road chunks using the scoped ServerStorage.CandyValleySmoothGround recipe. All 132 sampled road, access and courtyard points found Terrain, with no sampled pavement buried. Added 396 shoulder details across those 42 chunks and 27 spruce trees. Existing roads and buildings were preserved. Road joins between relocated regions still need a separate route review.
-- A generated seven-piece reindeer visual study (asset 113800482621550) is under ServerStorage.SculptedReindeerStudy. It has separate head, legs and tail. Production integration and motion checks are in progress.
+- Both reindeer now wear the seven-piece sculpted asset 113800482621550, fitted by ServerStorage.SculptedReindeerVisual at scale 1.4. The original Body, collision, hitch attachments and recruitment logic remain authoritative. Legacy visuals have BeforeMeshReindeerTransparency attributes, and their client gait scripts are disabled with the former state recorded. New massless non-colliding parts use the shared client gait for separate head, tail and four leg joints. Template is ServerStorage.SculptedReindeerStudy. The temporary Workspace review clone was removed in v53.
+- V53 solo verification measured 36.02 studs/s, synchronized diagonal leg pairs with zero sampled phase error, and a settled stop at 0.002 studs/s. A staged stables test used the normal E prompt, recruited Reindeer02, found two traces and a 1.00-stud hitch gap, and reversed with both torsos fitted within 0.00025 studs of their bodies. Head and tail motion changed at rest. This does not replace a final human review of hoof contact, two-client mesh animation or real mobile performance.
 - Current art direction is a warm Christmas village against cool snow, with Realistic lighting, restrained bloom, authored time 17.15, readable travel surfaces and original chalet details.
 - ChaletFinish adds cedar gable infill, framed attic windows, bargeboards, roof ribs, soft eave snow and stone courses to 59 buildings. WindowCraft adds glazing bars, frames, snowy sills and winter planting boxes to 118 windows. Large glowing panes were changed to warm SmoothPlastic. ServerStorage.WonderlandChaletFinish holds the gable recipe and skips finished groups.
 - The sleigh wears a generated curved red shell with green lining and curled runners, plus fitted brass reins and lanterns. Its seats and driving controls retain their existing positions. The original chassis and legacy body remain for physics and rollback, with former visual transparency stored in BeforeShellTransparency. New shell and fittings are massless and non-colliding. Shell asset 78395211335998 is under SantaSleighPrototype.SculptedSleighShell.
