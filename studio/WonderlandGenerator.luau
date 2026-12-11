@@ -157,5 +157,12 @@ return function(overrides)
  if old then old:Destroy() end root.Parent=workspace
  local lighting=game:GetService("Lighting")
  lighting.OutdoorAmbient=rgb(161,183,205) lighting.Ambient=rgb(118,136,158) lighting.ClockTime=15.6 lighting.FogColor=rgb(211,227,238) lighting.FogStart=550 lighting.FogEnd=1550
+ local plate=workspace:FindFirstChild("Baseplate")
+ if plate and plate:IsA("BasePart") then
+  plate.Material=Enum.Material.Snow
+  plate.Color=Color3.fromRGB(224,238,246)
+  local grid=plate:FindFirstChild("Texture")
+  if grid and grid:IsA("Texture") then grid.Transparency=1 end
+ end
  return root
 end
