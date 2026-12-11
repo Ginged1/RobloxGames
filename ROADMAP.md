@@ -17,42 +17,92 @@ This checklist tracks the work needed to turn the current Studio prototype into 
 - Before marking a feature ✅, record the Studio version or commit, what was tested, and the result. Confirm the finished experience matches the agreed design. Keep partial implementations and unverified behavior at 🟡 or 🔵. Reopen a check if it regresses.
 - Update this checklist with [CONTEXT.md](./CONTEXT.md) after meaningful changes. The roadmap is the shared source for pending work; context records what is actually in the game. Initial status reflects the documented Studio version 26 baseline.
 
-## 1. Make departure and the sleigh reliable
+## Start here — one short co-op ride
 
-| Status | Feature | Acceptance target |
-| --- | --- | --- |
-| 🟡 | Trailhead and onboarding | Players spawn at Christmas Village at the start of the road, find the sleigh and boarding seats without help, learn the controls, and can depart together. The departure stays protected. |
-| 🟡 | Full-size co-op sleigh | Refine the existing prototype into the shared mobile base it is meant to be. Agree on party size, passenger space, riding positions, and room for recruits or cargo. Test boarding, turns, slopes, stops, and reboarding with multiple riders. |
-| 🟡 | Reindeer team | Keep the staggered idle motion and build a convincing pulling gait. Check reins and harnesses at rest and in motion, with both one and two reindeer. Keep the ability to expand the team later. |
-| 🟡 | Third-person driving and road visibility | Frame the sleigh, road, and upcoming turns together. Verify that the camera remains useful near gates, tunnels, bridges, and stops. Use the temporary test car for route diagnosis where helpful. |
-| 🟡 | Driving HUD and journey progress | Extend the existing speed, team size, and controls display with feed and North Pole route progress. Show low feed and empty feed clearly. Check that controls and warnings stay readable while moving and are appropriate to driver versus passenger. |
-| ⏸️ | Lobby selector and queue | Defer lobby bays, run selection, and matchmaking. The playable starting point for this milestone is the existing trailhead. |
+Work these in order. Use the existing sleigh and nearest useful stop for the first run. Adjust the order when a playtest uncovers a blocker.
 
-## 2. Build one complete scavenging and recruiting stretch
+| ID | Status | Small task | Done when |
+| --- | --- | --- | --- |
+| S01 | 🟡 | Capture the current two-player baseline | In one Studio session, a driver and a passenger spawn, board, drive through the village gateway, stop, and leave the sleigh. Record the first reproducible issue, if any, with the place version and location. Solo boarding has already been tested. |
+| S02 | ⬜ | Agree on the sleigh's footprint and capacity | Record the intended player seats, farmer position, and cargo space. Test the rough footprint through the existing departure and safe-zone gates before investing in art. |
+| S03 | 🟡 | Refine the trailhead approach | A new player can find the front and rear seats from the spawn without coaching. Boarding signs are legible from the direction players actually approach. |
+| S04 | 🟡 | Refine driver and passenger boarding | Separate players can choose their seats at the same time, swap roles, and exit and reboard at a stop without getting trapped or ejected. |
+| S05 | 🟡 | Refine the first drive and stop | With both riders aboard, the sleigh clears the gateway, steers through a bend, holds a moderate grade, and comes to a stable stop. The passenger sees the same motion and stays seated. |
+| S06 | 🟡 | Check the first pull-off | From the road, the driver can spot, enter, park in, and leave one chosen turnout. The crew can walk between the sleigh and stop without being blocked by rails or props. |
+| S07 | 🟡 | Frame the third-person driving camera | The driver can see the reindeer, the lane ahead, and the turnoff. The camera has a usable view at gates, near a fence, and while reversing. A passenger keeps their own view. |
+| S08 | 🟡 | Refine the driver's existing HUD | Driver speed, reindeer count, and controls are readable while driving and stop showing when irrelevant. Passenger prompts match what a passenger can do. |
+| S09 | ⬜ | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
+| S10 | ⬜ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
 
-This is the first integrated milestone. A crew leaves the trailhead, drives while spending carrots, spots and works through one scavenging stop, completes or skips the rescue detour, then reaches a safe compound and resumes the trip.
+**First work session:** S01. Run the short ride and record the first point that needs attention. The first implementation should resolve that issue or the next item in order if the ride passes. Keep the longer route, final vehicle art, and survival systems out of this first test so issues are easier to isolate.
 
-| Status | Feature | Acceptance target |
-| --- | --- | --- |
-| ⬜ | Carrot sacks and sleigh feed | Carrots power travel. Starting feed must carry players to a reachable resupply opportunity and cannot carry the sleigh to the end of the map. The server owns feed and sack use. Verify depletion, low and empty states, refilling, and a fair way to recover when stranded. |
-| 🟡 | Starter loadout, backpack, and hotbar | Build on the temporary tools and default Backpack. Set the intended starting weapons and storage rules. Players can see, equip, carry, and use supplies on foot and can tell when they are full. Verify that shared pickups or sack use are awarded and consumed only once. |
-| ⬜ | First roadside scavenging stop | Build one original winter point of interest that the crew can spot in motion. Use a recognizable shape plus a readable signal, such as a colored flare or a winter beacon. Test pulling off, finding useful loot or carrots, and rejoining the road. |
-| 🟡 | First major detour and rescue | Give the detour strong lead-in cues through signage, a visible turnoff, and a timely prompt. Barriers and scenery can draw attention to it while the main route remains passable. Choose the encounter and first mission location. Test completing it, skipping it, and leaving and returning. |
-| 🟡 | Recruit a reindeer and a farmer | Build on the working stable reindeer pickup. Rescue an original reindeer farmer during the first rescue encounter, let the farmer board and assist the crew, and let a reindeer join the team. Keep both recruits distinguishable and verify that the team receives each reward only once, with seats, feed, and progress staying consistent. |
-| 🟡 | First enemy encounter | Reuse the existing Bramble Elf and Holly Snowman prototypes where useful. Evil elves are a candidate for the farmer rescue. Set the final enemies and roles later. Test fair warning, readable attacks, co-op combat, loot, and retreat to safety. |
-| 🟡 | Safe compound and service loop | Build on the three staffed drive-through compounds. Use the first as a real resupply stop. Make the entrance, protection state, and available services clear. Test parking, shopping, and departure, and verify that hostiles and their attacks cannot enter or affect players inside. Decide where carrots are stocked and how that supply fits the economy. |
-| ⬜ | Integrated co-op playtest | Run the full stretch with a crew, including a feed shortage and recovery, a completed rescue, and a run that skips the rescue. Record where players get confused or stuck, fix the problems, and rerun the stretch before accepting it. |
+## 1. Finish the sleigh and reindeer presentation
 
-## 3. Scale the journey to the North Pole
+| ID | Status | Small task | Done when |
+| --- | --- | --- | --- |
+| V01 | 🟡 | Fit the larger sleigh body to the tested footprint | The body, seat spacing, farmer position, and storage area fit the layout agreed in S02. Riders can still board, and the finished body clears the same gates. |
+| V02 | 🟡 | Check the first reindeer's hitch | Reins, harness, and runners look connected at rest and through an ordinary turn. The visual parts stay clear of the driver and passenger. |
+| V03 | ⬜ | Add and tune a pulling gait | The gait transitions smoothly from the existing idle motion when the sleigh starts and stops. Hoof timing looks plausible at the speeds used in the short ride. |
+| V04 | 🟡 | Verify the two-reindeer formation | After recruitment, both reindeer remain visible and align correctly at rest, on a turn, and while pulling. The added geometry leaves the sleigh handling and collision usable. |
+| V05 | ⬜ | Show route progress | Display progress toward the North Pole from the shared sleigh's route position. Test starting, driving forward, reversing, and visiting a side road. Side trips and reversing cannot award false forward progress. |
 
-| Status | Feature | Acceptance target |
-| --- | --- | --- |
-| 🟡 | Road, scenery, and route pacing | Use the six-region map, smooth terrain, timber wayfinding, turnouts, and bridges as the baseline. Space resupply, detours, compounds, and quiet driving so the route has rhythm. Drive the full route at normal speed after fixes and check side-road and gate clearance. |
-| 🟡 | Day/night and changing winter weather | Build on existing fog, snowfall, and regional weather. Add visible daylight-to-night transitions, moonrise, and a changing night sky. Test road visibility and landmark readability in both daylight and darkness, and decide whether night affects encounters. |
-| 🟡 | Reindeer upgrades and difficulty progression | Build on the second reindeer's speed bonus and the existing patrols. Define clear benefits, feed cost, and increasing challenge. Test whether crews with different upgrade choices still get a viable run. |
-| 🟡 | Compound and economy progression | Refine the prototype merchants, SnowCoins, pickups, and services across all three compounds. Tune prices, feed availability, and travel distance together. Test concurrent purchases and protection at each stop. |
-| 🟡 | North Pole arrival and ending | Build on the workshop and arrival plaza. Define what finishes a run, what the crew sees when reaching the North Pole, and how a run restarts. Verify that an ordinary crew can reach and complete the destination. |
-| ⬜ | Full release-readiness playtest | Run an uninterrupted multiplayer journey. Check feed balance, pacing, route and encounter behavior, recovery after deaths, and device readability and performance on supported inputs. Address the findings and rerun before marking the release milestone accepted. |
+## 2. Make one scavenging stop and carrot refill playable
+
+### Feed, sacks, and inventory
+
+| ID | Status | Small task | Done when |
+| --- | --- | --- | --- |
+| F01 | ⬜ | Define the first carrot rules | Agree on starting feed, what consumes it, how a sack refills it, how the sleigh behaves at zero, and how players recover. Exact values can be tuned after the short-route test. |
+| F02 | ⬜ | Track feed on the shared sleigh | The server assigns the same feed value to the whole crew. Verify consumption while driving, what happens while parked, and a bounded value through respawn or seat changes. |
+| F03 | ⬜ | Apply low and empty feed behavior | The low-feed state gives the agreed warning. At zero, the sleigh follows the agreed movement rule and can recover when fed, including midway through a trip. |
+| F04 | ⬜ | Make one world carrot sack collectible | One player can pick up a readable carrot sack and see it in their inventory. A simultaneous pickup gives it to only one player. |
+| F05 | ⬜ | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
+| F06 | ⬜ | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
+| I01 | 🟡 | Choose a small starting loadout | Agree on starter tools and which items occupy the backpack. Distinguish temporary test equipment from the intended starting loadout. |
+| I02 | 🟡 | Make slots and counts readable | A player can identify, equip, and use a tool or supply and see how many they carry. Verify pickup, use, a full backpack, and the agreed behavior on respawn. |
+
+### First roadside stop and supply tuning
+
+| ID | Status | Small task | Done when |
+| --- | --- | --- | --- |
+| P01 | ⬜ | Pick one stop and a roadside signal | Mark a stop reachable on starting feed. Identify an original winter landmark, then place one readable cue the driver can spot before the turnout. |
+| P02 | ⬜ | Build a small, walkable loot area | The crew can park, walk to the loot, find at least one useful item or carrot sack, and get back to the sleigh. The stop reads as a place worth investigating. |
+| P03 | ⬜ | Complete the first real refill | Starting at the trailhead, stop, pick up a sack, feed the reindeer, and drive away using the normal controls. Repeat while ignoring the stop to check the agreed recovery behavior. |
+| P04 | ⬜ | Tune the first stretch | A crew following the cues can reach the first reasonable resupply. A crew cannot travel all the way to the North Pole on its starting feed. Record travel and consumption observations before changing values. |
+
+## 3. Make the rescue detour and safe compound work together
+
+| ID | Status | Small task | Done when |
+| --- | --- | --- | --- |
+| R01 | ⬜ | Choose the first rescue site and farmer role | Agree on the location, the rescue objective, who guards it, and one thing the farmer does onboard. Evil elves are a candidate. Align the mission and the existing stable recruitment so players understand how each reward is earned. |
+| R02 | ⬜ | Signpost the optional turnoff | The driver sees a timely cue, can take the branch with room to turn, and can stay on the main road to skip it. The prompt clears after either choice. |
+| R03 | 🟡 | Build one fair rescue encounter | The crew can understand the threat and objective, fight or retreat, and return without getting permanently stuck. Reuse the existing enemy prototypes where they fit the agreed encounter. |
+| R04 | ⬜ | Recruit the farmer | Completing the rescue allows one claim by the crew. The farmer reaches the sleigh, has a clear onboard place, and performs the one agreed assist. Test simultaneous interaction and disembarking or returning. |
+| R05 | 🟡 | Recruit the second reindeer as part of the stretch | The crew can tell how to recruit it and what benefit it brings. Test joining, repeated interaction, the hitch in motion, and the agreed effect on feed. |
+| R06 | ⬜ | Verify skip, return, and reset behavior | Run the detour once to completion, once without stopping, and once leaving partway and returning. Verify how completion and rewards reset between runs. |
+| C01 | 🟡 | Refine the first safe-zone arrival | The driver sees the approach and protection cues, can pass through the gates, and knows where to park. Both riders can see whether they are inside. |
+| C02 | 🟡 | Verify protection at the actual boundary | With two clients, test enemies pursuing, throwing or attacking near the gate. Check that players inside stay protected, there is no unintended gap, and normal danger resumes outside. |
+| C03 | ⬜ | Add one reliable carrot resupply at the compound | Decide the first source of carrots and its availability or price. A crew can obtain the supply and continue. Verify stock and purchase behavior with two clients where shared. |
+| C04 | 🟡 | Refine one useful shop interaction | Players can recognize a service, see the offer and cost, complete the action, and understand its result. Use the existing merchants as the starting point. |
+| T01 | ⬜ | Review the first complete playable stretch | With a crew, play from spawn through scavenging, the farmer and reindeer rescue, and the safe compound. Repeat with a skipped rescue and a feed shortage. Fix and rerun the issues before accepting the integrated stretch. |
+
+## 4. Extend the proven loop across the map
+
+| ID | Status | Small task | Done when |
+| --- | --- | --- | --- |
+| L01 | 🟡 | Survey road trouble spots | Drive the main road at normal speed in the finished sleigh footprint. Log bridge, gate, tunnel, slope, and turnout snags individually and retest each fix. |
+| L02 | ⬜ | Space supplies and quiet stretches by region | Measure the real time between supplies and stops. Tune carrot availability, pacing, and recoverability by region based on runs rather than nominal distances. |
+| L03 | ⬜ | Extend the tested stop pattern | Add or refine one stop at a time and give it a distinct reason to pull over. Check its cue, parking, walking access, and reward independently. |
+| L04 | 🟡 | Build and review day-to-night transitions | Add time progression over the existing winter weather. Verify that sky and moon transitions read clearly, and that driving, stops, and signs remain legible at night. |
+| L05 | ⬜ | Decide and test how darkness affects play | Agree on any nighttime changes to threats or resources. Verify whether players can tell what changed and still recover from trouble. |
+| L06 | 🟡 | Refine one reindeer upgrade at a time | For each upgrade, give a clear benefit and test it on the same stretch with and without the upgrade. Check that it remains viable with the current feed economy. |
+| L07 | 🟡 | Refine compound economy and difficulty by leg | Tune service availability, prices, pickups, and encounters on individual route legs before balancing a whole run. Check simultaneous purchases and pickups. |
+| L08 | 🟡 | Build the North Pole completion interaction | Agree on the finish condition, make arrival and its result clear, and verify what happens after success or restart. Use the existing arrival plaza and workshop. |
+| L09 | ⬜ | Run the full multiplayer journey after fixes | Play start to finish in one run at normal speed. Verify feed, detours, protection, deaths and recovery, and North Pole completion. Check interface and performance on the supported devices and inputs before release acceptance. |
+
+## Deferred work
+
+- ⏸️ **Lobby selector and queue.** Run selection, lobby bays, and matchmaking remain deferred. The existing Christmas Village trailhead is the playable starting point.
 
 ## Decisions to settle when the relevant item starts
 

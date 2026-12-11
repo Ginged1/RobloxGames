@@ -136,11 +136,12 @@
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Follow [ROADMAP.md](./ROADMAP.md). Start with the trailhead and co-op sleigh baseline, then connect carrot feed, one scavenging stop, the farmer and reindeer rescue, and a safe compound into the first complete stretch.
+1. Start with S01 in [ROADMAP.md](./ROADMAP.md). Run one short two-player baseline ride from spawn through the gateway to a stop, then use the first reproducible issue or the next checklist item to set the first implementation task. The roadmap now separates departure, vehicle and reindeer refinement, carrot scavenging, rescue, safe compounds, and full-route work into individually testable tasks.
 2. Run a multiplayer ride from the trailhead through gates, slopes, and stops. Verify streaming, passenger stability, safe-zone protection, and device readability. Preserve the hand-authored Studio changes before regenerating the map.
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+- 2026-12-10 — Expanded ROADMAP.md into an ordered start-now queue and individual acceptance checks. No gameplay changes.
 - 2026-12-10 — Saved Team Create version 26 with three fenced, drive-through Safe Zones and updated shop directions.
 - 2026-12-10 — Recorded the screenshot handoff, carrot sacks as travel fuel, the first rescue with a reindeer and farmer, deferred lobby selection, and the checklist with acceptance criteria. Documentation only.
 - 2026-12-10 — Saved Team Create version 23 with rebalanced compound spacing, protected departure, ranged snowmen and collectible gumdrop cash.
