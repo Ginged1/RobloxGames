@@ -21,7 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest visual checkpoint is Team Create v55. See Winter visual refinement for scope and verification.
+- Latest saved visual checkpoint is Team Create v58. It includes the v56 freight coach and its v58 craftsmanship pass. See Winter visual refinement for scope and verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -49,8 +49,11 @@
 
 ## Environment implementation
 
-## Winter visual refinement (Team Create version 55)
+## Winter visual refinement (Team Create version 58)
 
+- Version 58 adds FreightCoachCraft under the existing NorthPoleFreightCoach. Its 260 massless non-colliding parts refine swept steel runner tips, brass beading, freight sills and straps, canopy seams and fabric lining, boarding grips/treads, seat cushions, glass lanterns, parcel bows, sack ties and routing tags. ServerStorage.FreightCoachCraft is the finish recipe. It replaces only its own owned finish when reapplied. The v56 coach remains, and ServerStorage.NorthPoleFreightCoachBeforeCraft57 preserves its previous appearance. Previous runner transparency and lantern appearance are retained in BeforeCoachCraft attributes.
+- V58 solo checks naturally boarded the driver, drove 116 studs through the gateway, stopped at 0.0011 studs/s, and exited with Space. All 260 fittings retained chassis welds and the intended massless/non-colliding settings. Passenger navigation attempts did not confirm seating and need a correctly timed repeat. The taller coach canopy obscures the reindeer in the prior driver camera view, so camera refinement is the next pass. Final coach proportions, party capacity, full-route clearance and simultaneous riders remain open.
+- Studio reported that its Assistant plugin updated during the session and recommended a restart if instability occurs. MCP calls continued working during this check. No place publication was performed.
 - A carved timber waiting bench fills the clear side of the departure pavilion. Twelve shop chimneys have gentle smoke plumes using a built-in particle texture. Both are decorative and non-colliding.
 - Candy Cane Valley had moved east and upward while its smooth Terrain stayed at the former location. Version 52 adds snow around the current 42 road chunks using the scoped ServerStorage.CandyValleySmoothGround recipe. All 132 sampled road, access and courtyard points found Terrain, with no sampled pavement buried. Added 396 shoulder details across those 42 chunks and 27 spruce trees. Existing roads and buildings were preserved. Road joins between relocated regions still need a separate route review.
 - Both reindeer now wear the seven-piece sculpted asset 113800482621550, fitted by ServerStorage.SculptedReindeerVisual at scale 1.4. The original Body, collision, hitch attachments and recruitment logic remain authoritative. Legacy visuals have BeforeMeshReindeerTransparency attributes, and their client gait scripts are disabled with the former state recorded. New massless non-colliding parts use the shared client gait for separate head, tail and four leg joints. Template is ServerStorage.SculptedReindeerStudy. The temporary Workspace review clone was removed in v53.
@@ -198,7 +201,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
-- Current user priority is visual refinement across the trailhead, sleigh, buildings, stops and winter scenery.
+- Current user priority is sustained visual refinement across the trailhead, sleigh, buildings, stops and winter scenery, with small build/playtest/refine passes and saved checkpoints. The visual queue in ROADMAP.md records the agreed order. Current pass is coach camera visibility and passenger boarding verification after v58.
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
 - Studio MCP verified for the user; collaborator MCP and GitHub access not yet verified.
 - Contributors: user and Cartnite (reported). Community membership and roles assigned per user; exact experience ownership and permissions not independently verified.
@@ -225,6 +228,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+- 2026-12-11 — Saved Team Create v58 with the freight coach craftsmanship pass and its solo driver/attachment checks. Updated the visual work queue; coach camera visibility and passenger checks remain in progress.
 - 2026-12-11 — Team Create version 56 adds NorthPoleFreightCoach to SantaSleighPrototype: a 21.0 × 9.75 × 8.01 stud coach extension with an open-sided roofed cab, extended runners, freight bed, parcels, mail sacks and lamps. Reapply via require(game.ServerStorage.NorthPoleFreightCoach)(workspace.SantaSleighPrototype) in Edit mode. Source is studio/NorthPoleFreightCoach.luau on environment/christmas-wonderland. Single-client checks seated the avatar in each of the three existing seats separately and drove 95 studs with the freight deck attached. Full-route and simultaneous passenger checks remain open.
 
 - 2026-12-10 — Saved v50 with compact phone sleigh prompts after the v49 co-op visual review.

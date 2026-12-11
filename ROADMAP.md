@@ -4,19 +4,26 @@ This checklist tracks the work needed to turn the current Studio prototype into 
 
 ## Visual refinement — current priority
 
-The user has redirected current work toward visual appeal. Gameplay roadmap statuses below retain their prior meaning.
+Work one small pass at a time, inspect it in play, refine the observed issues and retest. The user approved sustained visual work on December 11. Preserve collaborator-authored objects and current gameplay. A completed edit remains 🟡 until its intended experience is refined and reviewed. Gameplay statuses below retain their prior meaning.
 
-| Area | Status | Current result and remaining review |
-| --- | --- | --- |
-| Lighting and materials | 🟡 | Realistic lighting, winter palette and restrained glow are in v50. Review the other regions and nighttime readability. |
-| Chalet architecture | 🟡 | Gable and roof details cover 59 buildings, and 118 windows have frames and winter boxes. Inspect the key stops in a running client. |
-| Sleigh presentation | 🟡 | Curved shell and brass fittings passed boarding, co-op travel and exit checks. Final footprint remains open under S02. |
-| Road and ground | 🟡 | Native packed-snow appearance on 256 road parts, plus low snow and shrub detail on 198 chunks. Preserve physical behavior and check regional views. |
-| Foliage | 🟡 | Added 159 varied spruce meshes. Review forest density and mobile rendering. |
-| Trailhead props | 🟡 | Refined gateway, supply stands, lanterns and waiting bench. Preserve spawn and boarding access. |
-| Phone framing | 🟡 | Landscape and portrait iPhone views were checked. v50 uses compact vehicle prompts to expose more of the sleigh. |
-| Performance | 🟡 | Early foreground desktop sample was 60 FPS. Recheck after the final regional art and on mobile hardware. |
+| ID | Status | Visual pass | Next small task / review target |
+| --- | --- | --- | --- |
+| A01 | 🟡 | Consistent Christmas art direction | Match snow thickness, timber, brass, upholstery, colors and proportions across the trailhead, sleigh and stables before expanding the standard. |
+| A02 | 🟡 | Sleigh silhouette and layout | Review the v56 freight coach at player scale. Keep current three seats while final capacity and footprint remain open under S02. Check gates and selected stops. |
+| A03 | 🟡 | Sleigh craftsmanship | V58 adds swept runners, roof seams and lining, fitted sills, grips, treads, glass lanterns and cargo details. Driver/attachment checks passed. Refine canopy camera visibility and repeat passenger boarding. |
+| A04 | 🟡 | Reindeer anatomy and tack | Both use the seven-piece sculpted mesh. Inspect neck/leg transitions, hooves, antlers, reins and harness fit from close and driving views. |
+| A05 | 🟡 | Reindeer animation | Head, tail and four leg joints work. Tune hoof contact, stride and speed transitions, then compatible ears and breathing. Review both animals through turns. |
+| A06 | 🟡 | Starting area | Refine the spawn composition, boarding route, pavilion and gateway. Eleven sculpted trailhead spruces, supplies, lanterns and waiting bench are present. Keep the sleigh and departure route easy to find. |
+| A07 | 🟡 | Reindeer stables | Ground coverage was repaired around its relocated position. Refine entrance, barn doors, paddock, tack and feed props without obstructing recruitment or parking. |
+| A08 | 🟡 | Buildings and useful interiors | Gable/roof detail covers 59 buildings and frames/planters cover 118 windows. Refine one cabin, shop, lodge and workshop type at a time with distinct roofs, porches and purposeful props. |
+| A09 | 🟡 | Natural landscape | Low drifts/shrubs cover 240 chunks, with 186 roadside spruces. Review regional joins, exposed edges, hills and snow transitions. Preserve open sides and add depth through deliberate clusters and distant scenery. |
+| A10 | ⬜ | Regional identity | Give the village, forest, candy valley, frozen wilderness, pass and North Pole distinct landmarks, planting, materials and gradual transitions. |
+| A11 | ⬜ | NPC and enemy presentation | Establish consistent proportions, faces and clothing. Refine farmer/shopkeeper concepts and selected enemies. Future recruit identities and roles remain open. |
+| A12 | 🟡 | Atmosphere and motion effects | Refine day/dusk/night readability, moonlight, fog, snow and shelter transitions. Review restrained runner spray and other journey effects. |
+| A13 | 🟡 | Interface and wayfinding | Compact phone vehicle prompts and eighteen physical compound wayfinders are present. Unify typography/icons and check carrot, inventory, shop and recruitment presentation in actual approaches. |
+| A14 | 🟡 | Visual acceptance and performance | V54 desktop trailhead sample was 60 FPS. Recheck current art in multiple representative views, with multiple clients and supported devices. Final mobile hardware and full-route review remain open. |
 
+**Current next actions:** coach camera framing → repeat natural passenger boarding → refine reindeer hoof contact → stable frontage. Save and update context after each meaningful verified pass. Keep any blocked approval pending and continue independent authorized work where possible.
 
 ## Status and review
 
