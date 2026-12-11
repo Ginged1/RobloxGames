@@ -21,7 +21,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest visual checkpoint is Team Create v46, including the new sleigh shell, chalet details, packed-snow roads and roadside foliage.
+- Latest visual checkpoint is Team Create v47. See Winter visual refinement for scope and verification.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -49,29 +49,19 @@
 
 ## Environment implementation
 
-## Snow and foliage refinement (Team Create version 46)
+## Winter visual refinement (Team Create version 47)
 
-- Added SnowShoulderDetail to 198 road chunks where ground checks found Terrain. The 1,965 cosmetic parts form low wind-shaped drifts and sparse juniper/berry sprays. ServerStorage.WonderlandSnowShoulderDetail holds the recipe and skips already-finished chunks.
-- SnowSpruceDetail contains 159 instances of a generated snow-laden spruce, varied in size and rotation with denser placement in the forest. Ground placement avoids parts and uses Terrain. The template remains in ServerStorage.SnowSpruceTemplate, asset 105761187736045.
-- GatewayCedarCarving adds stone footings, braces, cedar gable boarding, evergreen garland and warm white festoons to the trailhead arch. Lighting's authored time is now 17.15 after daylight and evening visual comparisons.
-- The sleigh re-texture job failed, so the active shell retains its working texture with a subdued tint. The material study is stored outside Workspace. Route-region positions shifted during this shared Studio session; all new ground placement used the current MainRoad transforms.
-- Edit screenshots checked the gate, village road and generated spruce. Final client checks after these additions remain pending.
+- Current art direction is a warm Christmas village against cool snow, with Realistic lighting, restrained bloom, authored time 17.15, readable travel surfaces and original chalet details.
+- ChaletFinish adds cedar gable infill, framed attic windows, bargeboards, roof ribs, soft eave snow and stone courses to 59 buildings. WindowCraft adds glazing bars, frames, snowy sills and winter planting boxes to 118 windows. Large glowing panes were changed to warm SmoothPlastic. ServerStorage.WonderlandChaletFinish holds the gable recipe and skips finished groups.
+- The sleigh wears a generated curved red shell with green lining and curled runners, plus fitted brass reins and lanterns. Its seats and driving controls retain their existing positions. The original chassis and legacy body remain for physics and rollback, with former visual transparency stored in BeforeShellTransparency. New shell and fittings are massless and non-colliding. Shell asset 78395211335998 is under SantaSleighPrototype.SculptedSleighShell.
+- The 256 main, departure and access road parts use native Snow and a darker packed-snow tint, with their previous physical properties explicitly retained. SnowShoulderDetail adds 1,965 low drifts and juniper/berry parts to 198 chunks where placement found Terrain. ServerStorage.WonderlandSnowShoulderDetail holds the recipe.
+- SnowSpruceDetail contains 159 varied instances of the generated spruce asset 105761187736045, with denser forest planting and Terrain-based placement. Template is ServerStorage.SnowSpruceTemplate.
+- GatewayCedarCarving adds cedar gable boarding, braces, stone feet and garlands to the departure arch. LanternCraft refines 21 environment lanterns. SupplyStandCraft covers four existing test pickup cubes with timber, iron and brass details and a slender wand display. The pickup prompts retain their existing behavior.
+- 9,312 visible tree/string bulbs were reduced to 55% of their previous dimensions and changed to warm ivory with restrained red and ice-green accents. Original size and color are retained in BeforeFairyLight attributes. Boarding paving now uses Pavement.
+- A generated custom road material failed texture loading, so no road uses it. The sleigh re-texture also failed; the active mesh retains its working texture with a subdued tint. Rejected material/mesh studies remain outside Workspace. Region positions shifted during the shared session, so placements used current MainRoad transforms.
+- Verified in a local client before the final foliage/stand additions that the driver boarded, drove 113 route studs, exited cleanly and boarded the right passenger seat. The shell stayed attached. Rendering sample was 93 draw calls and 176,453 triangles. A foreground desktop sample ran at 60 FPS, median 16.65 ms and p95 18.10 ms; background samples were throttled to 15 FPS. Edit views checked the trailhead, Evergreen shop fronts and spruce. Final client, mobile and two-client checks remain pending.
+- Preserve the live art before regenerating the map. The native Studio module recipes cover only the described owned art groups.
 
-
-## Sleigh shell and road finish (Team Create version 43)
-
-- The sleigh now wears a generated curved red shell with green lining, curled runners, and fitted brass rein crossbar and lanterns. The original chassis, runners, side panels and legacy coachwork remain for physics and rollback with visual transparency stored in BeforeShellTransparency. The fitted mesh and fittings are massless and non-colliding. Seats and tow-team controls retain their existing positions.
-- All 256 main, departure and access road parts now use native Snow with a darker packed-snow tint. Their previous physical properties are explicitly retained. The generated PackedWinterTrail material failed texture loading, so no road uses it. The rejected covered-cab mesh is stored outside Workspace in ServerStorage.SleighCabVisualStudy.
-- Added detailed cages, hoods and glass to 21 environment lanterns. The sleigh shell uses asset 78395211335998 and the geometry is mounted under SantaSleighPrototype.SculptedSleighShell.
-- Verified in a local client that the driver boarded naturally, drove 113 route studs, exited clear of the seat, and boarded the right passenger seat. The new shell remained visible. Trailhead rendering sample was 93 draw calls / 176,453 triangles. A foreground desktop sample ran at about 60 FPS, median 16.65 ms and p95 18.10 ms. Background samples were throttled to 15 FPS. Mobile and two-client shell checks remain pending.
-
-
-## Visual refinement (Team Create version 41)
-
-- User requested a visual-first pass. Lighting now uses Realistic style, cooler outdoor fill, warmer highlights, restrained bloom, and smaller sun/moon discs. Large window panes use warm SmoothPlastic instead of clipped Neon. The current authored time is 16.25.
-- Added ChaletFinish to 59 existing buildings, with cedar gable infill, attic windows, carved bargeboards, roof ribs, rounded eave snow, and stone foundation courses. Added WindowCraft to 118 existing windows with glazing bars, frames, snowy sills and planted winter boxes. All added geometry is anchored and non-colliding with queries and touch disabled.
-- ServerStorage.WonderlandChaletFinish contains the gable recipe and skips groups already finished. Window additions and lighting are currently live Studio edits. Preserve them during regeneration.
-- Edit-time visual checks covered the trailhead and Evergreen Crossing shop fronts. Mobile performance, client lighting and full route views remain to check.
 
 - Live Studio environment polish is in `Workspace.ChristmasWonderland.WinterArt`. To reapply just the art, run `require(game.ServerStorage.WonderlandPolish)(workspace.ChristmasWonderland)` in Edit mode. The optional second argument defaults to Seed 12250, RidgeSpacing 155 studs, RidgeDistance 530 studs and BulbsPerTree 6. Source: `studio/WonderlandPolish.luau` and the post-generation hook in `studio/WonderlandGenerator.luau` on `environment/christmas-wonderland`. Use the art-only command on the live place to preserve the hand edits. For just the mountain geometry, call `require(game.ServerStorage.WonderlandPolish)(workspace.ChristmasWonderland, {BoundaryOnly = true})` in Edit mode. This replaces only the owned ridge faces and preserves the rest of the existing art and expansion.
 - A closed ring of 300 ridge cross-sections replaces the visible legacy ridges. Version 16 moved the nominal cliff line 165 studs farther from the centerline and added long snowy aprons and a lower valley floor beside the village-to-forest connector. The original wedge cliffs provided the collision boundary through version 19. In version 19, the continuous Roblox Terrain slopes became the visible and collidable landscape. Across 1,551 mapped trees the pass adds 9,306 Neon bulbs, occasional peppermint trees, wreath lanterns and presents. Reapplying produced the same 15,703 art parts. All 540 lateral boundary rays hit; vertical samples detected zero new collidable obstacles at road, connector, access and parking centers. The trailhead was visually inspected after adjusting bulb placement. An initial three-second desktop client sample measured 60 FPS at spawn; mobile, full traversal, and player escape testing are pending.
@@ -201,6 +191,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
+- Current user priority is visual refinement across the trailhead, sleigh, buildings, stops and winter scenery.
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
 - Studio MCP verified for the user; collaborator MCP and GitHub access not yet verified.
 - Contributors: user and Cartnite (reported). Community membership and roles assigned per user; exact experience ownership and permissions not independently verified.
