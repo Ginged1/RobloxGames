@@ -28,19 +28,21 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | S03 | 🟡 | Refine the trailhead approach | A new player can find the front and rear seats from the spawn without coaching. Boarding signs are legible from the direction players actually approach. |
 | S04 | ✅ | Refine driver and passenger boarding | Separate players can choose seats, swap roles, and reboard. One Space press while stopped leaves the rider clear of the seat after landing. |
 | S05 | ✅ | Refine the first drive and stop | With both riders aboard, the sleigh clears the gateway, steers through a bend, holds a moderate grade, and comes to a stable stop. The passenger sees the same motion and stays seated. |
-| S06 | 🟡 | Check the first pull-off | From the road, the driver can spot, enter, park in, and leave one chosen turnout. The crew can walk between the sleigh and stop without being blocked by rails or props. |
+| S06 | ✅ | Check the first pull-off | From the road, the driver can spot, enter, park in, and leave one chosen turnout. The crew can walk between the sleigh and stop without being blocked by rails or props. |
 | S07 | 🟡 | Frame the third-person driving camera | The driver can see the reindeer, the lane ahead, and the turnoff. The camera has a usable view at gates, near a fence, and while reversing. A passenger keeps their own view. |
 | S08 | ✅ | Refine the driver's existing HUD | Speed, team size, and controls are readable when relevant. Passenger prompts match their role. At spawn and while riding, the sleigh card and default hotbar have separate space. |
-| S09 | ⬜ | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
+| S09 | 🟡 | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
 | S10 | ⬜ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
 
 **S03 progress:** Team Create v28 updates the existing timber boarding sign to identify the front driver seat and rear passenger seats. A fresh Studio client walked a 12-waypoint path from spawn to the left passenger seat and boarded. The avatar partially covers the sign in the default spawn view, and the route still needs an uncoached first-player check.
 
 **S05 verified:** Two clients drove from spawn through the gateway and the first bends to Chunk003, with both seats occupied and a settled stop below 0.02 studs/s. A separate local test staged both riders on Chunk171, climbed about 49 studs along the 6.3% grade, and stopped below 0.03 studs/s. Server and passenger positions agreed within 0.01 studs at the sampled stops.
 
-**S06 progress:** At the Chunk108 Reindeer Stables, the sleigh runners caught against the raised access road and the parking pad. Lowered both surfaces by 0.42 studs along the main road normal in Team Create v29. In the local test the driver reached a parking position near the stable and reversed onto the main road. Still verify an uninterrupted approach, sign visibility, and both riders walking between the sleigh and stable.
+**S06 verified:** A fresh two-client test of saved v29 staged the crew on the approach road. The driver turned into the marked opening, crossed onto the pad, and stopped at road-local X 50.8. Both riders dismounted, walked to the stables, and reboarded. The driver reversed to road-local X 6.9 with both riders seated. Temporary protection isolated the route from patrol combat.
 
-**Next implementation:** Review the stables approach and crew walk, then check the driving camera and crew recovery.
+**S09 progress:** A moving driver exit cleared throttle and the sleigh stopped with the passenger aboard. A passenger disconnect freed the seat while the driver retained control. Resetting the driver cleared the seat and left the sleigh stopped, but the new character spawned at the trailhead about 9,700 studs away. Crew regrouping after a remote respawn needs a design decision.
+
+**Next implementation:** Check the driving camera at the gateway and turnout, and continue trailhead wayfinding and the respawn decision.
 
 ### S01 baseline log — December 10, 2026
 
