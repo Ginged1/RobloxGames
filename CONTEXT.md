@@ -115,6 +115,11 @@
 
 Team Create v28 updates the existing timber boarding sign to identify the front driver seat and rear passenger seats. A fresh Studio client walked a 12-waypoint path from spawn to the left passenger seat and boarded. The avatar partially covers the sign in the default spawn view, and the route still needs an uncoached first-player check.
 
+## First drive and stables turnout (Team Create version 29)
+
+- Two clients drove from spawn through the gateway and the first bends to Chunk003, with both seats occupied and a settled stop below 0.02 studs/s. A separate local test staged both riders on Chunk171, climbed about 49 studs along the 6.3% grade, and stopped below 0.03 studs/s. Server and passenger positions agreed within 0.01 studs at the sampled stops.
+- At the Chunk108 Reindeer Stables, the sleigh runners caught against the raised access road and the parking pad. Lowered both surfaces by 0.42 studs along the main road normal in Team Create v29. In the local test the driver reached a parking position near the stable and reversed onto the main road. Still verify an uninterrupted approach, sign visibility, and both riders walking between the sleigh and stable.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
@@ -147,7 +152,7 @@ Team Create v28 updates the existing timber boarding sign to identify the front 
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. S01 and S04 are complete in [ROADMAP.md](./ROADMAP.md). Continue with trailhead wayfinding (S03) and the two-player bend, grade, and stop test (S05).
+1. S01, S04, S05, and desktop S08 are verified in [ROADMAP.md](./ROADMAP.md). Continue S03 spawn wayfinding and the full S06 crew turnout test.
 2. Run a multiplayer ride from the trailhead through gates, slopes, and stops. Verify streaming, passenger stability, safe-zone protection, and device readability. Preserve the hand-authored Studio changes before regenerating the map.
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
