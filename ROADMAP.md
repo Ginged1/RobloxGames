@@ -62,6 +62,8 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **P01–P02 verified; P03 refill leg verified:** Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one-sack rack beside General Supplies. It also lowers the overlapping access-road lips at Village Market and Gift Delivery Cabin by 0.42 studs. A normal-keyboard drive from spawn reached the compound with 22.3 carrots, picked up the rack sack, refilled to 57.3, and drove out with 54.4. The run used local-only patrol protection and confirmed the road-height fixes in the test server before they were saved.
 
+**P03 skip-stop test paused:** A fresh v39 run reached 1,394 route studs with 26.84 carrots and no refill, passing both corrected road joins. The local session ended before the driver passed Evergreen Crossing, so the skip-stop range and recovery test remains open.
+
 **Next implementation:** Repeat the departure while skipping Evergreen Crossing. Measure where starting feed runs out and whether the crew can recover on foot.
 
 ### S01 baseline log — December 10, 2026
