@@ -12,7 +12,7 @@ return function(map)
  local function sign(p,cf,title)
   local a=part(p,title,V(20,3,.6),cf,wood,M.Wood)
   for _,side in {Enum.NormalId.Back,Enum.NormalId.Front} do
-   local gui=Instance.new("SurfaceGui") gui.Face=side gui.Parent=a
+   local gui=Instance.new("SurfaceGui") gui.Face=side gui.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud gui.PixelsPerStud=45 gui.LightInfluence=0 gui.Parent=a
    local t=Instance.new("TextLabel") t.Size=UDim2.fromScale(1,1) t.Text=title t.Font=Enum.Font.GothamBold t.TextScaled=true t.BackgroundTransparency=1 t.TextColor3=gold t.Parent=gui
   end
  end
@@ -23,7 +23,39 @@ return function(map)
   part(p,"Snow hood",V(2.2,.6,2.2),b*CF(0,9.2,0),snow,M.Snow)
  end
  for _,v in e.MajorSafeZones:GetChildren() do
-  local b=v["Market square"].CFrame
+  local segments={["Evergreen Crossing"]=17,["Candy Cane Market"]=76,["Frostlight Village"]=139}
+  local segment=assert(segments[v.Name])
+  local road=assert(map:FindFirstChild(string.format("Chunk%03d",segment),true)).MainRoad
+  local b=road.CFrame*CF(0,-.4,0)
+  if not v:GetAttribute("ThroughStreet") then
+   local square=v["Market square"] local origin=square.CFrame
+   local shopOffsets={["Ammo Depot"]=V(-49,0,-25),Equipment=V(49,0,-25),["Trading House"]=V(-49,0,25),["General Supplies"]=V(49,0,25)}
+   local equipmentMove
+   for shop,dest in shopOffsets do
+    local building=v[shop] local floor=building.Foundation local oldFloor=floor.CFrame
+    local location=b*CF(dest.X,1,dest.Z)
+    local facing=location*CFrame.Angles(0,dest.X<0 and math.pi/2 or -math.pi/2,0)
+    local shift=facing*oldFloor:Inverse()
+    for _,p in building:GetDescendants() do if p:IsA("BasePart") then p.CFrame=shift*p.CFrame end end
+    if shop=="Equipment" then equipmentMove=shift end
+   end
+   for _,p in e.TestWeaponPickups:GetChildren() do
+    if p:IsA("BasePart") and (p.Position-origin.Position).Magnitude<85 then p.CFrame=equipmentMove*p.CFrame end
+   end
+   for _,p in v:GetChildren() do if p:IsA("BasePart") then
+    if p==square then p.CFrame=b p.Size=V(1,.1,1) p.Transparency=1 p.CanCollide=false p.CanQuery=false
+    elseif p.Name=="Protection" then -- set below
+    elseif p.Name=="Parking" then p.CFrame=b*CF(63,2,5) p.Size=V(28,4,16)
+    elseif p.Name=="Cobble approach" or p.Name=="Gatepost" or p.Name=="Lantern cap" or p.Name=="Amber lantern" or p.Name==v.Name then p:Destroy()
+    else
+     local rel=origin:ToObjectSpace(p.CFrame)
+     local shift=p.Name=="Bench" and -54 or 52
+     p.CFrame=b*CF(shift,0,0)*rel
+    end
+   end end
+   v:SetAttribute("ThroughStreet",true)
+  end
+  v:SetAttribute("RouteSegment",segment)
   local f=Instance.new("Model") f.Name=v.Name.." perimeter" f.Parent=works
   local accent=({["Evergreen Crossing"]=rgb(62,98,76),["Candy Cane Market"]=rgb(148,58,62),["Frostlight Village"]=rgb(73,97,130)})[v.Name]
   local function wall(x,z,length,turn)
@@ -39,14 +71,41 @@ return function(map)
      part(f,"Festive bulb",V(.55,.65,.65),cf*CF(x0+2,6.5,1.6),gold,M.Neon) end
    end
   end
-  -- Courtyard gate on west face is aligned with the original approach at local Z=12.
-  wall(0,-68,124,0) wall(0,68,124,0) wall(62,0,136,math.pi/2)
-  wall(-62,-34,68,math.pi/2) wall(-62,46,44,math.pi/2)
-  for _,z in {0,24} do lantern(f,b*CF(-62,0,z)) end
-  sign(f,b*CF(-62,13,12)*CFrame.Angles(0,math.pi/2,0),v.Name)
-  part(f,"Courtyard paving",V(124,1.3,136),b*CF(0,-.3,0),rgb(163,168,178),M.Cobblestone,true)
-  v.Protection.CFrame=b*CF(0,25,0) v.Protection.Size=V(124,85,136)
-  local lodge=b*CF(47,0,0)*CFrame.Angles(0,-math.pi/2,0)
+  -- Two open gates follow the existing road grade; the vehicle deck remains continuous.
+  for _,side in {-1,1} do
+   wall(side*88,0,86,math.pi/2)
+   part(f,"Market pavement",V(60,1.4,86),b*CF(side*58,0,0),rgb(163,168,178),M.Cobblestone,true)
+   for _,endSign in {-1,1} do wall(side*58,endSign*43,60,0) end
+  end
+  for _,z in {-43,43} do
+   for _,x in {-29,29} do
+    part(f,"Gateway pillar",V(2,19,2),b*CF(x,9.5,z),accent,M.Wood,true)
+    lantern(f,b*CF(x,0,z+2))
+    for k=1,4 do part(f,"Peppermint band",V(2.15,.9,2.15),b*CF(x,k*3.6,z),snow,M.SmoothPlastic) end
+   end
+   part(f,"Fir arch",V(60,1.8,2),b*CF(0,19,z),rgb(33,91,63),M.Wood,true)
+   sign(f,b*CF(0,16.4,z),"Safe Zone")
+   for k=-6,6 do
+    local bulb=part(f,"Festival light",V(.65,.8,.65),b*CF(k*4,17.9+.3*math.cos(k),z+1.15),k%2==0 and gold or rgb(232,74,76),M.Neon) bulb.Shape=Enum.PartType.Ball
+   end
+  end
+  v.Protection.CFrame=b*CF(0,25,0) v.Protection.Size=V(176,85,86)
+  local lodge=b*CF(-73,0,0)*CFrame.Angles(0,math.pi/2,0)
+  -- Clear generated roadside rails and understory inside this converted section.
+  local function inside(pos)
+   local d=b:PointToObjectSpace(pos) return math.abs(d.X)<87 and math.abs(d.Z)<45
+  end
+  for _,tree in e.Evergreens:GetChildren() do
+   if tree:IsA("Model") and inside(tree:GetPivot().Position) then
+    local d=b:PointToObjectSpace(tree:GetPivot().Position)
+    tree:PivotTo(tree:GetPivot()+b.RightVector*(d.X<0 and -100 or 100))
+   end
+  end
+  for _,p in map:GetDescendants() do
+   if p:IsA("BasePart") and inside(p.Position) and not p:IsDescendantOf(v) and (p:FindFirstAncestor("RoadsideDetails") or table.find({"Trunk","Distant pine trunk","Evergreen trunk"},p.Name)) then
+    if p:FindFirstAncestor("RoadsideDetails") or p.Transparency<1 then p.Transparency=1 p.CanCollide=false p.CanQuery=false end
+   end
+  end
   for _,side in {-1,1} do
    part(f,"Lodge side",V(1,15,23),lodge*CF(side*14,7.5,0),accent,M.WoodPlanks,true)
    part(f,"Lodge front",V(9,15,1),lodge*CF(side*10,7.5,11),wood,M.WoodPlanks,true)
