@@ -164,5 +164,6 @@ return function(overrides)
   local grid=plate:FindFirstChild("Texture")
   if grid and grid:IsA("Texture") then grid.Transparency=1 end
  end
+ require(game.ServerStorage.WonderlandPolish)(root)
  return root
 end
