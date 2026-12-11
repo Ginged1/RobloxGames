@@ -68,6 +68,7 @@
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Fixed exposed checkerboard at spawn. The existing Baseplate now uses Snow and its template texture is transparent. Generator reapplies the finish. A downward Studio ray beside spawn returned Snow; existing collision and sleigh were preserved.
 - 2026-12-10 — Generated and checked the six-region Christmas Wonderland route in the shared Studio place.
 - 2026-12-10 — Built and playtested the first sleigh prototype in the shared Studio place. Saved Team Create version 4.
 - 2026-12-10 — User reports shared Studio editing with Cartnite; user's Codex MCP inspection succeeded. No gameplay implementation verified.
