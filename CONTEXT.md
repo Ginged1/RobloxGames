@@ -146,6 +146,10 @@ Team Create v34 applies the shared gait to both reindeer with staggered phases. 
 
 Team Create v35 adds the same North Pole progress readout for players near the shared sleigh. The server measures position along the departure road and 240 ordered main-road chunks. A keyboard drive moved the reading from 0 to 111 studs, then reversing reduced it to 92. Staged positions on the stables pad kept the last road reading of 10,146 studs, rejoining updated it to 10,158, and the last road reached 22,070 of 22,070.
 
+## Carrot sack pickup (Team Create version 36)
+
+Team Create v36 adds a labeled carrot sack at the reindeer stables. Two local clients attempted pickup; the world prop disappeared and exactly one Backpack received the Tool. The winner equipped it from the second hotbar slot. Feeding and the first resupply location remain separate work.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.

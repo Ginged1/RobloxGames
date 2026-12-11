@@ -54,7 +54,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **V05 verified:** Team Create v35 adds the same North Pole progress readout for players near the shared sleigh. The server measures position along the departure road and 240 ordered main-road chunks. A keyboard drive moved the reading from 0 to 111 studs, then reversing reduced it to 92. Staged positions on the stables pad kept the last road reading of 10,146 studs, rejoining updated it to 10,158, and the last road reached 22,070 of 22,070.
 
-**Next implementation:** Check the existing inventory for the carrot-sack prototype. Continue V03 visual gait tuning when motion and hoof contact can be reviewed at multiple speeds.
+**F04 verified:** Team Create v36 adds a labeled carrot sack at the reindeer stables. Two local clients attempted pickup; the world prop disappeared and exactly one Backpack received the Tool. The winner equipped it from the second hotbar slot. Feeding and the first resupply location remain separate work.
+
+**Next implementation:** Build a playtest-only shared feed loop and test the low, empty, and refill states. Keep the full route open until the first refill stop and feed rates are tested together.
 
 ### S01 baseline log — December 10, 2026
 
@@ -84,7 +86,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | F01 | ⬜ | Define the first carrot rules | Agree on starting feed, what consumes it, how a sack refills it, how the sleigh behaves at zero, and how players recover. Exact values can be tuned after the short-route test. |
 | F02 | ⬜ | Track feed on the shared sleigh | The server assigns the same feed value to the whole crew. Verify consumption while driving, what happens while parked, and a bounded value through respawn or seat changes. |
 | F03 | ⬜ | Apply low and empty feed behavior | The low-feed state gives the agreed warning. At zero, the sleigh follows the agreed movement rule and can recover when fed, including midway through a trip. |
-| F04 | ⬜ | Make one world carrot sack collectible | One player can pick up a readable carrot sack and see it in their inventory. A simultaneous pickup gives it to only one player. |
+| F04 | ✅ | Make one world carrot sack collectible | One player can pick up a readable carrot sack and see it in their inventory. A simultaneous pickup gives it to only one player. |
 | F05 | ⬜ | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
 | F06 | ⬜ | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
 | I01 | 🟡 | Choose a small starting loadout | Agree on starter tools and which items occupy the backpack. Distinguish temporary test equipment from the intended starting loadout. |
