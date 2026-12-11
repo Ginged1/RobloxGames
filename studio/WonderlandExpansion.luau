@@ -111,9 +111,9 @@ return function(map)
   model.WorldPivot=origin model.Parent=nil templates[variant]=model return model
  end
  local clear={}
- for i,segment in {41,77,173} do
+ for i,segment in {18,77,140} do
   local r=roads[segment] local b=level(r) local name=({"Evergreen Crossing","Candy Cane Market","Frostlight Village"})[i]
-  local f=folder(zones,name) local plaza=b*CF(152,1,0)
+  local f=folder(zones,name) f:SetAttribute("RouteSegment",segment) local plaza=b*CF(152,1,0)
   -- Continue beyond the existing turnout along its open side.
   local access=b*CF(102,.78,12)
   part(f,"Cobble approach",V(103,1,16),access,rgb(170,174,179),M.Cobblestone,true)
