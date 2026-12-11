@@ -91,6 +91,11 @@
 - Studio single-client tests: zero hostiles at spawn or after moving off-road before entering the route; after road entry six elves and three snowmen spawned. Observed a snowball attack, then defeated a snowman with wallet unchanged at 40. Collected its gumdrop once and the balance rose to 48. A cleanup regression test returned to zero at spawn and repopulated nine hostiles on a second road segment. Multiplayer contention and a complete relocated-route drive remain untested.
 - Updated studio/WonderlandExpansion.luau, studio/WonderlandMarkets.server.luau and studio/WonderlandEncounters.server.luau on environment/christmas-wonderland.
 
+## Drive-through safe zones (Team Create version 26)
+- Evergreen Crossing, Candy Cane Market and Frostlight Village straddle the main road at segments 17, 76 and 139. Each moved one segment upstream of its prior turnout to keep the original minor stops intact. Their longitudinal spacing and the three boss reservations are preserved.
+- The original road runs between fenced pedestrian plazas and straight through two gate arches. Both faces of all six gates say “Safe Zone”. Each village has four shopkeepers and a lodge, parking, festive lanterns, striped gateposts and a 176 × 86 stud protected footprint. CompoundWorks and market wayfinding sources on environment/christmas-wonderland implement this layout on regeneration.
+- Verified in single-client Studio: drove the car straight from outside the entry gate through the exit of each compound with no steering; found all 12 purchase prompts, no collidable obstruction in 45 corridor rays, and 12 correctly labeled sign faces. Checked the Evergreen gate visually. A full-route multiplayer drive was not repeated.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
@@ -129,6 +134,7 @@
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Saved Team Create version 26 with three fenced, drive-through Safe Zones and updated shop directions.
 - 2026-12-10 — Saved Team Create version 23 with rebalanced compound spacing, protected departure, ranged snowmen and collectible gumdrop cash.
 - 2026-12-10 — Saved Team Create version 22 with roadside elf patrols, compound wayfinding, shopkeepers and session SnowCoins.
 - 2026-12-10 — Saved Team Create version 21 with snowy timber wayfinding, clearer lettering and arrows, and signs shifted off the main travel lane.
