@@ -9,8 +9,16 @@
 - Genre: Christmas-themed journey-based survival inspired by Road to Area 51, Dead Rails and similar experiences.
 - Confirmed concept: travel toward the North Pole using a sleigh; acquire and upgrade reindeer throughout the journey.
 - Confirmed direction: cooperative journey survival.
-- Proposed (not finalized): snowy scavenging stops, winter enemies, resource management and sleigh upgrades.
+- Carrots carried in sacks are the confirmed sleigh-feed resource. Feed should make the crew stop and resupply before the North Pole. Capacity, consumption, resupply timing, and recovery when empty are open.
+- The first playable run starts at the road in Christmas Village. Lobby selection and queueing are deferred. The intended vehicle is a larger co-op sleigh that can carry players, supplies, and recruits.
 - The anime-inspired journey survival concept is a separate explored alternative, not the active first project.
+
+## Journey design handoff
+- The user supplied screenshots and a walkthrough of Road to Area 51 as a reference for pacing and interaction patterns. Use original Christmas characters, missions, assets, layouts, and UI. The requested review of those references made no changes to Studio.
+- Carry forward the continuous road, an elevated third-person driving view, route progress, speed and resource warnings, and an on-foot HUD with health, starting weapons, a backpack, and a readable hotbar. Set the starter loadout and backpack rules during implementation.
+- Alternate stretches of travel with roadside loot cues, strongly signaled optional detours, and protected service compounds. The references showed a flare-marked wreck, a detour with barricades, prompts and a recruit, a moonrise and changing sky, and a safe-zone arrival with supplies and services. Our version should make turnoffs readable, preserve the option to continue, and keep enemies and hostile attacks outside protected compounds.
+- The first major rescue should let players recruit both a reindeer and an original reindeer farmer who can board and assist the crew. Evil elves are a candidate for the encounter. The existing stable reindeer pickup is a prototype for this loop. The first mission location, farmer's exact role, final enemy design, and reward details remain open. A friendly snowman, a Grand Elf, and Mrs. Claus are future character ideas.
+- Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
@@ -26,13 +34,14 @@
 ## Repository map
 - AGENTS.md — mandatory instructions for contributors and AI agents.
 - CONTEXT.md — shared living project memory.
+- [ROADMAP.md](./ROADMAP.md) — phased development checklist, status legend, and acceptance targets.
 - README.md — human onboarding and collaboration overview.
 - .github/PULL_REQUEST_TEMPLATE.md — review and context-update checklist.
 - Game source directories: not yet created.
 
 ## Decisions and constraints
 - Use GitHub as the shared source of project context, independent of individual AI chats.
-- Read AGENTS.md and CONTEXT.md before project tasks.
+- Read AGENTS.md and CONTEXT.md before project tasks. Check ROADMAP.md before taking on a feature. A green check requires an agreed design, refinement following feedback, and recorded playtest verification.
 - Update current-state context for every meaningful change; preserve history in Git.
 - Commit shared context directly to root CONTEXT.md on main. Read the latest revision before writing to preserve concurrent contributions.
 - Never commit credentials or sensitive player information.
@@ -127,14 +136,13 @@
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Run a multiplayer ride from the trailhead to the stables and continue toward the North Pole. Check streaming, steering and parking clearance, and current performance. Preserve the hand-authored Studio changes through version 16 before regenerating the map.
-2. Verify Cartnite GitHub/MCP access, community experience ownership and individual work boundaries.
-3. Select Roblox Studio/source synchronization workflow and repository layout.
-4. Establish a playable development baseline and verification process.
-5. Define review requirements and optional automated checks.
+1. Follow [ROADMAP.md](./ROADMAP.md). Start with the trailhead and co-op sleigh baseline, then connect carrot feed, one scavenging stop, the farmer and reindeer rescue, and a safe compound into the first complete stretch.
+2. Run a multiplayer ride from the trailhead through gates, slopes, and stops. Verify streaming, passenger stability, safe-zone protection, and device readability. Preserve the hand-authored Studio changes before regenerating the map.
+3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
 - 2026-12-10 — Saved Team Create version 26 with three fenced, drive-through Safe Zones and updated shop directions.
+- 2026-12-10 — Recorded the screenshot handoff, carrot sacks as travel fuel, the first rescue with a reindeer and farmer, deferred lobby selection, and the checklist with acceptance criteria. Documentation only.
 - 2026-12-10 — Saved Team Create version 23 with rebalanced compound spacing, protected departure, ranged snowmen and collectible gumdrop cash.
 - 2026-12-10 — Saved Team Create version 22 with roadside elf patrols, compound wayfinding, shopkeepers and session SnowCoins.
 - 2026-12-10 — Saved Team Create version 21 with snowy timber wayfinding, clearer lettering and arrows, and signs shifted off the main travel lane.
@@ -155,4 +163,4 @@
 - 2026-12-10 — Initial shared-context system established; no gameplay implementation.
 
 ## Handoff
-Read AGENTS.md first. Do not infer game mechanics or tooling from unrelated projects. Keep this file concise, reconcile it with actual source, and replace outdated information rather than accumulating duplicate snapshots.
+Read AGENTS.md first and use ROADMAP.md to select and verify the next feature. Keep reference mechanics distinct from decisions made for this project. Keep this file concise, reconcile it with actual source, and replace outdated information rather than accumulating duplicate snapshots.
