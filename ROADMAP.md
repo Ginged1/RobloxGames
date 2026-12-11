@@ -10,7 +10,7 @@ Work one small pass at a time, inspect it in play, refine the observed issues an
 | --- | --- | --- | --- |
 | A01 | 🟡 | Consistent Christmas art direction | Match snow thickness, timber, brass, upholstery, colors and proportions across the trailhead, sleigh and stables before expanding the standard. |
 | A02 | 🟡 | Sleigh silhouette and layout | Review the v56 freight coach at player scale. Keep current three seats while final capacity and footprint remain open under S02. Check gates and selected stops. |
-| A03 | 🟡 | Sleigh craftsmanship | V58 adds swept runners, roof seams and lining, fitted sills, grips, treads, glass lanterns and cargo details. Driver/attachment checks passed. Refine canopy camera visibility and repeat passenger boarding. |
+| A03 | 🟡 | Sleigh craftsmanship | V58 adds swept runners, roof seams/lining, sills, grips, treads, glass lanterns and cargo detail. V60 adds conditional driver roof fade and closer framing. Solo driver travel, passenger boarding and restoration passed; two-client and phone checks remain. |
 | A04 | 🟡 | Reindeer anatomy and tack | Both use the seven-piece sculpted mesh. Inspect neck/leg transitions, hooves, antlers, reins and harness fit from close and driving views. |
 | A05 | 🟡 | Reindeer animation | Head, tail and four leg joints work. Tune hoof contact, stride and speed transitions, then compatible ears and breathing. Review both animals through turns. |
 | A06 | 🟡 | Starting area | Refine the spawn composition, boarding route, pavilion and gateway. Eleven sculpted trailhead spruces, supplies, lanterns and waiting bench are present. Keep the sleigh and departure route easy to find. |
@@ -23,7 +23,7 @@ Work one small pass at a time, inspect it in play, refine the observed issues an
 | A13 | 🟡 | Interface and wayfinding | Compact phone vehicle prompts and eighteen physical compound wayfinders are present. Unify typography/icons and check carrot, inventory, shop and recruitment presentation in actual approaches. |
 | A14 | 🟡 | Visual acceptance and performance | V54 desktop trailhead sample was 60 FPS. Recheck current art in multiple representative views, with multiple clients and supported devices. Final mobile hardware and full-route review remain open. |
 
-**Current next actions:** coach camera framing → repeat natural passenger boarding → refine reindeer hoof contact → stable frontage. Save and update context after each meaningful verified pass. Keep any blocked approval pending and continue independent authorized work where possible.
+**Current next actions:** refine reindeer hoof contact → verify coach with two clients and phone framing → stable frontage. Save and update context after each meaningful verified pass. Keep any blocked approval pending and continue independent authorized work where possible.
 
 ## Status and review
 
