@@ -225,6 +225,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+- 2026-12-11 — Team Create version 56 adds NorthPoleFreightCoach to SantaSleighPrototype: a 21.0 × 9.75 × 8.01 stud coach extension with an open-sided roofed cab, extended runners, freight bed, parcels, mail sacks and lamps. Reapply via require(game.ServerStorage.NorthPoleFreightCoach)(workspace.SantaSleighPrototype) in Edit mode. Source is studio/NorthPoleFreightCoach.luau on environment/christmas-wonderland. Single-client checks seated the avatar in each of the three existing seats separately and drove 95 studs with the freight deck attached. Full-route and simultaneous passenger checks remain open.
 
 - 2026-12-10 — Saved v50 with compact phone sleigh prompts after the v49 co-op visual review.
 
