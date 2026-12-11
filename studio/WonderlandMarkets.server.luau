@@ -71,7 +71,7 @@ for _,v in villages:GetChildren() do
   end)
  end
 end
-local routes={{18,"Evergreen Crossing"},{77,"Candy Cane Market"},{140,"Frostlight Village"}}
+local routes={{17,"Evergreen Crossing"},{76,"Candy Cane Market"},{139,"Frostlight Village"}}
 for _,p in map:GetDescendants() do
  if p.Name=="MainRoad" then
   local i=p:GetAttribute("Segment")
@@ -80,7 +80,7 @@ for _,p in map:GetDescendants() do
     if i==1 or i%12==0 or route[1]-i==2 or route[1]==i then
      local pos=p.CFrame*CFrame.new(-p.Size.X/2-5,4,12)
      local post=part(p.Parent,"Compound wayfinder",Vector3.new(1,8,1),pos,Color3.fromRGB(106,75,52))
-     lettering(post,"Compound "..j.."/3 • "..route[2].."\n"..(i==route[1] and "Turn into the signed access road" or "~"..math.floor((route[1]-i)*90).." studs ahead"),245,46,150)
+     lettering(post,"Compound "..j.."/3 • "..route[2].."\n"..(i==route[1] and "Continue straight through the Safe Zone" or "~"..math.floor((route[1]-i)*90).." studs ahead"),245,46,150)
     end break
    end
   end
