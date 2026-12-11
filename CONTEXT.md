@@ -126,7 +126,13 @@ A moving driver exit cleared throttle and the sleigh stopped with the passenger 
 
 ## Driving camera (Team Create version 30)
 
-Team Create v30 adds driver-only third-person framing with more stand-off distance and an elevated side offset. Live desktop views kept the reindeer and road visible at the trailhead gateway and near a fence after reversing. The passenger seat and on-foot camera kept their original zoom limits. The turnoff still needs a camera check with the new framing.
+Team Create v30 adds driver-only third-person framing with more stand-off distance and an elevated side offset. Live desktop views kept the reindeer and road visible at the trailhead gateway and near a fence after reversing. The passenger seat and on-foot camera kept their original zoom limits. The stables turnoff, reindeer, and road were visible together in a separate staged desktop run.
+
+## Departure review and hitch (Team Create versions 31–32)
+
+- Team Create v31 raised and moved the double-sided boarding sign out of the immediate spawn lane. The sign and sleigh appeared in the default spawn view, and separate fresh local clients walked to the front and rear seats and boarded. A first-time human wayfinding check remains open.
+- On saved v31 two local clients boarded from spawn, drove about 107 studs through the gateway, stopped in Chunk001, exited cleanly, swapped roles, and drove about 48 more studs to Chunk002. The wider framing transferred to the new driver, and the passenger kept the regular camera.
+- Team Create v32 connects both traces to the brass harness buckles. A local two-client test showed the new endpoints clear of the riders at rest and after a bend with both seats occupied.
 
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.

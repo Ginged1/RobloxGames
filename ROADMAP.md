@@ -29,12 +29,12 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | S04 | ✅ | Refine driver and passenger boarding | Separate players can choose seats, swap roles, and reboard. One Space press while stopped leaves the rider clear of the seat after landing. |
 | S05 | ✅ | Refine the first drive and stop | With both riders aboard, the sleigh clears the gateway, steers through a bend, holds a moderate grade, and comes to a stable stop. The passenger sees the same motion and stays seated. |
 | S06 | ✅ | Check the first pull-off | From the road, the driver can spot, enter, park in, and leave one chosen turnout. The crew can walk between the sleigh and stop without being blocked by rails or props. |
-| S07 | 🟡 | Frame the third-person driving camera | The driver can see the reindeer, the lane ahead, and the turnoff. The camera has a usable view at gates, near a fence, and while reversing. A passenger keeps their own view. |
+| S07 | ✅ | Frame the third-person driving camera | The driver can see the reindeer, the lane ahead, and the turnoff. The camera has a usable view at gates, near a fence, and while reversing. A passenger keeps their own view. |
 | S08 | ✅ | Refine the driver's existing HUD | Speed, team size, and controls are readable when relevant. Passenger prompts match their role. At spawn and while riding, the sleigh card and default hotbar have separate space. |
 | S09 | 🟡 | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
-| S10 | ⬜ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
+| S10 | ✅ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
 
-**S03 progress:** Team Create v28 updates the existing timber boarding sign to identify the front driver seat and rear passenger seats. A fresh Studio client walked a 12-waypoint path from spawn to the left passenger seat and boarded. The avatar partially covers the sign in the default spawn view, and the route still needs an uncoached first-player check.
+**S03 progress:** Team Create v31 raised and moved the double-sided boarding sign out of the immediate spawn lane. The sign and sleigh appeared in the default spawn view, and separate fresh local clients walked to the front and rear seats and boarded. A first-time human wayfinding check remains open.
 
 **S05 verified:** Two clients drove from spawn through the gateway and the first bends to Chunk003, with both seats occupied and a settled stop below 0.02 studs/s. A separate local test staged both riders on Chunk171, climbed about 49 studs along the 6.3% grade, and stopped below 0.03 studs/s. Server and passenger positions agreed within 0.01 studs at the sampled stops.
 
@@ -42,9 +42,13 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **S09 progress:** A moving driver exit cleared throttle and the sleigh stopped with the passenger aboard. A passenger disconnect freed the seat while the driver retained control. Resetting the driver cleared the seat and left the sleigh stopped, but the new character spawned at the trailhead about 9,700 studs away. Crew regrouping after a remote respawn needs a design decision.
 
-**S07 progress:** Team Create v30 adds driver-only third-person framing with more stand-off distance and an elevated side offset. Live desktop views kept the reindeer and road visible at the trailhead gateway and near a fence after reversing. The passenger seat and on-foot camera kept their original zoom limits. The turnoff still needs a camera check with the new framing.
+**S07 verified:** Desktop framing kept the reindeer and lane visible at the gateway and near a fence after reversing. A separate staged camera run showed the stables turnoff. In the v31 role swap, only the driver received the wider framing.
 
-**Next implementation:** Check the new camera at the turnout and continue trailhead wayfinding and the respawn decision.
+**S10 verified:** On saved v31 two local clients boarded from spawn, drove about 107 studs through the gateway, stopped in Chunk001, exited cleanly, swapped roles, and drove about 48 more studs to Chunk002. The wider framing transferred to the new driver, and the passenger kept the regular camera.
+
+**V02 verified:** Team Create v32 connects both traces to the brass harness buckles. A local two-client test showed the new endpoints clear of the riders at rest and after a bend with both seats occupied.
+
+**Next implementation:** Inspect the first reindeer's leg joints for V03. Keep the final sleigh footprint and remote respawn behavior open until those design decisions are made.
 
 ### S01 baseline log — December 10, 2026
 
@@ -60,7 +64,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | ID | Status | Small task | Done when |
 | --- | --- | --- | --- |
 | V01 | 🟡 | Fit the larger sleigh body to the tested footprint | The body, seat spacing, farmer position, and storage area fit the layout agreed in S02. Riders can still board, and the finished body clears the same gates. |
-| V02 | 🟡 | Check the first reindeer's hitch | Reins, harness, and runners look connected at rest and through an ordinary turn. The visual parts stay clear of the driver and passenger. |
+| V02 | ✅ | Check the first reindeer's hitch | Reins, harness, and runners look connected at rest and through an ordinary turn. The visual parts stay clear of the driver and passenger. |
 | V03 | ⬜ | Add and tune a pulling gait | The gait transitions smoothly from the existing idle motion when the sleigh starts and stops. Hoof timing looks plausible at the speeds used in the short ride. |
 | V04 | 🟡 | Verify the two-reindeer formation | After recruitment, both reindeer remain visible and align correctly at rest, on a turn, and while pulling. The added geometry leaves the sleigh handling and collision usable. |
 | V05 | ⬜ | Show route progress | Display progress toward the North Pole from the shared sleigh's route position. Test starting, driving forward, reversing, and visiting a side road. Side trips and reversing cannot award false forward progress. |
