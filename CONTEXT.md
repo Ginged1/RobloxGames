@@ -134,6 +134,10 @@ Team Create v30 adds driver-only third-person framing with more stand-off distan
 - On saved v31 two local clients boarded from spawn, drove about 107 studs through the gateway, stopped in Chunk001, exited cleanly, swapped roles, and drove about 48 more studs to Chunk002. The wider framing transferred to the new driver, and the passenger kept the regular camera.
 - Team Create v32 connects both traces to the brass harness buckles. A local two-client test showed the new endpoints clear of the riders at rest and after a bend with both seats occupied.
 
+## First reindeer gait (Team Create version 33)
+
+Team Create v33 rigs the first reindeer's head, tail, and four legs in place. At rest the head and tail move gently. While pulling, diagonal legs move together and the opposite pair alternates. A local test reached 36 studs/s, kept the diagonal phases aligned, and returned to nearly neutral leg pose after stopping. Visual timing and hoof contact at multiple speeds still need review.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.

@@ -48,7 +48,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **V02 verified:** Team Create v32 connects both traces to the brass harness buckles. A local two-client test showed the new endpoints clear of the riders at rest and after a bend with both seats occupied.
 
-**Next implementation:** Inspect the first reindeer's leg joints for V03. Keep the final sleigh footprint and remote respawn behavior open until those design decisions are made.
+**V03 progress:** Team Create v33 rigs the first reindeer's head, tail, and four legs in place. At rest the head and tail move gently. While pulling, diagonal legs move together and the opposite pair alternates. A local test reached 36 studs/s, kept the diagonal phases aligned, and returned to nearly neutral leg pose after stopping. Visual timing and hoof contact at multiple speeds still need review.
+
+**Next implementation:** Verify the recruited two-reindeer formation and review hoof contact across speeds. The final sleigh footprint and remote respawn behavior still need design decisions.
 
 ### S01 baseline log — December 10, 2026
 
@@ -65,7 +67,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | --- | --- | --- | --- |
 | V01 | 🟡 | Fit the larger sleigh body to the tested footprint | The body, seat spacing, farmer position, and storage area fit the layout agreed in S02. Riders can still board, and the finished body clears the same gates. |
 | V02 | ✅ | Check the first reindeer's hitch | Reins, harness, and runners look connected at rest and through an ordinary turn. The visual parts stay clear of the driver and passenger. |
-| V03 | ⬜ | Add and tune a pulling gait | The gait transitions smoothly from the existing idle motion when the sleigh starts and stops. Hoof timing looks plausible at the speeds used in the short ride. |
+| V03 | 🟡 | Add and tune a pulling gait | The gait transitions smoothly from the existing idle motion when the sleigh starts and stops. Hoof timing looks plausible at the speeds used in the short ride. |
 | V04 | 🟡 | Verify the two-reindeer formation | After recruitment, both reindeer remain visible and align correctly at rest, on a turn, and while pulling. The added geometry leaves the sleigh handling and collision usable. |
 | V05 | ⬜ | Show route progress | Display progress toward the North Pole from the shared sleigh's route position. Test starting, driving forward, reversing, and visiting a side road. Side trips and reversing cannot award false forward progress. |
 
