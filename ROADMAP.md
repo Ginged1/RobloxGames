@@ -56,7 +56,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **F04 verified:** Team Create v36 adds a labeled carrot sack at the reindeer stables. Two local clients attempted pickup; the world prop disappeared and exactly one Backpack received the Tool. The winner equipped it from the second hotbar slot. Feeding and the first resupply location remain separate work.
 
-**Next implementation:** Build a playtest-only shared feed loop and test the low, empty, and refill states. Keep the full route open until the first refill stop and feed rates are tested together.
+**F01–F03 and F05–F06 progress:** Team Create v37 includes an opt-in feed trial. Temporary values are 75 of 100 carrots at departure, 1 carrot per 28 driven studs, a warning at 20, and up to 35 carrots per sack. The team stops at zero. A full team leaves the sack in the backpack. Solo testing verified consumption, parked stability, empty lockout, refill and capacity clamping. The trial remains disabled by default while resupply placement and balance are open.
+
+**Next implementation:** Verify the same feed and warning on two clients, including a seat swap, refill, and respawn. Keep the feed trial off by default until the first resupply location is tested.
 
 ### S01 baseline log — December 10, 2026
 
@@ -83,12 +85,12 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 | ID | Status | Small task | Done when |
 | --- | --- | --- | --- |
-| F01 | ⬜ | Define the first carrot rules | Agree on starting feed, what consumes it, how a sack refills it, how the sleigh behaves at zero, and how players recover. Exact values can be tuned after the short-route test. |
-| F02 | ⬜ | Track feed on the shared sleigh | The server assigns the same feed value to the whole crew. Verify consumption while driving, what happens while parked, and a bounded value through respawn or seat changes. |
-| F03 | ⬜ | Apply low and empty feed behavior | The low-feed state gives the agreed warning. At zero, the sleigh follows the agreed movement rule and can recover when fed, including midway through a trip. |
+| F01 | 🟡 | Define the first carrot rules | Agree on starting feed, what consumes it, how a sack refills it, how the sleigh behaves at zero, and how players recover. Exact values can be tuned after the short-route test. |
+| F02 | 🟡 | Track feed on the shared sleigh | The server assigns the same feed value to the whole crew. Verify consumption while driving, what happens while parked, and a bounded value through respawn or seat changes. |
+| F03 | 🟡 | Apply low and empty feed behavior | The low-feed state gives the agreed warning. At zero, the sleigh follows the agreed movement rule and can recover when fed, including midway through a trip. |
 | F04 | ✅ | Make one world carrot sack collectible | One player can pick up a readable carrot sack and see it in their inventory. A simultaneous pickup gives it to only one player. |
-| F05 | ⬜ | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
-| F06 | ⬜ | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
+| F05 | 🟡 | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
+| F06 | 🟡 | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
 | I01 | 🟡 | Choose a small starting loadout | Agree on starter tools and which items occupy the backpack. Distinguish temporary test equipment from the intended starting loadout. |
 | I02 | 🟡 | Make slots and counts readable | A player can identify, equip, and use a tool or supply and see how many they carry. Verify pickup, use, a full backpack, and the agreed behavior on respawn. |
 
