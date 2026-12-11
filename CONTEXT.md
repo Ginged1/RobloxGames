@@ -8,18 +8,19 @@
 - Selected first project: Road to the North Pole (working title).
 - Genre: Christmas-themed journey-based survival inspired by Road to Area 51, Dead Rails and similar experiences.
 - Confirmed concept: travel toward the North Pole using a sleigh; acquire and upgrade reindeer throughout the journey.
-- Proposed (not finalized): cooperative runs, snowy scavenging stops, winter enemies, resource management and sleigh upgrades.
+- Confirmed direction: cooperative journey survival.
+- Proposed (not finalized): snowy scavenging stops, winter enemies, resource management and sleigh upgrades.
 - The anime-inspired journey survival concept is a separate explored alternative, not the active first project.
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
-- Roblox Studio Baseplate exists; user reports Cartnite joined the shared Studio project and created a tree. No gameplay systems confirmed yet.
-- User's local Codex successfully inspected Studio via MCP (observed in user screenshot); this browser chat cannot directly control Studio.
+- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`). Studio MCP verified the sleigh prototype in edit mode, and Studio saved it as Team Create version 4.
+- The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
 - GitHub script synchronization and repository source layout remain unconfigured/unverified.
 
 ## Architecture and development environment
 - Target platform: Roblox.
-- Expected scripting language: Luau; implementation and source layout are undecided.
+- The prototype uses Luau scripts contained within its Studio model. The repository source layout remains undecided.
 - Studio-only versus Rojo-based synchronization, dependencies, testing workflow and deployment: undecided.
 
 ## Repository map
@@ -37,7 +38,9 @@
 - Never commit credentials or sensitive player information.
 
 ## Implemented features
-None.
+- `Workspace.SantaSleighPrototype` sits beside the template spawn and contains one rigidly mounted reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
+- `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
+- `Chassis.FrontTowSocket`, the reindeer's `RearHitch` and `FrontHitch`, and two chassis upgrade sockets provide mounting points. The reindeer is a static tow model. Reindeer progression and upgrade behavior are pending.
 
 ## Active work
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
@@ -46,17 +49,20 @@ None.
 - Suggested initial division (not assigned): user — sleigh/reindeer/core systems; Cartnite — environment/landmarks/assets.
 
 ## Known issues and verification
-- No gameplay tests yet. Shared editing reported working; no independent inspection of current Studio scene.
+- Passed in a single-client Studio playtest on the Baseplate. From the driver seat, W moved the sleigh 30.5 studs forward and S moved it 10.8 studs backward in separate roughly one-second holds. D turned it roughly 72° to the right. Releasing throttle brought it to rest, and Space cleared the driver seat. The chassis remained server-owned.
+- Each passenger seat accepted the test avatar in separate runs. Input sent by the right-seat passenger left the server movement target at zero. The play session was stopped and the editor hierarchy was checked afterward.
+- Still to verify: a driver and passengers aboard at the same time, uneven terrain, and controls on mobile and gamepad.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Define the minimum viable gameplay for Road to the North Pole (sleigh, reindeer progression and destination).
+1. Run a multiplayer ride test, then define reindeer progression and the destination loop.
 2. Verify Cartnite GitHub/MCP access, community experience ownership and individual work boundaries.
 3. Select Roblox Studio/source synchronization workflow and repository layout.
 4. Establish a playable development baseline and verification process.
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Built and playtested the first sleigh prototype in the shared Studio place. Saved Team Create version 4.
 - 2026-12-10 — User reports shared Studio editing with Cartnite; user's Codex MCP inspection succeeded. No gameplay implementation verified.
 - 2026-12-10 — User selected Road to the North Pole as the first project. Documented confirmed sleigh/reindeer/destination concept and initial tooling recommendations; no gameplay code or local connection verified.
 - 2026-12-10 — Initial shared-context system established; no gameplay implementation.
