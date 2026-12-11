@@ -124,6 +124,10 @@ Team Create v28 updates the existing timber boarding sign to identify the front 
 
 A moving driver exit cleared throttle and the sleigh stopped with the passenger aboard. A passenger disconnect freed the seat while the driver retained control. Resetting the driver cleared the seat and left the sleigh stopped, but the new character spawned at the trailhead about 9,700 studs away. Crew regrouping after a remote respawn needs a design decision.
 
+## Driving camera (Team Create version 30)
+
+Team Create v30 adds driver-only third-person framing with more stand-off distance and an elevated side offset. Live desktop views kept the reindeer and road visible at the trailhead gateway and near a fence after reversing. The passenger seat and on-foot camera kept their original zoom limits. The turnoff still needs a camera check with the new framing.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.

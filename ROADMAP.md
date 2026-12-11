@@ -42,7 +42,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 **S09 progress:** A moving driver exit cleared throttle and the sleigh stopped with the passenger aboard. A passenger disconnect freed the seat while the driver retained control. Resetting the driver cleared the seat and left the sleigh stopped, but the new character spawned at the trailhead about 9,700 studs away. Crew regrouping after a remote respawn needs a design decision.
 
-**Next implementation:** Check the driving camera at the gateway and turnout, and continue trailhead wayfinding and the respawn decision.
+**S07 progress:** Team Create v30 adds driver-only third-person framing with more stand-off distance and an elevated side offset. Live desktop views kept the reindeer and road visible at the trailhead gateway and near a fence after reversing. The passenger seat and on-foot camera kept their original zoom limits. The turnoff still needs a camera check with the new framing.
+
+**Next implementation:** Check the new camera at the turnout and continue trailhead wayfinding and the respawn decision.
 
 ### S01 baseline log — December 10, 2026
 
