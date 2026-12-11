@@ -14,13 +14,13 @@
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
-- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`). Studio MCP verified the sleigh prototype in edit mode, and Studio saved it as Team Create version 4.
+- The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The current trailhead, road pass, and stable recruitment were saved as Team Create version 8.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
 - GitHub script synchronization and repository source layout remain unconfigured/unverified.
 
 ## Architecture and development environment
 - Target platform: Roblox.
-- The prototype uses Luau scripts contained within its Studio model. The repository source layout remains undecided.
+- The sleigh and stable recruitment use Luau scripts contained in their Studio models. Team Create changes and GitHub commits are separate. The repository source layout and source and asset synchronization remain undecided.
 - Studio-only versus Rojo-based synchronization, dependencies, testing workflow and deployment: undecided.
 
 ## Repository map
@@ -38,15 +38,17 @@
 - Never commit credentials or sensitive player information.
 
 ## Environment implementation
-- Christmas Wonderland is built in Studio under `Workspace.ChristmasWonderland`. The existing spawn and SantaSleighPrototype remain. In the Studio Edit Command Bar run `require(game.ServerStorage.WonderlandGenerator)()` to regenerate. The generator source is `studio/WonderlandGenerator.luau` on the `environment/christmas-wonderland` branch. Regeneration replaces the owned map and reapplies winter lighting.
+- Christmas Wonderland is built in Studio under `Workspace.ChristmasWonderland`. The existing spawn and SantaSleighPrototype remain. In the Studio Edit Command Bar run `require(game.ServerStorage.WonderlandGenerator)()` to regenerate. The generator source is `studio/WonderlandGenerator.luau` on the `environment/christmas-wonderland` branch. Regeneration replaces the owned map and reapplies winter lighting. The version 8 trailhead, route changes, and stable recruitment are authored in the live Studio place and have yet to be integrated into that generator. Back up the Studio place and port these changes before regenerating.
 - Six regions follow the reference order from Christmas Village through forest, candy valley, frozen wilderness and mountain pass to North Pole. Nine pullouts have ZoneBounds, Parking and FutureInteraction markers. Six signed side roads have Parking and NPCPickupSpawn markers. All markers are passive.
 - Optional generator argument is a table. Defaults are Seed 1225, Length 21600 studs, Width 40 studs, Step 90 studs, TerrainWidth 540 studs, Curve 0.42 radians, Density 1, Effects 1. SafeFractions and SideFractions are normalized route positions. Minutes weights are 3/8/7/8/10/4. Provisional pacing assumes 18 studs/s × 20 moving minutes plus 20 minutes for future stops and encounters. Actual duration is unverified.
-- Verified generation and regeneration in Studio, six regions, 240 collidable road segments, maximum centerline join error below 0.004 studs, 9,127 anchored parts, 15 parking markers and existing sleigh presence. A one-second Studio client sample at spawn showed 765 streamed descendants and 14 FPS. Profile longer runs and mobile before extending scenery. Full sleigh traversal, multiplayer streaming, parking clearance and end-to-end timing remain to test.
+- The original generated baseline was verified in Studio with six regions, 240 collidable road segments, 9,127 anchored parts, and 15 parking markers. A one-second client sample reported 14 FPS. Those counts and performance measurements predate the version 8 detail pass. Profile client performance with the current scenery, including on mobile.
+- Version 8 widened the 240 main-road segments from 40 to 56 studs and the snowfields from 540 to 860 studs. Added low wooden fences with openings at access roads, distant evergreens and ridges, and snowfields beyond the route endpoints. Matched the Passkeepers Lodge access road to the main-road grade to remove a raised edge.
+- The village had moved in the shared session. The plaza was aligned to the current Chunk001 gateway, and a roughly 451-stud graded road connection was added between the village and forest without moving the existing regions.
 
 ## Implemented features
-- `Workspace.SantaSleighPrototype` sits beside the template spawn and contains one rigidly mounted reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
+- `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
-- `Chassis.FrontTowSocket`, the reindeer's `RearHitch` and `FrontHitch`, and two chassis upgrade sockets provide mounting points. The reindeer is a static tow model. Reindeer progression and upgrade behavior are pending.
+- `Chassis.FrontTowSocket`, the reindeer's `RearHitch` and `FrontHitch`, and two chassis upgrade sockets provide mounting points. At Candy Cane Valley's Reindeer Stables (`Chunk108.Reindeer Stables.RecruitmentStop`), park the sleigh in the turnout and hold E near `Reindeer02`. The server checks player proximity and whether the sleigh is parked and nearly stationary, attaches the reindeer once using the hitch, retains server physics ownership, and raises the forward speed cap by 6 studs/s (36 to 42 with the current defaults). Recruitment resets with the play session. Reindeer animation, further progression, and other upgrade behavior remain open.
 
 ## Active work
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
@@ -57,17 +59,19 @@
 ## Known issues and verification
 - Passed in a single-client Studio playtest on the Baseplate. From the driver seat, W moved the sleigh 30.5 studs forward and S moved it 10.8 studs backward in separate roughly one-second holds. D turned it roughly 72° to the right. Releasing throttle brought it to rest, and Space cleared the driver seat. The chassis remained server-owned.
 - Each passenger seat accepted the test avatar in separate runs. Input sent by the right-seat passenger left the server movement target at zero. The play session was stopped and the editor hierarchy was checked afterward.
-- Still to verify: a driver and passengers aboard at the same time, uneven terrain, and controls on mobile and gamepad.
+- Version 8 single-client playtest verified spawning near the sleigh, boarding the driver seat, and driving about 104 studs through the village gateway. Stable interaction was tested separately by positioning the avatar and sleigh. It left the reindeer waiting when the sleigh was absent, then attached it when parked, updated both sign faces, and kept the chassis and both reindeer in one server-owned assembly. Repeating the input did not grant another speed increase.
+- Studio inspection found ground support at all 7,349 centerline samples across the main route and connector at roughly three-stud intervals. Full end-to-end driving, simultaneous riders, mobile and gamepad input, and current performance remain unverified.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Run a multiplayer ride test, then define reindeer progression and the destination loop.
+1. Run a multiplayer ride from the trailhead to the stables and continue toward the North Pole. Check streaming, steering and parking clearance, and current performance. Preserve the version 8 changes before regenerating the map.
 2. Verify Cartnite GitHub/MCP access, community experience ownership and individual work boundaries.
 3. Select Roblox Studio/source synchronization workflow and repository layout.
 4. Establish a playable development baseline and verification process.
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
+- 2026-12-10 — Saved Team Create version 8 with a festive trailhead, wider road and snowfields, fences and extended scenery, a village-to-forest connector, and a recruitable second reindeer. Verified trailhead driving and stable recruitment in Studio.
 - 2026-12-10 — Fixed exposed checkerboard at spawn. The existing Baseplate now uses Snow and its template texture is transparent. Generator reapplies the finish. A downward Studio ray beside spawn returned Snow; existing collision and sleigh were preserved.
 - 2026-12-10 — Generated and checked the six-region Christmas Wonderland route in the shared Studio place.
 - 2026-12-10 — Built and playtested the first sleigh prototype in the shared Studio place. Saved Team Create version 4.
