@@ -105,6 +105,12 @@
 - The original road runs between fenced pedestrian plazas and straight through two gate arches. Both faces of all six gates say “Safe Zone”. Each village has four shopkeepers and a lodge, parking, festive lanterns, striped gateposts and a 176 × 86 stud protected footprint. CompoundWorks and market wayfinding sources on environment/christmas-wonderland implement this layout on regeneration.
 - Verified in single-client Studio: drove the car straight from outside the entry gate through the exit of each compound with no steering; found all 12 purchase prompts, no collidable obstruction in 45 corridor rays, and 12 correctly labeled sign faces. Checked the Evergreen gate visually. A full-route multiplayer drive was not repeated.
 
+## Sleigh boarding and HUD (Team Create version 27)
+
+- The sleigh server places stopped riders beside their seats when it finds clear, nearby ground. It checks both sides and leaves the default exit in place if it finds no suitable landing.
+- Sleigh prompts sit above the Roblox hotbar. Team Create v27. Two local clients naturally boarded, exited with one Space press, reboarded with roles swapped, drove about 89 studs, and exited again after stopping. All three seat positions were exercised, and each exit remained clear after three seconds. Desktop client views showed about 22 pixels between the starter hotbar and the boarding, driver, and passenger cards at a roughly 1100×665 viewport.
+- Remaining validation includes mobile layouts and the full departure review with bends and grades.
+
 ## Implemented features
 - `Workspace.SantaSleighPrototype` starts in `Christmas Village.Chunk001.DeparturePlaza` beside the relocated existing spawn. The plaza adds a timber pavilion, a lit Christmas tree, gifts, lanterns, and boarding signage. The sleigh starts with one reindeer, a driver `VehicleSeat`, and two passenger `Seat` instances. Drive with W/S for forward/reverse and A/D for steering. Release the movement input to brake and jump to exit.
 - `SleighClient` reads native seat controls. `SleighServer` validates the driver and the input range, clears stale input, and drives the server-owned assembly with ground-gated mover constraints. `ForwardSpeed`, `ReverseSpeed`, and `TurnRate` are model attributes.
@@ -137,11 +143,13 @@
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. S01 is complete in [ROADMAP.md](./ROADMAP.md). Start the next implementation with S04, making a stopped rider's Space exit stick after landing, then retest with roles swapped. Track the HUD and hotbar overlap separately under S08.
+1. S01 and S04 are complete in [ROADMAP.md](./ROADMAP.md). Continue with trailhead wayfinding (S03) and the two-player bend, grade, and stop test (S05).
 2. Run a multiplayer ride from the trailhead through gates, slopes, and stops. Verify streaming, passenger stability, safe-zone protection, and device readability. Preserve the hand-authored Studio changes before regenerating the map.
 3. Verify collaborator access and experience ownership, and agree on the source and asset synchronization workflow.
 
 ## Recent changes
+
+- 2026-12-10 — Saved v27 with stopped sleigh exits and desktop hotbar spacing after a two-client playtest.
 - 2026-12-10 — Completed the S01 two-client baseline on Team Create v26 and logged seat-exit and HUD issues. Documentation only.
 - 2026-12-10 — Expanded ROADMAP.md into an ordered start-now queue and individual acceptance checks. No gameplay changes.
 - 2026-12-10 — Saved Team Create version 26 with three fenced, drive-through Safe Zones and updated shop directions.

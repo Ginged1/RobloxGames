@@ -26,23 +26,23 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | S01 | ✅ | Capture the current two-player baseline | Recorded on Team Create v26. Both players spawned, boarded, drove 107 studs together, stopped, and got clear by jumping sideways. Space alone could re-seat riders on landing. The hotbar obscured part of the sleigh controls. See the baseline log below. |
 | S02 | ⬜ | Agree on the sleigh's footprint and capacity | Record the intended player seats, farmer position, and cargo space. Test the rough footprint through the existing departure and safe-zone gates before investing in art. |
 | S03 | 🟡 | Refine the trailhead approach | A new player can find the front and rear seats from the spawn without coaching. Boarding signs are legible from the direction players actually approach. |
-| S04 | 🟡 | Refine driver and passenger boarding | Separate players can choose seats, swap roles, and reboard. One Space press while stopped leaves the rider clear of the seat after landing. |
+| S04 | ✅ | Refine driver and passenger boarding | Separate players can choose seats, swap roles, and reboard. One Space press while stopped leaves the rider clear of the seat after landing. |
 | S05 | 🟡 | Refine the first drive and stop | With both riders aboard, the sleigh clears the gateway, steers through a bend, holds a moderate grade, and comes to a stable stop. The passenger sees the same motion and stays seated. |
 | S06 | 🟡 | Check the first pull-off | From the road, the driver can spot, enter, park in, and leave one chosen turnout. The crew can walk between the sleigh and stop without being blocked by rails or props. |
 | S07 | 🟡 | Frame the third-person driving camera | The driver can see the reindeer, the lane ahead, and the turnoff. The camera has a usable view at gates, near a fence, and while reversing. A passenger keeps their own view. |
-| S08 | 🟡 | Refine the driver's existing HUD | Speed, team size, and controls are readable when relevant. Passenger prompts match their role. At spawn and while riding, the sleigh card and default hotbar have separate space. |
+| S08 | ✅ | Refine the driver's existing HUD | Speed, team size, and controls are readable when relevant. Passenger prompts match their role. At spawn and while riding, the sleigh card and default hotbar have separate space. |
 | S09 | ⬜ | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
 | S10 | ⬜ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
 
-**Next implementation:** S04. Fix the involuntary re-seating after using Space at a stop, then retest with the roles swapped and verify deliberate reboarding. Keep the HUD overlap tracked separately under S08.
+**Next implementation:** S03 trailhead wayfinding and S05 bend, grade, and stop verification.
 
 ### S01 baseline log — December 10, 2026
 
 - **Test prompt:** Start a Studio server with two clients on the current place. Observe both spawns, board as driver and passenger, drive straight through the village gateway, release throttle, stop, and exit. Reproduce and record any issues. Leave gameplay unchanged.
 - **Setup:** Studio Version History confirmed Team Create **v26**. Player1 walked and jumped into `Driver`; Player2 walked and jumped into `PassengerLeft`. Both boarded through normal seat contact.
 - **Drive and stop:** Held W for 3.1 seconds and released. The sleigh moved approximately **107 studs** through Christmas Village's gateway. The server and passenger client both put the stopped sleigh around Chunk001 `MainRoad` local Z −1.1 with both seats occupied. Server speed after settling was approximately **0.002 studs/s**. The sleigh stayed server-owned.
-- **S08, first observed issue:** The Aurora Popper hotbar slot overlaps the sleigh HUD. Reproduce at spawn with the starter item visible and the boarding card active, or from the driver seat after the gateway. The slot covers part of the control line, including the exit hint in the driver view.
-- **S04, exit issue:** At the stop beyond the gateway, press Space with no horizontal input. Either rider can leave the seat briefly and then land back on it and be re-seated. Reproduced for both roles. Jumping and moving sideways let both players remain out.
+- **S08 resolved in v27:** Boarding, driver, and passenger cards clear the starter hotbar in both desktop clients. Mobile layout remains outside this desktop check.
+- **S04 resolved in v27:** Team Create v27. Two local clients naturally boarded, exited with one Space press, reboarded with roles swapped, drove about 89 studs, and exited again after stopping. All three seat positions were exercised, and each exit remained clear after three seconds. Desktop client views showed about 22 pixels between the starter hotbar and the boarding, driver, and passenger cards at a roughly 1100×665 viewport.
 - **Scope:** The local test was closed. Role swap, deliberate reboarding after a fix, and wider route and grade tests remain separate items.
 
 ## 1. Finish the sleigh and reindeer presentation
