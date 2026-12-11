@@ -5,7 +5,9 @@
 ## Project overview
 - Repository: Ginged1/RobloxGames (private).
 - Goal: collaboratively develop a Roblox game using AI-assisted development.
-- Game name, genre, gameplay loop, audience and scope: not decided.
+- Proposed direction (team exploration, not finalized): anime-inspired journey-based co-op survival, drawing on the travel/scavenging/progression format of Road to Area 51, Dead Rails and A Dusty Trip.
+- Goal for the concept: combine the appeal of anime on Roblox with the journey-survival format to attract and retain a substantial concurrent player base.
+- Game name, setting, specific anime influences, transportation, combat, progression, audience and scope: not decided.
 
 ## Current state
 - Repository initialization and shared-context workflow are being established.
@@ -35,7 +37,7 @@
 None.
 
 ## Active work
-- Initial repository and documentation setup.
+- Explore the anime-inspired journey-survival concept and identify a distinct gameplay hook.
 - Contributors and ownership: not yet recorded.
 
 ## Known issues and verification
@@ -43,14 +45,15 @@ None.
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Decide game concept and minimum viable gameplay.
+1. Compare anime-inspired journey-survival concepts; choose an original setting, signature mechanic and minimum viable gameplay.
 2. Invite collaborators and establish ownership.
 3. Select Roblox Studio/source synchronization workflow and repository layout.
 4. Establish a playable development baseline and verification process.
 5. Define review requirements and optional automated checks.
 
 ## Recent changes
-- 2026-12-10 — Initial shared-context system established; no gameplay implementation.
+- 2026-12-10 — Team proposed exploring anime-inspired journey-based survival; specific mechanics remain undecided. Documentation only, no gameplay implementation.
+- 2026-12-10 — Initial shared-context system established.
 
 ## Handoff
 Read AGENTS.md first. Do not infer game mechanics or tooling from unrelated projects. Keep this file concise, reconcile it with actual source, and replace outdated information rather than accumulating duplicate snapshots.
