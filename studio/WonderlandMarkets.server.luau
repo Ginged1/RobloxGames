@@ -71,7 +71,7 @@ for _,v in villages:GetChildren() do
   end)
  end
 end
-local routes={{41,"Evergreen Crossing"},{77,"Candy Cane Market"},{173,"Frostlight Village"}}
+local routes={{18,"Evergreen Crossing"},{77,"Candy Cane Market"},{140,"Frostlight Village"}}
 for _,p in map:GetDescendants() do
  if p.Name=="MainRoad" then
   local i=p:GetAttribute("Segment")
