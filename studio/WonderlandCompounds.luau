@@ -82,6 +82,16 @@ return function(map)
    end end
   end
  end
+ for i,r in roads do
+  local span=r.Size.X
+  for _,p in r.Parent:GetChildren() do
+   if p.Name=="Rock portal" then
+    local offset=r.CFrame:PointToObjectSpace(p.Position).X
+    local wanted=(offset>=0 and 1 or -1)*(span/2+p.Size.X/2+1)
+    p.CFrame=p.CFrame+r.CFrame.RightVector*(wanted-offset)
+   elseif p.Name=="Tunnel crown" then p.Size=V(math.max(p.Size.X,span+26),p.Size.Y,p.Size.Z) end
+  end
+ end
  for i,r in roads do if i%6==2 or r.Parent:FindFirstChild("Bridge rail") then lantern(works,r.CFrame*CF(-r.Size.X/2-5,0,r.Size.Z*.32)) end end
  if old then old:Destroy() end works.Parent=e return works
 end
