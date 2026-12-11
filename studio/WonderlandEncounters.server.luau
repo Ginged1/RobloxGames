@@ -31,6 +31,12 @@ local function ground(pos)
  local hit=workspace:Raycast(pos+Vector3.new(0,9,0),Vector3.new(0,-28,0),p)
  return hit and hit.Position+Vector3.new(0,2.3,0)
 end
+local function damageElf(elf,amount,player)
+ local h=elf:FindFirstChildOfClass("Humanoid")
+ if not h or h.Health<=0 then return end
+ h:TakeDamage(amount)
+ if h.Health<=0 then local stats=player:FindFirstChild("leaderstats") local coins=stats and stats:FindFirstChild("SnowCoins") if coins then coins.Value+=5 end end
+end
 local function give(player,stand)
  local root=living(player) local pack=player:FindFirstChildOfClass("Backpack") local name="Aurora Wand [Test]"
  if not root or not pack or (root.Position-stand.Position).Magnitude>12 or pack:FindFirstChild(name) or player.Character:FindFirstChild(name) then return end
@@ -46,7 +52,7 @@ local function give(player,stand)
    local d=(m:GetPivot().Position-source.Position).Magnitude
    if d<=range and not crosses(source.Position,m:GetPivot().Position) and sight(source.Position,m:GetPivot().Position,{player.Character,mobs}) then target=m range=d end
   end
-  if target then target.Humanoid:TakeDamage(20) end
+  if target then damageElf(target,20,player) end
  end)
  tool.Parent=pack
 end
@@ -60,16 +66,17 @@ local remote=game.ReplicatedStorage:WaitForChild("WinterTestShot")
 remote.OnServerEvent:Connect(function(player,action,aim)
  local root=living(player) local char=player.Character local tool=char and char:FindFirstChild(template.Name)
  if not root or not tool or not tool:IsA("Tool") then return end
+ local capacity=script:GetAttribute("ClipSize")+(player:GetAttribute("AuroraCell") and 4 or 0)
  local now=os.clock() local state=states[tool]
  if not state then
-  state={ammo=script:GetAttribute("ClipSize"),ready=0} states[tool]=state
+  state={ammo=capacity,ready=0} states[tool]=state
   tool.Destroying:Once(function() states[tool]=nil end)
  end
  if now<state.ready then return end
  if action=="Reload" or state.ammo<=0 then
-  if state.ammo==script:GetAttribute("ClipSize") then return end
+  if state.ammo==capacity then return end
   state.ready=now+script:GetAttribute("ReloadTime") tool:SetAttribute("Reloading",true)
-  task.delay(script:GetAttribute("ReloadTime"),function() if tool.Parent then state.ammo=script:GetAttribute("ClipSize") tool:SetAttribute("Ammo",state.ammo) tool:SetAttribute("Reloading",false) end end) return
+  task.delay(script:GetAttribute("ReloadTime"),function() if tool.Parent then state.ammo=capacity tool:SetAttribute("Ammo",state.ammo) tool:SetAttribute("Reloading",false) end end) return
  end
  if action~="Fire" or typeof(aim)~="Vector3" or not (aim.Magnitude>.1 and aim.Magnitude<1e7) then return end
  local origin=char.Head.Position
@@ -80,7 +87,7 @@ remote.OnServerEvent:Connect(function(player,action,aim)
  local endpoint=ray and ray.Position or origin+aim.Unit*script:GetAttribute("ShotRange")
  local tracer=Instance.new("Part") tracer.Name="Aurora pulse" tracer.Anchored=true tracer.CanCollide=false tracer.CanTouch=false tracer.CanQuery=false tracer.Material=Enum.Material.Neon tracer.Color=Color3.fromRGB(93,240,243) tracer.Size=Vector3.new(.12,.12,math.max(.1,(endpoint-origin).Magnitude)) tracer.CFrame=CFrame.lookAt((origin+endpoint)/2,endpoint) tracer.Parent=workspace game.Debris:AddItem(tracer,.08)
  local elf=ray and ray.Instance:FindFirstAncestorOfClass("Model")
- if elf and elf.Parent==mobs and not crosses(endpoint,endpoint) and not crosses(origin,endpoint,script:GetAttribute("AllowProtectedFire")) then elf.Humanoid:TakeDamage(script:GetAttribute("BlasterDamage")) end
+ if elf and elf.Parent==mobs and not crosses(endpoint,endpoint) and not crosses(origin,endpoint,script:GetAttribute("AllowProtectedFire")) then damageElf(elf,script:GetAttribute("BlasterDamage"),player) end
 end)
 local function spawnElf(pos)
  local elf=Instance.new("Model") elf.Name="Bramble Elf" local cf=CFrame.new(pos+Vector3.new(0,.6,0))
@@ -105,8 +112,36 @@ local function spawnElf(pos)
  local h=Instance.new("Humanoid") h.RequiresNeck=false h.BreakJointsOnDeath=false h.MaxHealth=40 h.Health=40 h.HipHeight=1.15 h.WalkSpeed=script:GetAttribute("WalkSpeed") h.Parent=elf
  elf.Parent=mobs root:SetNetworkOwner(nil) return elf
 end
+-- Populate road shoulders in the vicinity of players, including the departure trail.
+local patrols=Instance.new("Folder") patrols.Name="RoadsidePatrols" patrols.Parent=map
 local slots={}
-for _,c in camps:GetChildren() do for i=1,c:GetAttribute("Count") do table.insert(slots,{camp=c,ready=0,hit=0,plan=0,offset=Vector3.new(i*4,0,0)}) end end
+local laneParts={}
+for _,v in workspace.ChristmasWonderland:GetDescendants() do
+ if v:IsA("BasePart") and table.find({"MainRoad","Forest connector deck","Access road","Cobble approach","Turnaround","Market square"},v.Name) then table.insert(laneParts,v) end
+end
+local function offRoad(pos)
+ for _,p in laneParts do
+  if math.abs(p.Position.Z-pos.Z)<180 then
+   local d=p.CFrame:PointToObjectSpace(pos)
+   if math.abs(d.X)<p.Size.X/2+6 and math.abs(d.Z)<p.Size.Z/2+6 then return false end
+  end
+ end
+ return true
+end
+local function addPost(cf,side)
+ local pos=cf:PointToWorldSpace(Vector3.new(side*83,0,0))
+ if not offRoad(pos) or crosses(pos,pos) then return end
+ local p=Instance.new("Part") p.Name="Shoulder patrol" p.Size=Vector3.one p.CFrame=CFrame.new(pos) p.Transparency=1 p.Anchored=true p.CanTouch=false p.CanQuery=false p.CanCollide=false p.Parent=patrols
+ p:SetAttribute("ActivationRange",250) p:SetAttribute("RespawnDelay",7)
+ for k=1,3 do table.insert(slots,{camp=p,ready=k*.5,hit=0,plan=0,offset=Vector3.new(0,0,(k-2)*9)}) end
+end
+for _,r in laneParts do
+ local i=r:GetAttribute("Segment")
+ if r.Name=="MainRoad" and i and i%2==1 then addPost(r.CFrame,i%4==1 and -1 or 1) end
+end
+addPost(workspace.SpawnLocation.CFrame,-1)
+for _,c in camps:GetChildren() do for i=1,3 do table.insert(slots,{camp=c,ready=0,hit=0,plan=0,offset=Vector3.new(i*4,0,0)}) end end
+camps:SetAttribute("PopulationCap",36)
 local function forbidden(slot,pos)
  if crosses(pos,pos) then return true end
  for _,a in map.BossEncounterAreas:GetChildren() do if a.Name:match("^BossArena") then
@@ -131,7 +166,7 @@ while task.wait(.2) do
   end
   if not elf then
    if target and not nearSpawn and now>=slot.ready and #mobs:GetChildren()<camps:GetAttribute("PopulationCap") then
-    local p=ground(home) if p and not forbidden(slot,p) then slot.elf=spawnElf(p) slot.plan=0 slot.waypoints=nil end
+    local p=ground(home) if p and offRoad(p) and not forbidden(slot,p) then slot.elf=spawnElf(p) slot.plan=0 slot.waypoints=nil end
    end
   elseif not active then elf:Destroy() slot.elf=nil slot.ready=now+2
   else
@@ -142,7 +177,7 @@ while task.wait(.2) do
    local goal=dest
    if not sight(pos,dest,{mobs,target and target.Parent or mobs}) then
     if now>=slot.plan then
-     slot.plan=now+2 local path=Pathfinding:CreatePath({AgentRadius=2,AgentHeight=5,AgentCanJump=false})
+     slot.plan=now+3 local path=Pathfinding:CreatePath({AgentRadius=2,AgentHeight=5,AgentCanJump=false})
      local ok=pcall(function() path:ComputeAsync(pos,dest) end)
      slot.waypoints=ok and path.Status==Enum.PathStatus.Success and path:GetWaypoints() or {} slot.index=2
     end
