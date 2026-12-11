@@ -2,7 +2,7 @@ local Players=game:GetService("Players")
 local map=workspace:WaitForChild("ChristmasWonderland"):WaitForChild("Expansion")
 local camps=map.HostileEncounterZones
 local mobs=Instance.new("Folder") mobs.Name="TestHostiles" mobs.Parent=map
-local function crosses(a,b)
+local function crosses(a,b,allowExit)
  for _,village in map.MajorSafeZones:GetChildren() do
   local z=village.Protection local p=z.CFrame:PointToObjectSpace(a) local q=z.CFrame:PointToObjectSpace(b)
   local lo,hi=0,1
@@ -13,7 +13,8 @@ local function crosses(a,b)
     lo=math.max(lo,math.min(t1,t2)) hi=math.min(hi,math.max(t1,t2))
    end
   end
-  if lo<=hi then return true end
+  local startsInside=math.abs(p.X)<=z.Size.X/2+1 and math.abs(p.Y)<=z.Size.Y/2+1 and math.abs(p.Z)<=z.Size.Z/2+1
+  if lo<=hi and not (allowExit and startsInside) then return true end
  end
  return false
 end
@@ -76,7 +77,7 @@ remote.OnServerEvent:Connect(function(player,action,aim)
  local endpoint=ray and ray.Position or origin+aim.Unit*script:GetAttribute("ShotRange")
  local tracer=Instance.new("Part") tracer.Name="Aurora pulse" tracer.Anchored=true tracer.CanCollide=false tracer.CanTouch=false tracer.CanQuery=false tracer.Material=Enum.Material.Neon tracer.Color=Color3.fromRGB(93,240,243) tracer.Size=Vector3.new(.12,.12,math.max(.1,(endpoint-origin).Magnitude)) tracer.CFrame=CFrame.lookAt((origin+endpoint)/2,endpoint) tracer.Parent=workspace game.Debris:AddItem(tracer,.08)
  local elf=ray and ray.Instance:FindFirstAncestorOfClass("Model")
- if elf and elf.Parent==mobs and not crosses(origin,endpoint) then elf.Humanoid:TakeDamage(script:GetAttribute("BlasterDamage")) end
+ if elf and elf.Parent==mobs and not crosses(endpoint,endpoint) and not crosses(origin,endpoint,script:GetAttribute("AllowProtectedFire")) then elf.Humanoid:TakeDamage(script:GetAttribute("BlasterDamage")) end
 end)
 local function spawnElf(pos)
  local elf=Instance.new("Model") elf.Name="Bramble Elf" local cf=CFrame.new(pos+Vector3.new(0,.6,0))
