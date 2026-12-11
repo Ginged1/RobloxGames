@@ -55,13 +55,16 @@ local Pathfinding=game:GetService("PathfindingService")
 local settings={WalkSpeed=10,ContactDamage=7,AttackCooldown=1.5,BlasterDamage=20,ShotCooldown=.32,ClipSize=8,ReloadTime=1.7,ShotRange=150,AllowProtectedFire=false}
 for k,v in settings do if script:GetAttribute(k)==nil then script:SetAttribute(k,v) end end
 local template=game:GetService("StarterPack"):WaitForChild("Aurora Popper [Test]")
-local states=setmetatable({},{__mode="k"})
+local states={}
 local remote=game.ReplicatedStorage:WaitForChild("WinterTestShot")
 remote.OnServerEvent:Connect(function(player,action,aim)
  local root=living(player) local char=player.Character local tool=char and char:FindFirstChild(template.Name)
  if not root or not tool or not tool:IsA("Tool") then return end
  local now=os.clock() local state=states[tool]
- if not state then state={ammo=script:GetAttribute("ClipSize"),ready=0} states[tool]=state end
+ if not state then
+  state={ammo=script:GetAttribute("ClipSize"),ready=0} states[tool]=state
+  tool.Destroying:Once(function() states[tool]=nil end)
+ end
  if now<state.ready then return end
  if action=="Reload" or state.ammo<=0 then
   if state.ammo==script:GetAttribute("ClipSize") then return end
