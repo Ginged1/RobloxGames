@@ -2,9 +2,15 @@
 
 This checklist tracks the work needed to turn the current Studio prototype into a complete Christmas co-op survival journey. Read [AGENTS.md](./AGENTS.md) for the working rules and [CONTEXT.md](./CONTEXT.md) for current implementation, Studio versions, and test evidence. The order below is the working development sequence.
 
-## Visual refinement — current priority
+## Current priority — whole-game prototype integration
 
-Work one small pass at a time, inspect it in play, refine the observed issues and retest. The user approved sustained visual work on December 11. Preserve collaborator-authored objects and current gameplay. A completed edit remains 🟡 until its intended experience is refined and reviewed. Gameplay statuses below retain their prior meaning.
+December12 user direction: integrate more playable features across the roadmap, including visuals, with a short smoke check per batch. Defer extensive QA and fine refinement for later. Use clearly labeled editable provisional defaults; retain 🟡 until the agreed experience is refined and accepted.
+
+V129 adds repeatable carrot stores/caches, the provisional stable keeper rescue/companion, day/night progression and a quest HUD. Next small integrations: crew respawn/regrouping, then journey objectives/rewards and remaining gameplay gaps. Details and limited checks are in CONTEXT.md.
+
+## Visual refinement — continuing queue
+
+The user approved sustained visual work on December 11 and broadened it to all gameplay on December12. Keep visual improvements in the queue alongside new systems. Use lightweight prototype smoke checks for now. Preserve collaborator-authored objects. A completed edit remains 🟡 until its intended experience is refined and reviewed. Gameplay statuses below retain their prior meaning.
 
 | ID | Status | Visual pass | Next small task / review target |
 | --- | --- | --- | --- |
@@ -23,7 +29,7 @@ Work one small pass at a time, inspect it in play, refine the observed issues an
 | A13 | 🟡 | Interface and wayfinding | Compact phone vehicle prompts and eighteen physical compound wayfinders are present. V78 adds two snow-capped Evergreen Crossing name markers above existing safe-zone gates; the original safety signs remain. V89 adds sculpted carrot sacks to the Tool, two pickups and nine displays; solo pickup/equip/feed and held-grip refinement passed. V98 gives purchased Polar Lanterns matching brass/glass craft and a carrying grip; purchase and equip cycling passed with original light/settings retained. V101 adds crafted Hot Cocoa and a counter sample; solo/two-client purchase, equip, heal and cleanup checks passed. Unify typography/icons and review inventory/shop/recruitment approaches; human and real-device acceptance remains open. |
 | A14 | 🟡 | Visual acceptance and performance | Post-v74 five-stop/two-view streamed desktop review averaged ~60 FPS; shadow-excluded views ranged 8.6k–258k triangles and 20–199 draws. These short samples complement earlier co-op/phone framing checks. Recheck representative views with multiple clients and real devices. Final mobile hardware and full-route review remain open. |
 
-**Current next actions:** review the trailhead's first view and recent stop types → surrounding winter composition → broader regional identity samples. Continue knee articulation and grade/reverse contact review in A05; retain human and actual-device acceptance checks. Save and update context after each meaningful verified pass. Keep any blocked approval pending and continue independent authorized work where possible.
+**Current next actions:** whole-game prototype integrations above. Continue visual samples alongside gameplay; human and actual-device acceptance remain open. Save and update context after each meaningful batch.
 
 ## Status and review
 
@@ -136,15 +142,15 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 
 | ID | Status | Small task | Done when |
 | --- | --- | --- | --- |
-| R01 | ⬜ | Choose the first rescue site and farmer role | Agree on the location, the rescue objective, who guards it, and one thing the farmer does onboard. Evil elves are a candidate. Align the mission and the existing stable recruitment so players understand how each reward is earned. |
-| R02 | ⬜ | Signpost the optional turnoff | The driver sees a timely cue, can take the branch with room to turn, and can stay on the main road to skip it. The prompt clears after either choice. |
-| R03 | 🟡 | Build one fair rescue encounter | The crew can understand the threat and objective, fight or retreat, and return without getting permanently stuck. Reuse the existing enemy prototypes where they fit the agreed encounter. |
-| R04 | ⬜ | Recruit the farmer | Completing the rescue allows one claim by the crew. The farmer reaches the sleigh, has a clear onboard place, and performs the one agreed assist. Test simultaneous interaction and disembarking or returning. |
-| R05 | 🟡 | Recruit the second reindeer as part of the stretch | The crew can tell how to recruit it and what benefit it brings. Test joining, repeated interaction, the hitch in motion, and the agreed effect on feed. |
+| R01 | 🟡 | Choose the first rescue site and farmer role | Agree on the location, the rescue objective, who guards it, and one thing the farmer does onboard. Evil elves are a candidate. Align the mission and the existing stable recruitment so players understand how each reward is earned.  V129 provisionally uses the existing Chunk108 stables,3elf guards and a keeper who auto-attacks onboard. Site/name/story remain open. |
+| R02 | 🟡 | Signpost the optional turnoff | The driver sees a timely cue, can take the branch with room to turn, and can stay on the main road to skip it. The prompt clears after either choice.  V129 objective panel shows stables distance and state; physical turnoff cues remain open. |
+| R03 | 🟡 | Build one fair rescue encounter | The crew can understand the threat and objective, fight or retreat, and return without getting permanently stuck. Reuse the existing enemy prototypes where they fit the agreed encounter.  V129 adds3mission guards with contact attacks and existing player-weapon/safety integration. Only staged unlock was smoke-checked. |
+| R04 | 🟡 | Recruit the farmer | Completing the rescue allows one claim by the crew. The farmer reaches the sleigh, has a clear onboard place, and performs the one agreed assist. Test simultaneous interaction and disembarking or returning.  V129 normal E recruitment and one automatic10damage hit passed a solo staged check. Co-op claims/placement/refinement remain open. |
+| R05 | 🟡 | Recruit the second reindeer as part of the stretch | The crew can tell how to recruit it and what benefit it brings. Test joining, repeated interaction, the hitch in motion, and the agreed effect on feed.  V129 gates the retained reindeer prompt behind defeating the3guards; prior hitch/movement checks precede this gate. |
 | R06 | ⬜ | Verify skip, return, and reset behavior | Run the detour once to completion, once without stopping, and once leaving partway and returning. Verify how completion and rewards reset between runs. |
 | C01 | 🟡 | Refine the first safe-zone arrival | The driver sees the approach and protection cues, can pass through the gates, and knows where to park. Both riders can see whether they are inside. |
 | C02 | 🟡 | Verify protection at the actual boundary | With two clients, test enemies pursuing, throwing or attacking near the gate. Check that players inside stay protected, there is no unintended gap, and normal danger resumes outside. |
-| C03 | ⬜ | Add one reliable carrot resupply at the compound | Decide the first source of carrots and its availability or price. A crew can obtain the supply and continue. Verify stock and purchase behavior with two clients where shared. |
+| C03 | 🟡 | Add one reliable carrot resupply at the compound | Decide the first source of carrots and its availability or price. A crew can obtain the supply and continue. Verify stock and purchase behavior with two clients where shared.  V129 adds3repeatable5coin feed stores (T) and20restocking roadside caches (R), with a provisional3sack grant limit. Solo claim/purchase passed. |
 | C04 | 🟡 | Refine one useful shop interaction | Players can recognize a service, see the offer and cost, complete the action, and understand its result. Use the existing merchants as the starting point. |
 | T01 | ⬜ | Review the first complete playable stretch | With a crew, play from spawn through scavenging, the farmer and reindeer rescue, and the safe compound. Repeat with a skipped rescue and a feed shortage. Fix and rerun the issues before accepting the integrated stretch. |
 
@@ -155,7 +161,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | L01 | 🟡 | Survey road trouble spots | Drive the main road at normal speed in the finished sleigh footprint. Log bridge, gate, tunnel, slope, and turnout snags individually and retest each fix. |
 | L02 | ⬜ | Space supplies and quiet stretches by region | Measure the real time between supplies and stops. Tune carrot availability, pacing, and recoverability by region based on runs rather than nominal distances. |
 | L03 | ⬜ | Extend the tested stop pattern | Add or refine one stop at a time and give it a distinct reason to pull over. Check its cue, parking, walking access, and reward independently. |
-| L04 | 🟡 | Build and review day-to-night transitions | Add time progression over the existing winter weather. Verify that sky and moon transitions read clearly, and that driving, stops, and signs remain legible at night. |
+| L04 | 🟡 | Build and review day-to-night transitions | Add time progression over the existing winter weather. Verify that sky and moon transitions read clearly, and that driving, stops, and signs remain legible at night.  V129 adds an editable18minute visual cycle starting09:00 plus day/time HUD; clock progression checked. Full night review remains open. |
 | L05 | ⬜ | Decide and test how darkness affects play | Agree on any nighttime changes to threats or resources. Verify whether players can tell what changed and still recover from trouble. |
 | L06 | 🟡 | Refine one reindeer upgrade at a time | For each upgrade, give a clear benefit and test it on the same stretch with and without the upgrade. Check that it remains viable with the current feed economy. |
 | L07 | 🟡 | Refine compound economy and difficulty by leg | Tune service availability, prices, pickups, and encounters on individual route legs before balancing a whole run. Check simultaneous purchases and pickups. |
