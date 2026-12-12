@@ -6,7 +6,7 @@ This checklist tracks the work needed to turn the current Studio prototype into 
 
 December12 user direction: integrate more playable features across the roadmap, including visuals, with a short smoke check per batch. Defer extensive QA and fine refinement for later. Use clearly labeled editable provisional defaults; retain 🟡 until the agreed experience is refined and accepted.
 
-V129–130 add repeatable carrot stores/caches, a provisional keeper rescue/companion, day/night progression, quest notices, crew respawn/regrouping, two harness upgrades, compound first-visit rewards and a North Pole completion interaction. Next: inventory/count visibility and useful stop interactions alongside visuals. Details and limited checks are in CONTEXT.md.
+V129–131 add repeatable carrot stores/caches, a provisional keeper rescue/companion, day/night progression, quest notices, crew respawn/regrouping, two harness upgrades, compound first-visit rewards and a North Pole completion interaction. V131 also adds10postal counters,6delivery destinations and an inventory/count panel. Parcel interaction/reward flow remains unverified because the Studio viewport stopped rendering. Next: a brief visible postal smoke check, then more useful stop interactions alongside visuals. Details and limited checks are in CONTEXT.md.
 
 ## Visual refinement — continuing queue
 
@@ -127,7 +127,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | F05 | ✅ | Feed the reindeer from a sack | An eligible crew member can use a carried sack near the sleigh. Check full, partly empty, and empty feed, including whether a full team consumes the sack according to F01. Two clients cannot spend the same sack twice. |
 | F06 | ✅ | Show the crew's feed state | The HUD displays feed, low feed, and empty feed clearly. Both riders see the same level, and successful feeding clears the warnings. |
 | I01 | 🟡 | Choose a small starting loadout | Agree on starter tools and which items occupy the backpack. Distinguish temporary test equipment from the intended starting loadout. |
-| I02 | 🟡 | Make slots and counts readable | A player can identify, equip, and use a tool or supply and see how many they carry. Verify pickup, use, a full backpack, and the agreed behavior on respawn. |
+| I02 | 🟡 | Make slots and counts readable | A player can identify, equip, and use a tool or supply and see how many they carry. Verify pickup, use, a full backpack, and the agreed behavior on respawn.  V131 adds live coins/carrot/Tool/parcel counts and delivery guidance, retaining the default hotbar. Client panel existence checked; final capacity/loadout and device layout remain open. |
 
 ### First roadside stop and supply tuning
 
@@ -160,7 +160,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | --- | --- | --- | --- |
 | L01 | 🟡 | Survey road trouble spots | Drive the main road at normal speed in the finished sleigh footprint. Log bridge, gate, tunnel, slope, and turnout snags individually and retest each fix. |
 | L02 | ⬜ | Space supplies and quiet stretches by region | Measure the real time between supplies and stops. Tune carrot availability, pacing, and recoverability by region based on runs rather than nominal distances. |
-| L03 | ⬜ | Extend the tested stop pattern | Add or refine one stop at a time and give it a distinct reason to pull over. Check its cue, parking, walking access, and reward independently. |
+| L03 | 🟡 | Extend the tested stop pattern | Add or refine one stop at a time and give it a distinct reason to pull over. Check its cue, parking, walking access, and reward independently.  V131 integrates optional30coin onward Christmas parcel jobs across6existing stop types. Runtime objects initialized; pickup/hand-in unverified during the non-rendering viewport session. |
 | L04 | 🟡 | Build and review day-to-night transitions | Add time progression over the existing winter weather. Verify that sky and moon transitions read clearly, and that driving, stops, and signs remain legible at night.  V129 adds an editable18minute visual cycle starting09:00 plus day/time HUD; clock progression checked. Full night review remains open. |
 | L05 | ⬜ | Decide and test how darkness affects play | Agree on any nighttime changes to threats or resources. Verify whether players can tell what changed and still recover from trouble. |
 | L06 | 🟡 | Refine one reindeer upgrade at a time | For each upgrade, give a clear benefit and test it on the same stretch with and without the upgrade. Check that it remains viable with the current feed economy.  V130 adds2shared harness levels at Equipment kiosks:25/50coins,+4speed each, brass bell presentation. Level1 purchase passed a solo smoke check. |
