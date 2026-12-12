@@ -6,9 +6,9 @@ This checklist tracks the work needed to turn the current Studio prototype into 
 
 December12 user direction: integrate playable features across the roadmap, including visuals, with short smoke checks. Defer extensive QA/fine refinement. Use editable provisional defaults and retain🟡until the agreed experience is refined and accepted.
 
-**Paused at user request: saved Team Createv145, Play stopped, no publishing.** V129–145 integrate the major prototype loop: rescue/companion, carrots/cargo/reserve, day/night/pressure, shops/rest/crafting, postal jobs, upgrades/rewards/completion, inventory/journal/help, crew rally/aid/handoffs, combat feedback/throwable and run stats. CONTEXT.md records source locations, settings and exactly what was checked.
+**Stopped at user request: saved Team Createv146, Play stopped, no publishing.** V129–146 integrate the major prototype loop: rescue/companion, carrots/cargo/reserve, day/night/pressure, shops/rest/crafting, postal jobs, upgrades/rewards/completion, inventory/journal/help, crew rally/aid/handoffs, combat feedback/throwable and run stats. CONTEXT.md records source locations, settings and exactly what was checked.
 
-No new features are accepted merely because they exist. Earlier green checks describe their dated baseline. Current co-op aid/handoff, inventory bag/controller/mobile, full-route and final visual acceptance remain open. The v142 inventory replacement reopens S08 layout/input review. Resume on the user's next instruction.
+No new features are accepted merely because they exist. Earlier green checks describe their dated baseline. Current co-op aid/handoff, inventory bag/controller/mobile, full-route and final visual acceptance remain open. The v142 inventory replacement reopens S08 layout/input review. V146 additionally installs lodge sleep-to-dawn and field-station survey interactions, but the user stopped before any smoke check; these are UNVERIFIED. Normal09:00 start restored. Resume only on the user's next instruction.
 
 ## Visual refinement — continuing queue
 
