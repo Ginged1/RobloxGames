@@ -6,7 +6,7 @@ This checklist tracks the work needed to turn the current Studio prototype into 
 
 December12 user direction: integrate more playable features across the roadmap, including visuals, with a short smoke check per batch. Defer extensive QA and fine refinement for later. Use clearly labeled editable provisional defaults; retain 🟡 until the agreed experience is refined and accepted.
 
-V129 adds repeatable carrot stores/caches, the provisional stable keeper rescue/companion, day/night progression and a quest HUD. Next small integrations: crew respawn/regrouping, then journey objectives/rewards and remaining gameplay gaps. Details and limited checks are in CONTEXT.md.
+V129–130 add repeatable carrot stores/caches, a provisional keeper rescue/companion, day/night progression, quest notices, crew respawn/regrouping, two harness upgrades, compound first-visit rewards and a North Pole completion interaction. Next: inventory/count visibility and useful stop interactions alongside visuals. Details and limited checks are in CONTEXT.md.
 
 ## Visual refinement — continuing queue
 
@@ -60,7 +60,7 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | S06 | ✅ | Check the first pull-off | From the road, the driver can spot, enter, park in, and leave one chosen turnout. The crew can walk between the sleigh and stop without being blocked by rails or props. |
 | S07 | ✅ | Frame the third-person driving camera | The driver can see the reindeer, the lane ahead, and the turnoff. The camera has a usable view at gates, near a fence, and while reversing. A passenger keeps their own view. |
 | S08 | ✅ | Refine the driver's existing HUD | Speed, team size, and controls are readable when relevant. Passenger prompts match their role. At spawn and while riding, the sleigh card and default hotbar have separate space. |
-| S09 | 🟡 | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state. |
+| S09 | 🟡 | Check the crew's basic recovery | Verify what happens when the driver jumps out, a passenger disconnects, or a player respawns. The sleigh and other rider stay in a recoverable state.  V130 subsequent lives regroup beside supported clear ground near the sleigh; one staged death returned18.55studs away. Moving/rough-ground/co-op recovery remain open. |
 | S10 | ✅ | Run the departure review | Replay S01 after the fixes, swap driver and passenger, and check the agreed departure and short-drive experience. Record what is accepted and what needs another pass. |
 
 **S03 progress:** Team Create v31 raised and moved the double-sided boarding sign out of the immediate spawn lane. The sign and sleigh appeared in the default spawn view, and separate fresh local clients walked to the front and rear seats and boarded. A first-time human wayfinding check remains open.
@@ -163,9 +163,9 @@ Work these in order. Use the existing sleigh and nearest useful stop for the fir
 | L03 | ⬜ | Extend the tested stop pattern | Add or refine one stop at a time and give it a distinct reason to pull over. Check its cue, parking, walking access, and reward independently. |
 | L04 | 🟡 | Build and review day-to-night transitions | Add time progression over the existing winter weather. Verify that sky and moon transitions read clearly, and that driving, stops, and signs remain legible at night.  V129 adds an editable18minute visual cycle starting09:00 plus day/time HUD; clock progression checked. Full night review remains open. |
 | L05 | ⬜ | Decide and test how darkness affects play | Agree on any nighttime changes to threats or resources. Verify whether players can tell what changed and still recover from trouble. |
-| L06 | 🟡 | Refine one reindeer upgrade at a time | For each upgrade, give a clear benefit and test it on the same stretch with and without the upgrade. Check that it remains viable with the current feed economy. |
-| L07 | 🟡 | Refine compound economy and difficulty by leg | Tune service availability, prices, pickups, and encounters on individual route legs before balancing a whole run. Check simultaneous purchases and pickups. |
-| L08 | 🟡 | Build the North Pole completion interaction | Agree on the finish condition, make arrival and its result clear, and verify what happens after success or restart. Use the existing arrival plaza and workshop. |
+| L06 | 🟡 | Refine one reindeer upgrade at a time | For each upgrade, give a clear benefit and test it on the same stretch with and without the upgrade. Check that it remains viable with the current feed economy.  V130 adds2shared harness levels at Equipment kiosks:25/50coins,+4speed each, brass bell presentation. Level1 purchase passed a solo smoke check. |
+| L07 | 🟡 | Refine compound economy and difficulty by leg | Tune service availability, prices, pickups, and encounters on individual route legs before balancing a whole run. Check simultaneous purchases and pickups.  V130 adds10coin once/session compound discovery rewards. First-entry award passed; all prices remain provisional. |
+| L08 | 🟡 | Build the North Pole completion interaction | Agree on the finish condition, make arrival and its result clear, and verify what happens after success or restart. Use the existing arrival plaza and workshop.  V130 adds stopped-sleigh/progress-gated E finish at Chunk240, one shared completion and100coins for nearby living crew. Staged solo completion passed; final finish/reset/replay rules remain open. |
 | L09 | ⬜ | Run the full multiplayer journey after fixes | Play start to finish in one run at normal speed. Verify feed, detours, protection, deaths and recovery, and North Pole completion. Check interface and performance on the supported devices and inputs before release acceptance. |
 
 ## Deferred work
