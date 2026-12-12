@@ -21,7 +21,7 @@ Work one small pass at a time, inspect it in play, refine the observed issues an
 | A11 | ⬜ | NPC and enemy presentation | Establish consistent proportions, faces and clothing. Refine farmer/shopkeeper concepts and selected enemies. Future recruit identities and roles remain open. |
 | A12 | 🟡 | Atmosphere and motion effects | Refine day/dusk/night readability, moonlight, fog, snow and shelter transitions. Review restrained runner spray and other journey effects. |
 | A13 | 🟡 | Interface and wayfinding | Compact phone vehicle prompts and eighteen physical compound wayfinders are present. Unify typography/icons and check carrot, inventory, shop and recruitment presentation in actual approaches. |
-| A14 | 🟡 | Visual acceptance and performance | V54 desktop trailhead sample was 60 FPS. Recheck current art in multiple representative views, with multiple clients and supported devices. Final mobile hardware and full-route review remain open. |
+| A14 | 🟡 | Visual acceptance and performance | Post-v74 five-stop/two-view streamed desktop review averaged ~60 FPS; shadow-excluded views ranged 8.6k–258k triangles and 20–199 draws. These short samples complement earlier co-op/phone framing checks. Recheck representative views with multiple clients and real devices. Final mobile hardware and full-route review remain open. |
 
 **Current next actions:** stable frontage → surrounding winter composition → regional identity samples. Continue knee articulation and grade/reverse contact review in A05; retain human and actual-device acceptance checks. Save and update context after each meaningful verified pass. Keep any blocked approval pending and continue independent authorized work where possible.
 
