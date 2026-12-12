@@ -33,6 +33,7 @@
 - Studio-only versus Rojo-based synchronization, dependencies, testing workflow and deployment: undecided.
 
 ## Repository map
+- [ROBLOX_DEVELOPMENT_CONTEXT.md](./ROBLOX_DEVELOPMENT_CONTEXT.md) — reusable Roblox development reference and dated v146 handoff; general examples are distinct from implemented project behavior.
 - AGENTS.md — mandatory instructions for contributors and AI agents.
 - CONTEXT.md — shared living project memory.
 - [ROADMAP.md](./ROADMAP.md) — phased development checklist, status legend, and acceptance targets.
@@ -370,6 +371,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
+- Documentation update, December12: added ROBLOX_DEVELOPMENT_CONTEXT.md covering development workflow, current API guidance, architecture, Luau/networking, physics, terrain/art/animation, UI/input/audio, persistence/economy, testing/troubleshooting and the v146 project source/settings handoff. This was documentation only; development remains stopped. The documentation session's connected Studio was unsaved Place1, not the project, and was left unchanged.
 - December12: explicitly stopped by user at savedv146; Play stopped, normal09:00 start restored. V146 lodge sleep/survey additions are installed but UNVERIFIED because the user stopped before checks. No background work or publishing. Resume only on a new instruction; first briefly check these additions, then follow the prior breadth-first prototype preference. Preserve collaborators and leave new features🟡.
 - Establish Roblox Studio and GitHub development workflow for Road to the North Pole.
 - Studio MCP verified for the user; collaborator MCP and GitHub access not yet verified.
@@ -397,6 +399,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Set final capacity/loadout, early rescue placement/identity, balance, night/win/replay rules through later refinement. Source synchronization and collaborator access remain unverified; main currently contains documentation, while older source exists on environment/christmas-wonderland and is not assumed current.
 
 ## Recent changes
+- 2026-12-12 — Created ROBLOX_DEVELOPMENT_CONTEXT.md and a local copy as a reusable knowledge/handoff file. Refreshed API references through read-only MCP guidance; no Studio edits, Play or publishing.
 - 2026-12-12 — User stopped after v146 sleep/survey installation, before checks. Ended Play, restored StartClockTime9 and savedv146. New interactions remain unverified.
 - 2026-12-12 — Paused at user's request at savedv145; Play stopped, no publishing. V144 adds basic supply handoff; v145 derives navigation/postal ordering from live roads.
 - 2026-12-12 — V132–143 add shared cargo, salvage/trading, shelter recovery, emergency reserve, rescue cues, lights/help/night pressure, crafting/bakery/efficiency, route journal, rally/health feedback, crate craft/run ledger, keeper detail/teammate aid, peppermint throwable/weapon feedback, grouped3D inventory and cargo expansion. Current details and limited checks are above; no new green acceptance.
