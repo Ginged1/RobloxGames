@@ -25,11 +25,11 @@ This is a development knowledge guide and handoff, not an export of the place fi
 
 ### Current checkpoint
 
-- The last saved project checkpoint is **Team Create v150**.
+- The last saved project checkpoint is **Team Create v155**.
 - Place ID: **105955501246654**.
 - Experience/universe ID: **10784491576**.
 - Project Studio title: **Road To The North Pole**.
-- [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers v148–150. The current documentation check confirmed v150 in Edit mode. No publishing or automation restart. Verify Studio again before work.
+- [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers v148–150. See CONTEXT.md for v152–155. Postal side jobs are disabled, and the former cabin now provides road supplies. Older job notes here are historical. No publishing or automation restart. Verify Studio again before work.
 - V146 lodge sleep, field survey, guide changes and clock integration were installed but **not smoke-tested** because the user stopped immediately afterward.
 
 ### User's preferred development mode
@@ -790,7 +790,7 @@ Preserved backups include hidden original props with Before... attributes/Object
 
 ### First task if gameplay development resumes
 
-Confirm the place and reproduce the Chunk005 supply approach first. Follow the acceptance steps in JOURNEY_FOUNDATIONS.md.
+Confirm the place and check the latest roadmap. Chunk005 resupply has passed a staged solo run. Follow the acceptance steps in JOURNEY_FOUNDATIONS.md.
 
 Outstanding v146 regression checks
 
@@ -823,8 +823,8 @@ Do not call those features accepted before their checks and refinement.
 Read AGENTS.md, the latest CONTEXT.md and ROADMAP.md, then
 ROBLOX_DEVELOPMENT_CONTEXT.md.
 
-Road to the North Pole was last saved at Team Create v150.
-Read JOURNEY_FOUNDATIONS.md for the first-stop test. Do not resume game edits unless the
+Road to the North Pole was last saved at Team Create v155.
+Read the latest CONTEXT and ROADMAP before relying on the v150 baseline. Do not resume game edits unless the
 current instruction asks for them.
 
 If resuming, list Studio instances and verify place 105955501246654.
