@@ -2,13 +2,22 @@
 
 This checklist tracks the work needed to turn the current Studio prototype into a complete Christmas co-op survival journey. Read [AGENTS.md](./AGENTS.md) for the working rules and [CONTEXT.md](./CONTEXT.md) for current implementation, Studio versions, and test evidence. The order below is the working development sequence.
 
-## Current priority — whole-game prototype integration
+## Current priority — first ride and resupply, Team Create v150
+
+See [Journey foundations](./JOURNEY_FOUNDATIONS.md) for the reference timeline, measurements, test evidence and proposed ideas. Improve the existing travel loop before expanding secondary features. Everything below remains provisional until reviewed.
+
+1. 🟡 Reproduce the Chunk005 approach on the centerline and the turnout. Check fence contact, parking, normal collection, rejoining and prompt clearing.
+2. 🟡 Verify v148 side guards, open rear and cargo handling with two clients. The v149 clone ride covers basic physics only.
+3. 🟡 Review the camera and v149–150 driver panels on small screens, with a delivery and a larger team.
+4. 🟡 Validate route pacing, optional rescue, resupply and completion in one run. Keep v146 activity checks open.
+
+## Previous integration baseline
 
 December12 user direction: integrate playable features across the roadmap, including visuals, with short smoke checks. Defer extensive QA/fine refinement. Use editable provisional defaults and retain🟡until the agreed experience is refined and accepted.
 
-**Stopped at user request: saved Team Createv146, Play stopped, no publishing.** V129–146 integrate the major prototype loop: rescue/companion, carrots/cargo/reserve, day/night/pressure, shops/rest/crafting, postal jobs, upgrades/rewards/completion, inventory/journal/help, crew rally/aid/handoffs, combat feedback/throwable and run stats. CONTEXT.md records source locations, settings and exactly what was checked.
+**Historical checkpoint v146.** V129–146 integrate the major prototype loop: rescue/companion, carrots/cargo/reserve, day/night/pressure, shops/rest/crafting, postal jobs, upgrades/rewards/completion, inventory/journal/help, crew rally/aid/handoffs, combat feedback/throwable and run stats. CONTEXT.md records source locations, settings and exactly what was checked.
 
-No new features are accepted merely because they exist. Earlier green checks describe their dated baseline. Current co-op aid/handoff, inventory bag/controller/mobile, full-route and final visual acceptance remain open. The v142 inventory replacement reopens S08 layout/input review. V146 additionally installs lodge sleep-to-dawn and field-station survey interactions, but the user stopped before any smoke check; these are UNVERIFIED. Normal09:00 start restored. Resume only on the user's next instruction.
+No new features are accepted merely because they exist. Earlier green checks describe their dated baseline. Current co-op aid/handoff, inventory bag/controller/mobile, full-route and final visual acceptance remain open. The v142 inventory replacement reopens S08 layout/input review. V146 additionally installs lodge sleep-to-dawn and field-station survey interactions, but the user stopped before any smoke check; these are UNVERIFIED. Normal09:00 start restored. The later foundations pass supersedes the earlier pause.
 
 ## Visual refinement — continuing queue
 
