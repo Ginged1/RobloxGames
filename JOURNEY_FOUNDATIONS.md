@@ -2,9 +2,13 @@
 
 December 12, 2026 · Team Create v150 · [Current context](./CONTEXT.md) · [Roadmap](./ROADMAP.md)
 
+## Update through v155
+
+The v150 measurements and test history below are the baseline. [CONTEXT.md](./CONTEXT.md) and [ROADMAP.md](./ROADMAP.md) contain the current checks. The user rejected postal side jobs. They are now disabled. The former cabin is a scavenging stop. Focus on original road survival with a shared sleigh. Two crossings now connect Candy Cane Valley. Route length is 26,694 studs.
+
 ## Direction agreed during the review
 
-The user felt the project was drifting. Road to Area 51 is the primary reference for the feel of driving, the vehicle's scale relative to players and roads, and how often a crew decides to stop. The priority is a satisfying first ten minutes in our own Christmas world. Keep the existing postal, crafting, journal, survey and sleep prototypes available. Defer expanding them while testing travel, scavenging, resupply and crew play. Preserve collaborator work. No approval to publish.
+The user felt the project was drifting. Road to Area 51 is the primary reference for the feel of driving, the vehicle's scale relative to players and roads, and how often a crew decides to stop. The priority is a satisfying first ten minutes in our own Christmas world. Keep the existing crafting, journal, survey and sleep work available while prioritizing the drive. Defer expanding them while testing travel, scavenging, resupply and crew play. Preserve collaborator work. No approval to publish.
 
 The sleigh is a traveling base. A driver should see an upcoming opportunity soon enough to brake. A passenger should be able to move around, collect cargo and help the team. A stop should affect the next leg through feed, a recruit, a repair or an upgrade. A player should be able to skip a detour and still understand the route. Check that solo play remains viable.
 
