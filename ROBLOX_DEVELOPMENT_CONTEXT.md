@@ -25,13 +25,11 @@ This is a development knowledge guide and handoff, not an export of the place fi
 
 ### Current checkpoint
 
-- The last saved project checkpoint is **Team Create v146**.
+- The last saved project checkpoint is **Team Create v150**.
 - Place ID: **105955501246654**.
 - Experience/universe ID: **10784491576**.
 - Project Studio title: **Road To The North Pole**.
-- Development is **stopped at the user's request**. Play was stopped and the normal 09:00 start restored. Nothing was published and no background development was left running.
-- The subsequent request is to create this documentation; it does not resume gameplay development.
-- At documentation time, the connected Studio reports an unsaved **Place1**, not the project place. Do not apply project edits to Place1 or assume it contains the saved game.
+- [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers v148–150. The current documentation check confirmed v150 in Edit mode. No publishing or automation restart. Verify Studio again before work.
 - V146 lodge sleep, field survey, guide changes and clock integration were installed but **not smoke-tested** because the user stopped immediately afterward.
 
 ### User's preferred development mode
@@ -792,9 +790,9 @@ Preserved backups include hidden original props with Before... attributes/Object
 
 ### First task if gameplay development resumes
 
-Reopen/identify the correct project place. The documentation-time Studio is Place1.
+Confirm the place and reproduce the Chunk005 supply approach first. Follow the acceptance steps in JOURNEY_FOUNDATIONS.md.
 
-Then briefly check v146:
+Outstanding v146 regression checks
 
 1. Startup errors and updated guide compilation.
 2. Night-only lodge sleep eligibility and clock/day transition.
@@ -825,8 +823,8 @@ Do not call those features accepted before their checks and refinement.
 Read AGENTS.md, the latest CONTEXT.md and ROADMAP.md, then
 ROBLOX_DEVELOPMENT_CONTEXT.md.
 
-Road to the North Pole was last saved at Team Create v146.
-The user stopped development. Do not resume game edits unless the
+Road to the North Pole was last saved at Team Create v150.
+Read JOURNEY_FOUNDATIONS.md for the first-stop test. Do not resume game edits unless the
 current instruction asks for them.
 
 If resuming, list Studio instances and verify place 105955501246654.
@@ -835,11 +833,11 @@ Preserve Cartnite's objects, existing geometry and source backups.
 Do not regenerate the baseline map.
 
 Use the current Roblox skills/docs and inspect actual source first.
-Favor useful prototype integrations with a brief relevant smoke check.
+Prioritize the existing driving and resupply loop before new features.
 Use editable provisional settings. Keep new work marked prototype.
 
-V146 sleep/survey/guide/clock integration is unverified and is the
-first short check when gameplay work resumes. Restore temporary
+V146 sleep/survey/guide/clock integration remains unverified.
+Check it separately from the first-stop drive. Restore temporary
 test settings, stop Play, save without publishing, and record exactly
 what was checked.
 
