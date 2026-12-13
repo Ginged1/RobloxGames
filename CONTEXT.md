@@ -2,7 +2,7 @@
 
 > Read after AGENTS.md before any project task. Read the latest copy on main and commit verified context directly here after each meaningful change. This is the current-state snapshot, not an append-only log.
 
-**Start here — Team Create v150, December 12, 2026.** Read [Journey foundations](./JOURNEY_FOUNDATIONS.md) for the video timeline, design direction, scale audit and v148–150 playtests. Next gameplay check is the first supply stop at Chunk005. The older v146 stop and breadth-first instructions are historical.
+**Start here — Team Create v152, December 12, 2026.** Test a skipped cache, smooth steering through the first bends, and test the next stop and cargo. Preserve manual control. See Active work below for the latest evidence. [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers the earlier reference and v150 baseline.
 
 ## Project overview
 - Repository: Ginged1/RobloxGames (private).
@@ -23,7 +23,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest saved checkpoint is Team Create v150, confirmed in Studio Edit mode. The v146 integration baseline is documented below. The latest visual checkpoint is v128. It includes the freight-coach finishes and camera refinement, planted-stride reindeer, furnished stop types, a scoped forest trial and Evergreen Crossing gateway craft. See Winter visual refinement for verification and remaining review.
+- Latest saved checkpoint is Team Create v152, saved without publishing. The v146 integration baseline is documented below. The latest visual checkpoint is v128. It includes the freight-coach finishes and camera refinement, planted-stride reindeer, furnished stop types, a scoped forest trial and Evergreen Crossing gateway craft. See Winter visual refinement for verification and remaining review.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -374,6 +374,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
+- v152 — Opened signed, lantern-marked pedestrian bays for roadside supplies in JourneySupplies. Runtime hides only the adjacent rail pair at 19 of 20 caches. Edit geometry stays intact. WonderlandEncounters.TrailheadProtection is 550 studs (previous default 230) after the crew took damage during the tutorial. JourneyObjectives shows the side and distance for approaching drivers. A straight unsteered run drifted off the bend and contacted a fence post. With steering, parked at Chunk005 road-local X +16.5. Scripted initial seating, normal steering inputs, Space exit, Humanoid walking, R collected a sack and 40→48 coins, F fed 59.54→94.54, jump to Driver then W to Chunk007 at 87.87. Cue cleared on collection. No new two-client test. No automatic restart of the paused schedule.
 - Focus on the original Christmas co-op journey. Road to Area 51 is the primary reference for proportions, pacing, exploration and crew decisions. Keep existing secondary prototypes available and defer expansion. Boss and finale ideas remain proposals.
 - The 30-minute automation paused after Studio closed. Studio was subsequently found in Edit mode for this documentation check. No restart or publication. The v146 sleep, survey, guide and clock checks remain open.
 - v148 changed StarterPlayerScripts/SleighDrivingCamera framing and added LeftBedGuard and RightBedGuard under SantaSleighPrototype/NorthPoleFreightCoach. Rear stays open. No road or vehicle resize. Solo drive and dismount passed.
@@ -385,7 +386,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - Suggested initial division (not assigned): user — sleigh/reindeer/core systems; Cartnite — environment/landmarks/assets.
 
 ## Known issues and verification
-- v150 stalled near (260, 48, −10), roughly 24 studs from the first cache. Chunk005 wooden rails and a fence post were nearby. Contact cause is unconfirmed. Check route alignment before changing geometry.
+- Historical v150 stalled near (260, 48, −10), roughly 24 studs from the first cache. Chunk005 wooden rails and a fence post were nearby. Contact cause is unconfirmed. Check route alignment before changing geometry.
 - Passed in a single-client Studio playtest on the Baseplate. From the driver seat, W moved the sleigh 30.5 studs forward and S moved it 10.8 studs backward in separate roughly one-second holds. D turned it roughly 72° to the right. Releasing throttle brought it to rest, and Space cleared the driver seat. The chassis remained server-owned.
 - Each passenger seat accepted the test avatar in separate runs. Input sent by the right-seat passenger left the server movement target at zero. The play session was stopped and the editor hierarchy was checked afterward.
 - Version 8 single-client playtest verified spawning near the sleigh, boarding the driver seat, and driving about 104 studs through the village gateway. Stable interaction was tested separately by positioning the avatar and sleigh. It left the reindeer waiting when the sleigh was absent, then attached it when parked, updated both sign faces, and kept the chassis and both reindeer in one server-owned assembly. Repeating the input did not grant another speed increase.
@@ -401,11 +402,12 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Reproduce the first cache approach along the centerline and turnout. Verify parking, collection, cue clearing and return to the road. Preserve all collaborator objects and baseline geometry.
+1. Test a skipped cache, smooth steering through the first bends, and test the next stop and cargo. Preserve manual control.
 2. Test boarding, open rear, cargo and moving passengers with two real clients, then small-screen camera framing and a complete route. Current co-op handoff/aid, native bag/pinning/controller input, full-route pacing/joins, new prop appearance and real-device review are unverified.
 3. Set final capacity/loadout, early rescue placement/identity, balance, night/win/replay rules through later refinement. Source synchronization and collaborator access remain unverified; main currently contains documentation, while older source exists on environment/christmas-wonderland and is not assumed current.
 
 ## Recent changes
+- 2026-12-12 — v152 Opened signed, lantern-marked pedestrian bays for roadside supplies in JourneySupplies.
 - 2026-12-12 — Reconciled v148–150, the reference review and first-stop investigation with Studio. Updated the roadmap and development guide. No game edits during documentation.
 - 2026-12-12 — Created ROBLOX_DEVELOPMENT_CONTEXT.md and a local copy as a reusable knowledge/handoff file. Refreshed API references through read-only MCP guidance; no Studio edits, Play or publishing.
 - 2026-12-12 — User stopped after v146 sleep/survey installation, before checks. Ended Play, restored StartClockTime9 and savedv146. New interactions remain unverified.
@@ -475,5 +477,5 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - 2026-12-10 — Initial shared-context system established; no gameplay implementation.
 
 ## Handoff
-Start with [Journey foundations](./JOURNEY_FOUNDATIONS.md#next-session) for the current check. Verify place 105955501246654 and any changes since v150.
+Verify place 105955501246654 and changes since v152. Test a skipped cache, smooth steering through the first bends, and test the next stop and cargo. Preserve manual control.
 Read AGENTS.md first and use ROADMAP.md to select and verify the next feature. Keep reference mechanics distinct from decisions made for this project. Keep this file concise, reconcile it with actual source, and replace outdated information rather than accumulating duplicate snapshots.
