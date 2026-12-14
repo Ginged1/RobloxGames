@@ -2,7 +2,7 @@
 
 > Read after AGENTS.md before any project task. Read the latest copy on main and commit verified context directly here after each meaningful change. This is the current-state snapshot, not an append-only log.
 
-**Start here — Team Create v165, December 13, 2026.** Rebuild the coach and cargo, thin the route, enlarge functional landmarks and verify driving and interaction reach. See Active work below for verified results. [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers the v150 baseline.
+**Start here — Team Create v171, December 13, 2026.** Keep trees and space out the stops, then build distinctive full-size Christmas destinations around the real interactions. Verify stopped exits, camera, hills and storage. Keep postal jobs disabled. See Active work below for verified results. [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers the v150 baseline.
 
 ## Project overview
 - Repository: Ginged1/RobloxGames (private).
@@ -23,7 +23,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest saved checkpoint is Team Create v165, saved without publishing. The v146 integration baseline is documented below. The latest visual checkpoint is v128. It includes the freight-coach finishes and camera refinement, planted-stride reindeer, furnished stop types, a scoped forest trial and Evergreen Crossing gateway craft. See Winter visual refinement for verification and remaining review.
+- Latest saved checkpoint is Team Create v171, saved without publishing. The v146 integration baseline is documented below. The latest visual checkpoint is v128. It includes the freight-coach finishes and camera refinement, planted-stride reindeer, furnished stop types, a scoped forest trial and Evergreen Crossing gateway craft. See Winter visual refinement for verification and remaining review.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -375,6 +375,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
+- v171 — The long Northbound rig now has a 17.64 × 38.485 stud walkable deck, rear stairs, ten strapped feed positions (six unlocked), rear storage for five salvaged toy boxes, a much larger reindeer and aligned cab, service locations and chase camera. G stores and H retrieves at the left midrail for carrots or rear pallet for toy parts. Fixed lost box identities, added a parking brake after the long deck tipped during boarding, verified climbing it, tested physical collection, both cargo types in and out, and drove a loaded rig from departure through Evergreen to 1,631 studs. Parked exits sometimes leave the player in the cab. Restored the full tree cover by user direction, keeping only detached needles/bare poles and excess decorative canes archived. Archived 32 decorative chalets and six empty attractions, moved the summit star to Passkeepers Lodge and added windmill, belfry, snow crystal and final observatory. More work needed on destination scale and walking the stops. v167 and v169 were intermediate tests.
 - v165 — Saved the decorated Northbound sleigh, repositioned departure sign and spawn, instrument layout with a route compass, luminous windows and wayfinding star. This is an intermediate visual checkpoint. User redirected scale and density after viewing progress. Preserve large, meaningful stops, remove decorative houses, expand open drives, give the sleigh a long functional freight bed with room for upgrades. The reference informs pacing and size. Keep original Christmas art and mechanics.
 - v164 — Installed a long polar dawn, local aurora, distant snow peaks, a gilded departure gate, eight dressed chalets and twenty rounded peppermint markers. v163 was an intermediate art save. v164 moves night pressure to the crew clock and preserves the original 140 marker parts hidden with references. A staged stable test measured 5.2 studs between the two body centers and forward speed 42. First spawn check showed the interface covering the gate, and valley visuals still need a drive check.
 - v161 — Recovered Team Create v161 after the Studio interruption and checked the saved changes. Explicit v160 save fixed TrailInstruments reach restoration by retaining strong references. E Drive → Space → Q Ride → Space → E Drive and another 231 studs before exit worked. Restored 11-stud prompt range. A staged v160 stable test with guards cleared, player protected and sleigh parked enabled both E recruits, gave 42 speed and confirmed the keeper at local Z 6.5. It showed overlapping reindeer bounds. v161 increased hitch gap parameter from 1 to 2.7 and added TrailGroves with 697 noncolliding spruce copies. Studio closed during first v161 visual check.
@@ -410,11 +411,12 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - No automated context enforcement or branch protection has been configured.
 
 ## Next steps
-1. Rebuild the coach and cargo, thin the route, enlarge functional landmarks and verify driving and interaction reach.
+1. Keep trees and space out the stops, then build distinctive full-size Christmas destinations around the real interactions. Verify stopped exits, camera, hills and storage. Keep postal jobs disabled.
 2. Test boarding, open rear, cargo and moving passengers with two real clients, then small-screen camera framing and a complete route. Current co-op handoff/aid, native bag/pinning/controller input, full-route pacing/joins, new prop appearance and real-device review are unverified.
 3. Set final capacity/loadout, early rescue placement/identity, balance, night/win/replay rules through later refinement. Source synchronization and collaborator access remain unverified; main currently contains documentation, while older source exists on environment/christmas-wonderland and is not assumed current.
 
 ## Recent changes
+- 2026-12-13 — v171 The long Northbound rig now has a 17.64 × 38.485 stud walkable deck, rear stairs, ten strapped feed positions (six unlocked), rear storage for five salvaged toy boxes, a much larger reindeer and aligned cab, service locations and chase camera.
 - 2026-12-13 — v165 Saved the decorated Northbound sleigh, repositioned departure sign and spawn, instrument layout with a route compass, luminous windows and wayfinding star.
 - 2026-12-13 — v164 Installed a long polar dawn, local aurora, distant snow peaks, a gilded departure gate, eight dressed chalets and twenty rounded peppermint markers.
 - 2026-12-13 — v161 Recovered Team Create v161 after the Studio interruption and checked the saved changes.
@@ -492,5 +494,5 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - 2026-12-10 — Initial shared-context system established; no gameplay implementation.
 
 ## Handoff
-Verify place 105955501246654 and changes since v165. Rebuild the coach and cargo, thin the route, enlarge functional landmarks and verify driving and interaction reach.
+Verify place 105955501246654 and changes since v171. Keep trees and space out the stops, then build distinctive full-size Christmas destinations around the real interactions. Verify stopped exits, camera, hills and storage. Keep postal jobs disabled.
 Read AGENTS.md first and use ROADMAP.md to select and verify the next feature. Keep reference mechanics distinct from decisions made for this project. Keep this file concise, reconcile it with actual source, and replace outdated information rather than accumulating duplicate snapshots.
