@@ -2,7 +2,7 @@
 
 > Read after AGENTS.md before any project task. Read the latest copy on main and commit verified context directly here after each meaningful change. This is the current-state snapshot, not an append-only log.
 
-**Start here — Team Create v214, December 13, 2026.** Review the new property from first-person spawn, then verify multiplayer circulation and device performance. Keep the Phase 1 scope focused on the opening. See Active work below for verified results. [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers the v150 baseline.
+**Start here — Team Create v215, December 13, 2026.** Review the new property from first-person spawn, then verify multiplayer circulation and device performance. Keep the Phase 1 scope focused on the opening. See Active work below for verified results. [Journey foundations](./JOURNEY_FOUNDATIONS.md) covers the v150 baseline.
 
 ## Project overview
 - Repository: Ginged1/RobloxGames (private).
@@ -23,7 +23,7 @@
 - Exact feed numbers, sleigh and party capacity, day/night timing, run duration, and win and replay rules remain open. [ROADMAP.md](./ROADMAP.md) tracks the order and criteria for moving forward.
 
 ## Current state
-- Latest saved checkpoint is Team Create v214, saved without publishing. The v146 integration baseline is documented below. The Royal Sleigh visual checkpoint is v214. Earlier v128 work follows. It includes the freight-coach finishes and camera refinement, planted-stride reindeer, furnished stop types, a scoped forest trial and Evergreen Crossing gateway craft. See Winter visual refinement for verification and remaining review.
+- Latest saved checkpoint is Team Create v215, saved without publishing. The v146 integration baseline is documented below. The Royal Sleigh visual checkpoint is v215. Earlier v128 work follows. It includes the freight-coach finishes and camera refinement, planted-stride reindeer, furnished stop types, a scoped forest trial and Evergreen Crossing gateway craft. See Winter visual refinement for verification and remaining review.
 - Repository initialization and shared-context workflow are being established.
 - The shared Team Create place is `Road To The North Pole` (place ID `105955501246654`, experience ID `10784491576`). The trailhead, road, and stable recruitment were saved in Team Create version 8. The twilight lighting, regional landmarks, sleigh finish, HUD, and North Pole arrival were saved in version 9. Team Create version 11 contains the expanded architecture and stable courtyard. Version 13 contains the refined reindeer silhouettes and idle motion. Version 16 contains the wider mountain corridor and route-wide light weather. Version 19 contains the continuous smooth Terrain pass. Version 21 contains the snow-capped wayfinding redesign.
 - The user reports Cartnite is actively developing in the shared session. PR #2 records a tree created by Cartnite. The inspected Workspace showed the Baseplate template objects at the start of the sleigh task; the tree's location was not verified. The sleigh was added as a new model and pre-existing objects were left in place.
@@ -375,6 +375,8 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - `StarterPlayer.StarterPlayerScripts.ReindeerIdleMotion` animates nearby tagged `SculptedReindeer` visuals on the client, using authored bind poses and distance-limited, non-colliding presentation parts. Both reindeer have staggered head turns, sniffing, blinking, breathing, ear twitches, and tail flicks. The visual poses remain active after recruitment, and larger head gestures ease down as the sleigh picks up speed.
 
 ## Active work
+- v215 — First-person Toyworks now clones arm geometry from the equipped player's live avatar, including mesh textures, body colors and classic shirts. The dedicated local rig retains recoil, scope, inspect, and reload poses. R15 uses the real segmented arms and hands, and the R6 branch uses the original one-piece arm. Appearance-load events refresh the geometry. Layered clothing and other attached accessories are not cloned. Studio verified matching meshes and body colors, copying the equipped player's shirt, scoped Icicle zoom, and restoration after swapping to the handgun.
+- v215 — A 2.76-stud-wide oak landing fills the 1.95-stud gap between the Royal deck and the ladder face. Its massless collision is assigned by FreightPlatform. Brass edges and red brackets join the artwork. PolarCrew rays verified continuous support, and solo Studio verified native climb and both parked climb prompts. R6 avatars and multiplayer retesting were not covered in this pass.
 - v214 — Compact Royal sleigh and starter loadout. Freight deck reduced from 49.6 to 24.8 studs at the original 17.64-stud width. Its front edge is unchanged. Shortened the oak panels, rails, runners, hostile collision shell and feed displays. Refit all six mount sockets, cargo positions, rear snow emitters, flag pivot, terrain sampling and Bramble boarding bounds. Replaced the stern treads with a centered native TrussPart ladder and a 3.08-stud opening. Park before boarding. Walk toward the ladder to climb and exit through the opening. RoyalDeck yields at the opening so it does not recapture climbers. Earlier stern parts and the former automatic Popper are retained in ServerStorage.PreCompactSleigh.
 - ToyworksService issues one Candy Cane Crowbar and one Peppermint Revolver through the existing ownership path on join and respawn. JourneyInventoryDock places them first with the requested Candy Cane Stick and Handgun labels. The handgun starts loaded with 12 rounds. Respawn restores Candy reserve to a minimum of 36 and preserves higher reserves. Existing weapon designs, damage and reload logic are reused.
 - Solo Studio verified climbing with the final railing and walking off at the centered exit to the road, exact slot order, 14 melee damage to a test guard, handgun firing from 12 to 11, and preservation of 72 reserve rounds after respawn without duplicate tools.
@@ -460,6 +462,7 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 3. Set final capacity/loadout, early rescue placement/identity, balance, night/win/replay rules through later refinement. Source synchronization and collaborator access remain unverified; main currently contains documentation, while older source exists on environment/christmas-wonderland and is not assumed current.
 
 ## Recent changes
+- 2026-12-13 — v215 actual avatar arms in first person and an oak ladder landing. Saved to Team Create.
 - 2026-12-13 — v214 compact oak sleigh, stern ladder and two-weapon starting loadout. Saved to Team Create.
 - 2026-12-13 — v210 Replaced the starting home and grounds in World.StartingArea with a new two-story 76 × 62 stud main house, 38-stud attached garage, three upper windows, porch, separate drive, wagon and landscaped tutorial yard.
 - 2026-12-13 — Team Create v207 saved without publishing. Passenger controls, soft steering, oak bed and steps, Toyworks sweeps and inspection, reserve pouch and themed shops. Multiplayer measurements in Active work.
@@ -549,5 +552,5 @@ Team Create v39 adds a cedar wayfinding sign before Evergreen Crossing and a one
 - 2026-12-10 — Initial shared-context system established; no gameplay implementation.
 
 ## Handoff
-Verify place 105955501246654 and changes since v214. Review the new property from first-person spawn, then verify multiplayer circulation and device performance. Keep the Phase 1 scope focused on the opening.
+Verify place 105955501246654 and changes since v215. Review the new property from first-person spawn, then verify multiplayer circulation and device performance. Keep the Phase 1 scope focused on the opening.
 Read AGENTS.md first and use ROADMAP.md to select and verify the next feature. Keep reference mechanics distinct from decisions made for this project. Keep this file concise, reconcile it with actual source, and replace outdated information rather than accumulating duplicate snapshots.
